@@ -908,6 +908,51 @@ System.register("chunks:///_virtual/balance.ts", ['cc'], function (exports) {
         offlineFactor: 0.29,
         adFactor: 2
       });
+      var OPENING = exports('OPENING', {
+        maxLevel: 2,
+        arrivalFactor: 0.4,
+        stayFactor: 0.45,
+        firstVisitCoins: {
+          common: 100,
+          rare: 200,
+          legendary: 300
+        }
+      });
+      var BELL = exports('BELL', {
+        advanceSec: 2,
+        heatPerRing: 5,
+        maxHeat: 100,
+        windowSec: 60,
+        maxRings: 20,
+        feverSec: 15,
+        cooldownSec: 45,
+        arrivalMul: 3,
+        feeMul: 2
+      });
+      var SERVICE = exports('SERVICE', {
+        firstTicketSec: 90,
+        ticketIntervalSec: 8 * 60,
+        maxTickets: 2,
+        seats: 3,
+        guests: 6,
+        mealSec: 40,
+        minimumMeal: 50,
+        ratings: {
+          excellent: 3,
+          satisfied: 1.5,
+          ordinary: 1
+        },
+        comboStep: 0.1,
+        maxComboMul: 1.5,
+        bondVisits: 5,
+        gratitudeCoinSec: 10 * 60,
+        gratitudeVisits: 30,
+        gratitudeDouble: 2,
+        aromaSec: 2 * 3600,
+        aromaBase: 1.2,
+        aromaStep: 0.1,
+        maxAromaMul: 1.8
+      });
 
       // 第 n 行对应 n 级客栈。按历史总收入晋级，消费不会使客栈降级。
       var LEVELS = exports('LEVELS', [{
@@ -1300,30 +1345,36 @@ System.register("chunks:///_virtual/BootViews.ts", ['./rollupPluginModLoBabelHel
   };
 });
 
-System.register("chunks:///_virtual/BottomBar.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './index.ts', './layout.ts', './state.ts', './ad-usage.ts'], function (exports) {
-  var _createForOfIteratorHelperLoose, cclegacy, clock, color, C, panel, Progress, slab, rect, RED, WOOD, inn, adStatus;
+System.register("chunks:///_virtual/BottomBar.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './index.ts', './layout.ts', './state.ts', './balance.ts', './ad-usage.ts'], function (exports) {
+  var _createClass, _createForOfIteratorHelperLoose, cclegacy, Tween, tween, clock, rect, color, C, panel, drawAt, Progress, slab, RED, WOOD, inn, BELL, adStatus;
   return {
     setters: [function (module) {
+      _createClass = module.createClass;
       _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
     }, function (module) {
       cclegacy = module.cclegacy;
+      Tween = module.Tween;
+      tween = module.tween;
     }, null, function (module) {
       clock = module.clock;
+      rect = module.rect;
       color = module.color;
       C = module.C;
       panel = module.panel;
+      drawAt = module.drawAt;
       Progress = module.Progress;
       slab = module.slab;
-      rect = module.rect;
       RED = module.RED;
       WOOD = module.WOOD;
     }, function (module) {
       inn = module.inn;
     }, function (module) {
+      BELL = module.BELL;
+    }, function (module) {
       adStatus = module.adStatus;
     }],
     execute: function () {
-      cclegacy._RF.push({}, "baf0cwz4IVPNYABFDBoGcma", "BottomBar", undefined); // 显示到客进度和五个营业操作。
+      cclegacy._RF.push({}, "baf0cwz4IVPNYABFDBoGcma", "BottomBar", undefined);
       var MAIN_BUTTONS = exports('MAIN_BUTTONS', {
         build: [26, 351],
         staff: [67, 351],
@@ -1333,13 +1384,18 @@ System.register("chunks:///_virtual/BottomBar.ts", ['./rollupPluginModLoBabelHel
       });
       var ACTIONS = [['build', '扩建', 'hammer'], ['staff', '伙计', 'staff'], ['kitchen', '料理', 'bowl'], ['dex', '图鉴', 'book'], ['boost', '加速', 'play']];
       var BottomBar = exports('BottomBar', /*#__PURE__*/function () {
-        function BottomBar(parent, layout, onAction, boostFree) {
+        function BottomBar(parent, layout, onAction, boostFree, ring) {
           var _this = this;
           this.buttons = new Map();
           this.boostCount = void 0;
           this.boostStatus = void 0;
           this.progress = void 0;
+          this.heat = void 0;
           this.timer = void 0;
+          this.heatLabel = void 0;
+          this.ring = void 0;
+          this.bellGlyph = void 0;
+          this.ringEnabled = void 0;
           this.dot = void 0;
           panel(parent, '底栏', {
             x: 0,
@@ -1347,16 +1403,31 @@ System.register("chunks:///_virtual/BottomBar.ts", ['./rollupPluginModLoBabelHel
             w: 216,
             h: 84
           });
-          layout.label(parent, '下一位客人', 8, 313);
+          this.ring = layout.button(parent, '招客铃', {
+            x: 7,
+            y: 302,
+            w: 202,
+            h: 21
+          }, '', ring);
+          this.bellGlyph = drawAt(parent, '招客铃铛', 18, 312);
+          this.timer = layout.localLabel(this.ring.node, '', 22, 10, {
+            size: 9
+          });
           this.progress = new Progress(parent, {
             x: 73,
-            y: 309,
-            w: 102,
-            h: 8
+            y: 308,
+            w: 68,
+            h: 9
           });
-          this.timer = layout.label(parent, '', 207, 313, {
-            align: 'right'
+          this.heatLabel = layout.localLabel(this.ring.node, '', 139, 10, {
+            size: 8
           });
+          this.heat = new Progress(parent, {
+            x: 179,
+            y: 308,
+            w: 25,
+            h: 9
+          }, C.redHi);
           var _loop = function _loop() {
             var _step$value = _step.value,
               action = _step$value[0],
@@ -1401,14 +1472,42 @@ System.register("chunks:///_virtual/BottomBar.ts", ['./rollupPluginModLoBabelHel
         _proto.target = function target(action) {
           return this.buttons.get(action).node;
         };
-        _proto.sync = function sync(state, now, tuning, unread, busy) {
+        _proto.shakeBell = function shakeBell() {
+          var node = this.bellGlyph.node;
+          Tween.stopAllByTarget(node);
+          node.angle = -22;
+          tween(node).to(0.08, {
+            angle: 18
+          }).to(0.08, {
+            angle: -10
+          }).to(0.1, {
+            angle: 0
+          }).start();
+        };
+        _proto.sync = function sync(state, now, tuning, bell, unread, busy) {
           var shop = inn(state);
           var left = shop.nextArrival - shop.businessSec;
           this.progress.sync(1 - left / tuning.arrivalInterval);
           // 临近加速结束时，一次等待可能跨过两种营业速度。
           var boostedBusiness = Math.min(left, Math.max(0, state.boostUntil - now) * tuning.boostSpeed);
-          var timer = clock(left - boostedBusiness + boostedBusiness / tuning.boostSpeed);
+          var enabled = bell.remainingRings > 0;
+          var timer = enabled ? '摇铃 ' + clock(left - boostedBusiness + boostedBusiness / tuning.boostSpeed) : '歇口气';
           if (this.timer.string !== timer) this.timer.string = timer;
+          this.ring.setEnabled(enabled && !busy);
+          var heat = '热气 ' + bell.heat;
+          if (this.heatLabel.string !== heat) this.heatLabel.string = heat;
+          this.heat.sync(bell.heat / BELL.maxHeat);
+          if (this.ringEnabled !== enabled) {
+            this.ringEnabled = enabled;
+            var ink = enabled ? C.gold : C.dim;
+            this.bellGlyph.clear();
+            rect(this.bellGlyph, -1, -7, 2, 2, ink);
+            rect(this.bellGlyph, -3, -5, 6, 2, ink);
+            rect(this.bellGlyph, -4, -3, 8, 4, ink);
+            rect(this.bellGlyph, -5, 1, 10, 2, ink);
+            rect(this.bellGlyph, -1, 4, 2, 2, ink);
+            this.timer.color = color(enabled ? C.cream : C.dim);
+          }
           this.dot.active = unread;
           var boost = adStatus(state, 'boost', now);
           this.boostCount.string = String(boost.remaining);
@@ -1419,6 +1518,12 @@ System.register("chunks:///_virtual/BottomBar.ts", ['./rollupPluginModLoBabelHel
           }
           this.buttons.get('boost').setEnabled(boost.available && !busy);
         };
+        _createClass(BottomBar, [{
+          key: "bellTarget",
+          get: function get() {
+            return this.ring.node;
+          }
+        }]);
         return BottomBar;
       }());
       cclegacy._RF.pop();
@@ -1571,6 +1676,49 @@ System.register("chunks:///_virtual/BuildPanel.ts", ['./rollupPluginModLoBabelHe
   };
 });
 
+System.register("chunks:///_virtual/clock.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts'], function (exports) {
+  var _createForOfIteratorHelperLoose, cclegacy, RULES;
+  return {
+    setters: [function (module) {
+      _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
+    }, function (module) {
+      cclegacy = module.cclegacy;
+    }, function (module) {
+      RULES = module.RULES;
+    }],
+    execute: function () {
+      exports({
+        businessAfter: businessAfter,
+        realTimeAt: realTimeAt,
+        updateOrderDeadlines: updateOrderDeadlines
+      });
+      cclegacy._RF.push({}, "0b9d5BT+CJMmrCxWwllY3Gl", "clock", undefined);
+      function businessAfter(elapsedSec, nowSec, boostUntil) {
+        var boostedSec = Math.min(elapsedSec, Math.max(0, boostUntil - nowSec));
+        return elapsedSec + boostedSec * (RULES.boostSpeed - 1);
+      }
+      function realTimeAt(businessAt, clock, nowSec, boostUntil) {
+        var remaining = Math.max(0, businessAt - clock.businessSec);
+        var boostedSec = Math.min(remaining / RULES.boostSpeed, Math.max(0, boostUntil - nowSec));
+        return nowSec + boostedSec + (remaining - boostedSec * RULES.boostSpeed);
+      }
+      function updateOrderDeadlines(current, nowSec, boostUntil, pausedSec) {
+        if (pausedSec === void 0) {
+          pausedSec = 0;
+        }
+        for (var _iterator = _createForOfIteratorHelperLoose(current.orders), _step; !(_step = _iterator()).done;) {
+          var _current$rooms$order$;
+          var order = _step.value;
+          var guest = (_current$rooms$order$ = current.rooms[order.roomIndex]) == null ? void 0 : _current$rooms$order$.guest;
+          if (guest) order.expiresAt = realTimeAt(guest.due, current, nowSec, boostUntil);
+          if (order.autoAt !== undefined) order.autoAt += pausedSec;
+        }
+      }
+      cclegacy._RF.pop();
+    }
+  };
+});
+
 System.register("chunks:///_virtual/config.ts", ['cc'], function (exports) {
   var cclegacy;
   return {
@@ -1586,7 +1734,7 @@ System.register("chunks:///_virtual/config.ts", ['cc'], function (exports) {
       var TOP_BAR_HEIGHT = exports('TOP_BAR_HEIGHT', 26);
       var SAVE_INTERVAL = exports('SAVE_INTERVAL', 10);
       var MOCK_AD_MS = exports('MOCK_AD_MS', 1500);
-      var VERSION = exports('VERSION', '0.3.0');
+      var VERSION = exports('VERSION', '0.4.0');
       var WX_APP_ID = exports('WX_APP_ID', 'touristappid');
       var WX_REWARDED_AD_UNITS = exports('WX_REWARDED_AD_UNITS', {
         offline_double: '',
@@ -1595,6 +1743,516 @@ System.register("chunks:///_virtual/config.ts", ['cc'], function (exports) {
         invitation: '',
         weather_charm: ''
       });
+      cclegacy._RF.pop();
+    }
+  };
+});
+
+System.register("chunks:///_virtual/CounterView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './index.ts', './layout.ts', './Portrait.ts', './service.ts', './balance.ts', './flavors.ts'], function (exports) {
+  var _createForOfIteratorHelperLoose, _createClass, _extends, cclegacy, Button, UIOpacity, coins, place, layer, C, WOOD, panel, RED, slab, rect, resizeShield, shield, drawAt, portrait, serviceView, SERVICE, FLAVORS;
+  return {
+    setters: [function (module) {
+      _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
+      _createClass = module.createClass;
+      _extends = module.extends;
+    }, function (module) {
+      cclegacy = module.cclegacy;
+      Button = module.Button;
+      UIOpacity = module.UIOpacity;
+    }, null, function (module) {
+      coins = module.coins;
+      place = module.place;
+      layer = module.layer;
+      C = module.C;
+      WOOD = module.WOOD;
+      panel = module.panel;
+      RED = module.RED;
+      slab = module.slab;
+      rect = module.rect;
+      resizeShield = module.resizeShield;
+      shield = module.shield;
+      drawAt = module.drawAt;
+    }, function (module) {
+      portrait = module.portrait;
+    }, function (module) {
+      serviceView = module.serviceView;
+    }, function (module) {
+      SERVICE = module.SERVICE;
+    }, function (module) {
+      FLAVORS = module.FLAVORS;
+    }],
+    execute: function () {
+      exports({
+        firstServingChoices: firstServingChoices,
+        gratitudeText: gratitudeText
+      });
+      cclegacy._RF.push({}, "54d13GqdINELpJhIHSHlxTV", "CounterView", undefined);
+      var COLORS = {
+        hot: '#eb765f',
+        fresh: '#73cbb5',
+        crisp: '#edbd54',
+        sake: '#b995de',
+        sweet: '#f8aacf',
+        rich: '#f29e5f'
+      };
+      var MARKS = {
+        hot: '热',
+        fresh: '清',
+        crisp: '脆',
+        sake: '酒',
+        sweet: '甜',
+        rich: '香'
+      };
+      var SELECTED = ['#80543a', '#ffcf4a', '#513024'];
+      var RATING_TEXT = exports('RATING_TEXT', {
+        excellent: '绝赞',
+        satisfied: '满意',
+        ordinary: '一般'
+      });
+      function gratitudeText(reward) {
+        switch (reward.kind) {
+          case 'coins':
+            return '立即获得 ' + coins(reward.amount) + ' 铜钱';
+          case 'bag':
+            return reward.bags ? '礼袋 +' + reward.bags : '礼袋已满';
+          case 'bond':
+            return '熟客到访 +' + reward.visits;
+          case 'double':
+            return '本席餐费 ×' + reward.multiplier;
+        }
+      }
+      function flavorTag(parent, layout, flavor, x, y, size, crossed, locked) {
+        if (size === void 0) {
+          size = 12;
+        }
+        if (crossed === void 0) {
+          crossed = false;
+        }
+        if (locked === void 0) {
+          locked = false;
+        }
+        var g = slab(parent, FLAVORS[flavor], {
+          x: x,
+          y: y,
+          w: size,
+          h: size
+        }, locked ? '#59444b' : COLORS[flavor]);
+        layout.localLabel(g.node, MARKS[flavor], size / 2, size / 2, {
+          size: size - 2,
+          align: 'center',
+          ink: locked ? C.dim : C.ink
+        });
+        if (crossed) {
+          for (var i = 1; i < size - 1; i++) {
+            rect(g, i, i, 1, 1, C.red);
+            rect(g, i, size - i - 1, 1, 1, C.red);
+          }
+        }
+      }
+      var CounterView = exports('CounterView', /*#__PURE__*/function () {
+        function CounterView(root, layout, assets, actions) {
+          var _this = this;
+          this.contents = void 0;
+          this.drawing = void 0;
+          this.signature = '';
+          this.currentSeat = 0;
+          this.dishId = void 0;
+          this.toppingId = void 0;
+          this.feedbackAt = -Infinity;
+          this.excellent = false;
+          this.feedback = void 0;
+          this.feedbackOpacity = void 0;
+          this.rating = void 0;
+          this.incident = void 0;
+          this.thanks = void 0;
+          this.hearts = void 0;
+          this.targets = new Map();
+          this.root = root;
+          this.layout = layout;
+          this.assets = assets;
+          this.actions = actions;
+          root.active = false;
+          for (var _i = 0, _arr = [{
+              x: 0,
+              y: 47,
+              w: 216,
+              h: 149
+            }, {
+              x: 0,
+              y: 300,
+              w: 216,
+              h: 84
+            }]; _i < _arr.length; _i++) {
+            var box = _arr[_i];
+            resizeShield(shield(root), box, C.backdrop);
+            panel(root, '吧台木板', _extends({}, box, {
+              x: 3,
+              w: 210
+            }), WOOD);
+          }
+          this.contents = layer(root, '席面');
+          this.feedback = layer(root, '上菜反馈');
+          this.feedbackOpacity = this.feedback.addComponent(UIOpacity);
+          panel(this.feedback, '上菜反馈木牌', {
+            x: 24,
+            y: 241,
+            w: 168,
+            h: 30
+          }, WOOD);
+          this.rating = layout.label(this.feedback, '', 108, 251, {
+            size: 17,
+            align: 'center',
+            ink: C.gold
+          });
+          this.incident = layout.label(this.feedback, '', 108, 264, {
+            size: 8,
+            align: 'center'
+          });
+          var banner = panel(this.feedback, '报恩横幅', {
+            x: 14,
+            y: 273,
+            w: 188,
+            h: 20
+          }, RED);
+          this.thanks = layout.localLabel(banner.node, '', 94, 10, {
+            size: 10,
+            align: 'center'
+          });
+          this.hearts = Array.from({
+            length: 6
+          }, function (_, i) {
+            var g = drawAt(_this.feedback, '爱心 ' + (i + 1), 108, 245);
+            var ink = i % 2 ? '#ff9da4' : '#f76b80';
+            rect(g, -2, 0, 2, 1, ink);
+            rect(g, 1, 0, 2, 1, ink);
+            rect(g, -2, 1, 5, 2, ink);
+            rect(g, -1, 3, 3, 1, ink);
+            rect(g, 0, 4, 1, 1, ink);
+            return g;
+          });
+        }
+        var _proto = CounterView.prototype;
+        _proto.target = function target(name) {
+          return this.targets.get(name);
+        };
+        _proto.reset = function reset() {
+          this.signature = '';
+          this.currentSeat = 0;
+          this.dishId = undefined;
+          this.toppingId = undefined;
+          this.feedbackAt = -Infinity;
+        };
+        _proto.showServing = function showServing(serving, time) {
+          this.feedbackAt = time;
+          this.excellent = serving.rating === 'excellent';
+          this.rating.string = RATING_TEXT[serving.rating] + (this.excellent ? ' · 连击 ×' + serving.combo : '');
+          this.incident.string = serving.incident ? '哎呀，这口请让隔壁先尝！' : '餐费 +' + coins(serving.mealCoins);
+          this.thanks.string = '';
+        };
+        _proto.showGratitude = function showGratitude(reward) {
+          this.thanks.string = '报恩 · ' + gratitudeText(reward);
+        };
+        _proto.sync = function sync(state, open, time) {
+          this.root.active = open;
+          if (!open) return;
+          var active = state.service.active;
+          var signature = JSON.stringify([active == null ? void 0 : active.startedAt, active == null ? void 0 : active.served.length, state.dishes, state.innLevel, this.currentSeat, this.dishId, this.toppingId]);
+          if (this.signature !== signature) {
+            this.signature = signature;
+            var view = serviceView(state);
+            var counter = view.active;
+            if (counter || !this.drawing) this.draw(view, state);
+            // 最后一道菜的演出期间保留席面，避免再触发端菜。
+            if (!counter) {
+              for (var _iterator = _createForOfIteratorHelperLoose((_this$drawing$getComp = (_this$drawing = this.drawing) == null ? void 0 : _this$drawing.getComponentsInChildren(Button)) != null ? _this$drawing$getComp : []), _step; !(_step = _iterator()).done;) {
+                var _this$drawing$getComp, _this$drawing;
+                var button = _step.value;
+                if (button.node.name !== '返回大堂') button.interactable = false;
+              }
+            }
+          }
+          var age = time - this.feedbackAt;
+          var duration = this.thanks.string ? 2.6 : 1.8;
+          this.feedback.active = age < duration;
+          if (!this.feedback.active) return;
+          this.feedbackOpacity.opacity = 255 * Math.min(1, (duration - age) / 0.3);
+          this.thanks.node.parent.active = !!this.thanks.string;
+          for (var _iterator2 = _createForOfIteratorHelperLoose(this.hearts.entries()), _step2; !(_step2 = _iterator2()).done;) {
+            var _step2$value = _step2.value,
+              i = _step2$value[0],
+              heart = _step2$value[1];
+            var phase = age * 1.5 - i * 0.05;
+            heart.node.active = this.excellent && phase >= 0 && phase < 1;
+            if (heart.node.active) {
+              var offset = (i % 3 + 1) * (i < 3 ? -1 : 1);
+              place(heart.node, 108 + offset * (14 + 9 * phase), 243 - Math.round(phase * (13 + 3 * (i % 3))));
+            }
+          }
+        };
+        _proto.draw = function draw(view, state) {
+          var _state$service$active,
+            _state$service$active2,
+            _this2 = this,
+            _view$dishes$find$nam,
+            _view$dishes$find,
+            _view$toppings$find$n,
+            _view$toppings$find;
+          if (this.drawing) {
+            this.drawing.active = false;
+            this.drawing.destroy();
+          }
+          this.targets.clear();
+          var root = layer(this.contents, '本席客人与菜单');
+          this.drawing = root;
+          var counter = view.active;
+          if (!counter) return;
+          if (!counter.seats[this.currentSeat]) this.currentSeat = counter.seats.findIndex(Boolean);
+          this.layout.label(root, '深夜开席', 10, 59, {
+            size: 14,
+            ink: C.gold
+          });
+          this.layout.button(root, '返回大堂', {
+            x: 152,
+            y: 50,
+            w: 56,
+            h: 18
+          }, '返回大堂', this.actions.close, WOOD, undefined, 9);
+          this.layout.label(root, '已上 ' + counter.servedCount + '/' + SERVICE.guests + '   候席 ' + counter.queueRemaining, 10, 76, {
+            size: 9
+          });
+          var earned = (_state$service$active = (_state$service$active2 = state.service.active) == null ? void 0 : _state$service$active2.served.reduce(function (total, item) {
+            return total + item.mealCoins;
+          }, 0)) != null ? _state$service$active : 0;
+          this.layout.label(root, '餐费 ' + coins(earned), 207, 76, {
+            size: 9,
+            align: 'right',
+            ink: C.gold
+          });
+          counter.seats.forEach(function (guest, index) {
+            return _this2.drawSeat(root, guest, index);
+          });
+          var rare = counter.seats.find(function (guest) {
+            return guest == null ? void 0 : guest.rare;
+          });
+          if (rare != null && rare.avoid && rare.clue) {
+            var avoid = view.toppings.find(function (item) {
+              return item.id === rare.avoid;
+            });
+            panel(root, '口味暗号气泡', {
+              x: 7,
+              y: 145,
+              w: 202,
+              h: 27
+            });
+            this.layout.label(root, rare.clue, 12, 153, {
+              size: 9,
+              ink: C.cream
+            });
+            this.layout.label(root, '忌口 ' + avoid.name, 12, 165, {
+              size: 8,
+              ink: '#ffb5a5'
+            });
+            flavorTag(root, this.layout, avoid.flavor, 87, 159, 11, true);
+          } else {
+            this.layout.label(root, '照着心愿配一道主菜和一份加料。', 10, 157, {
+              size: 10
+            });
+          }
+          var selected = '座位 ' + (this.currentSeat + 1) + ' · ' + ((_view$dishes$find$nam = (_view$dishes$find = view.dishes.find(function (item) {
+            return item.id === _this2.dishId;
+          })) == null ? void 0 : _view$dishes$find.name) != null ? _view$dishes$find$nam : '选主菜') + ' + ' + ((_view$toppings$find$n = (_view$toppings$find = view.toppings.find(function (item) {
+            return item.id === _this2.toppingId;
+          })) == null ? void 0 : _view$toppings$find.name) != null ? _view$toppings$find$n : '选加料');
+          this.layout.label(root, selected, 10, 183, {
+            size: 9
+          });
+          var serve = this.layout.button(root, '端上', {
+            x: 157,
+            y: 174,
+            w: 51,
+            h: 18
+          }, '端上', function () {
+            return _this2.serve(_this2.currentSeat);
+          }, RED, undefined, 10);
+          serve.setEnabled(this.dishSelected && this.toppingSelected);
+          this.targets.set(serve.node.name, serve.node);
+          this.drawMenu(root, view);
+        };
+        _proto.drawSeat = function drawSeat(root, guest, index) {
+          var _this3 = this;
+          var x = 7 + index * 68;
+          var name = '吧台座位 ' + (index + 1);
+          var button = this.layout.button(root, name, {
+            x: x,
+            y: 84,
+            w: 66,
+            h: 58
+          }, '', function () {
+            _this3.currentSeat = index;
+            if (_this3.dishSelected && _this3.toppingSelected) _this3.serve(index);else _this3.actions.select();
+          }, this.currentSeat === index ? SELECTED : WOOD);
+          this.targets.set(name, button.node);
+          button.setEnabled(!!guest);
+          if (!guest) {
+            this.layout.label(root, '空座', x + 33, 113, {
+              size: 10,
+              ink: C.dim,
+              align: 'center'
+            });
+            return;
+          }
+          guest.wishes.forEach(function (wish, i) {
+            return flavorTag(root, _this3.layout, wish, x + 6 + i * 14, 87);
+          });
+          if (guest.rare) this.layout.label(root, '稀客', x + 62, 93, {
+            size: 9,
+            ink: C.gold,
+            align: 'right'
+          });
+          var figure = portrait(root, this.layout, this.assets, guest.yokaiId, {
+            fit: {
+              width: 31,
+              height: 29
+            },
+            factor: 0.8
+          });
+          place(figure, x + 33, 129);
+          this.layout.label(root, guest.name, x + 33, 135, {
+            size: 9,
+            align: 'center'
+          });
+        };
+        _proto.drawMenu = function drawMenu(root, view) {
+          var _this4 = this;
+          this.layout.label(root, '主\n菜', 8, 315, {
+            size: 9,
+            ink: C.gold,
+            wrap: {
+              width: 12,
+              height: 20
+            }
+          });
+          this.layout.label(root, '加\n料', 8, 353, {
+            size: 9,
+            ink: C.gold,
+            wrap: {
+              width: 12,
+              height: 20
+            }
+          });
+          view.dishes.filter(function (item) {
+            return item.unlocked;
+          }).forEach(function (dish, i) {
+            var x = 21 + i % 4 * 47;
+            var y = 303 + Math.floor(i / 4) * 19;
+            var name = '主菜 ' + dish.id;
+            var button = _this4.layout.button(root, name, {
+              x: x,
+              y: y,
+              w: 46,
+              h: 18
+            }, '', function () {
+              _this4.dishId = dish.id;
+              _this4.actions.select();
+            }, dish.id === _this4.dishId ? SELECTED : WOOD);
+            _this4.targets.set(name, button.node);
+            _this4.layout.localLabel(button.node, dish.name, 23, 5, {
+              size: 8,
+              align: 'center'
+            });
+            dish.flavors.forEach(function (flavor, tag) {
+              return flavorTag(root, _this4.layout, flavor, x + 14 + tag * 10, y + 9, 8);
+            });
+          });
+          view.toppings.forEach(function (topping, i) {
+            var x = 21 + i % 3 * 63;
+            var y = 342 + Math.floor(i / 3) * 20;
+            var name = '加料 ' + topping.id;
+            var button = _this4.layout.button(root, name, {
+              x: x,
+              y: y,
+              w: 61,
+              h: 19
+            }, '', function () {
+              _this4.toppingId = topping.id;
+              _this4.actions.select();
+            }, topping.id === _this4.toppingId ? SELECTED : WOOD);
+            _this4.targets.set(name, button.node);
+            button.setEnabled(topping.unlocked);
+            _this4.layout.localLabel(button.node, topping.name, 16, topping.unlocked ? 9 : 5, {
+              size: 8,
+              ink: topping.unlocked ? C.cream : C.dim
+            });
+            if (!topping.unlocked) {
+              _this4.layout.localLabel(button.node, 'Lv.' + topping.level + ' 解锁', 16, 13, {
+                size: 7,
+                ink: C.dim
+              });
+            }
+            flavorTag(root, _this4.layout, topping.flavor, x + 3, y + 4, 11, false, !topping.unlocked);
+          });
+        };
+        _proto.serve = function serve(seat) {
+          if (this.dishId && this.toppingId) this.actions.serve({
+            seat: seat,
+            dishId: this.dishId,
+            toppingId: this.toppingId
+          });
+        };
+        _createClass(CounterView, [{
+          key: "feedbackVisible",
+          get: function get() {
+            return this.feedback.activeInHierarchy;
+          }
+        }, {
+          key: "targetSeat",
+          get: function get() {
+            return this.currentSeat;
+          }
+        }, {
+          key: "dishSelected",
+          get: function get() {
+            return this.dishId !== undefined;
+          }
+        }, {
+          key: "toppingSelected",
+          get: function get() {
+            return this.toppingId !== undefined;
+          }
+        }]);
+        return CounterView;
+      }());
+      function firstServingChoices(state, seat) {
+        var _view$active;
+        var view = serviceView(state);
+        var guest = (_view$active = view.active) == null ? void 0 : _view$active.seats[seat];
+        if (!guest) return undefined;
+        var best;
+        for (var _iterator3 = _createForOfIteratorHelperLoose(view.dishes.filter(function (item) {
+            return item.unlocked;
+          })), _step3; !(_step3 = _iterator3()).done;) {
+          var dish = _step3.value;
+          var _loop = function _loop() {
+            var topping = _step4.value;
+            var flavors = dish.flavors;
+            var matches = guest.wishes.filter(function (wish) {
+              return flavors.includes(wish) || topping.flavor === wish;
+            }).length;
+            var score = matches * 2 + Number(topping.id !== guest.avoid);
+            if (!best || score > best.score) best = {
+              dishId: dish.id,
+              toppingId: topping.id,
+              score: score
+            };
+          };
+          for (var _iterator4 = _createForOfIteratorHelperLoose(view.toppings.filter(function (item) {
+              return item.unlocked;
+            })), _step4; !(_step4 = _iterator4()).done;) {
+            _loop();
+          }
+        }
+        return best;
+      }
       cclegacy._RF.pop();
     }
   };
@@ -2493,7 +3151,9 @@ System.register("chunks:///_virtual/economy.ts", ['./rollupPluginModLoBabelHelpe
       }
       function steadyRate(state, tuning) {
         if (tuning === void 0) {
-          tuning = modifiers(state);
+          tuning = modifiers(state, state.activeInn, state.nowSec, {
+            mode: 'steady'
+          });
         }
         return steadyEconomy(state, tuning).rate;
       }
@@ -2508,13 +3168,14 @@ System.register("chunks:///_virtual/economy.ts", ['./rollupPluginModLoBabelHelpe
           var guest = _step.value;
           var weight = tuning.guestWeight(guest);
           weights += weight;
-          stays += weight * guest.staySec;
+          var staySec = guest.staySec * tuning.stayMul;
+          stays += weight * staySec;
           fees += weight * menuFee(state, guest, tuning) * (guest.id === 'sake_tanuki' ? tuning.expectedLeafMul : 1);
-          if (guest.id === 'zashiki_warashi') blessedStays += weight * guest.staySec;
-          if (tuning.autoServe > 0 && tuning.autoServeDelay <= guest.staySec) {
+          if (guest.id === 'zashiki_warashi') blessedStays += weight * staySec;
+          if (tuning.autoServe > 0 && tuning.autoServeDelay <= staySec) {
             // 单位房费倍率下的期望小费，随后按各房分摊的客流统一定价。
             var tipFor = function tipFor(dish, favorite) {
-              return tuning.autoServeDelay <= tuning.orderWindowFor(dish) ? tuning.orderTip(guest, 1, dish, favorite) : 0;
+              return tuning.orderTip(guest, 1, dish, favorite);
             };
             var tip = state.dishes[guest.favorite] !== undefined ? tipFor(guest.favorite, true) : menu.reduce(function (sum, dish) {
               return sum + tipFor(dish, false);
@@ -2545,9 +3206,18 @@ System.register("chunks:///_virtual/economy.ts", ['./rollupPluginModLoBabelHelpe
         };
       }
       function offlineIncome(state, elapsedSec) {
-        return estimateOffline(state, elapsedSec, modifiers(state, state.activeInn, state.nowSec + elapsedSec)).amount;
+        return estimateOffline(state, elapsedSec).amount;
       }
-      function estimateOffline(state, elapsedSec, tuning) {
+      function estimateOffline(state, elapsedSec, at, tuning) {
+        if (at === void 0) {
+          at = state.nowSec + elapsedSec;
+        }
+        if (tuning === void 0) {
+          tuning = modifiers(state, state.activeInn, at, {
+            mode: 'offline',
+            aromaAt: Infinity
+          });
+        }
         if (!Number.isFinite(elapsedSec) || elapsedSec <= 0) return {
           amount: 0,
           visitors: 0
@@ -2557,11 +3227,201 @@ System.register("chunks:///_virtual/economy.ts", ['./rollupPluginModLoBabelHelpe
           throughput = _steadyEconomy.throughput;
         // 房费和实际接待人数都按常速估算，并共用一次离线时长上限。
         var creditedSec = Math.min(elapsedSec, tuning.offlineCapSec);
+        var aroma = state.service.aroma;
+        var aromaSec = aroma ? Math.max(0, Math.min(creditedSec, aroma.until - state.nowSec)) : 0;
+        var aromaRate = aromaSec === 0 ? rate : steadyRate(state, modifiers(state, state.activeInn, at, {
+          mode: 'offline',
+          aromaAt: state.nowSec
+        }));
         return {
-          amount: Math.floor(rate * tuning.offlineMul * creditedSec),
+          amount: Math.floor((rate * (creditedSec - aromaSec) + aromaRate * aromaSec) * tuning.offlineMul),
           visitors: Math.floor(throughput * creditedSec)
         };
       }
+      cclegacy._RF.pop();
+    }
+  };
+});
+
+System.register("chunks:///_virtual/flavors.ts", ['cc'], function (exports) {
+  var cclegacy;
+  return {
+    setters: [function (module) {
+      cclegacy = module.cclegacy;
+    }],
+    execute: function () {
+      cclegacy._RF.push({}, "616b8r4jF9Iy7ZOZecMM9Vv", "flavors", undefined); // 自动同步自 core/src，请改 core/src 后运行 node scripts/sync_core.mjs
+      var FLAVORS = exports('FLAVORS', {
+        hot: '热乎',
+        fresh: '清爽',
+        crisp: '酥脆',
+        sake: '下酒',
+        sweet: '甜润',
+        rich: '浓香'
+      });
+      var DISH_FLAVORS = exports('DISH_FLAVORS', {
+        onigiri: ['fresh', 'rich'],
+        soba: ['hot', 'fresh'],
+        oden: ['hot', 'rich'],
+        warm_sake: ['hot', 'sake'],
+        cucumber_roll: ['fresh', 'crisp'],
+        fried_tofu: ['hot', 'crisp'],
+        grilled_ayu: ['crisp', 'sake'],
+        dango: ['sweet', 'fresh']
+      });
+      var TOPPINGS = exports('TOPPINGS', [{
+        id: 'scallion',
+        name: '葱花',
+        flavor: 'fresh',
+        level: 1
+      }, {
+        id: 'chili_oil',
+        name: '辣油',
+        flavor: 'hot',
+        level: 1
+      }, {
+        id: 'bonito',
+        name: '柴鱼片',
+        flavor: 'rich',
+        level: 1
+      }, {
+        id: 'crisp_nori',
+        name: '脆海苔',
+        flavor: 'crisp',
+        level: 3
+      }, {
+        id: 'sake_cup',
+        name: '小盏清酒',
+        flavor: 'sake',
+        level: 4
+      }, {
+        id: 'honey_bean',
+        name: '蜜红豆',
+        flavor: 'sweet',
+        level: 5
+      }]);
+      var YOKAI_TASTES = exports('YOKAI_TASTES', {
+        kappa: {
+          likes: ['fresh', 'crisp', 'hot'],
+          avoid: 'honey_bean',
+          clue: '清脆一口，听得见水响。',
+          gratitude: 'bag'
+        },
+        chochin: {
+          likes: ['hot', 'crisp', 'rich'],
+          avoid: 'sake_cup',
+          clue: '给灯芯旁留一口酥的。',
+          gratitude: 'coins'
+        },
+        sake_tanuki: {
+          likes: ['sake', 'hot', 'rich'],
+          avoid: 'honey_bean',
+          clue: '葫芦响两声，就该添菜。',
+          gratitude: 'double'
+        },
+        karakasa: {
+          likes: ['sweet', 'fresh', 'crisp'],
+          avoid: 'chili_oil',
+          clue: '伞沿想挂一点甜。',
+          gratitude: 'bag'
+        },
+        nekomata: {
+          likes: ['crisp', 'sake', 'rich'],
+          avoid: 'scallion',
+          clue: '两条尾巴都认鱼香。',
+          gratitude: 'bond'
+        },
+        rokurokubi: {
+          likes: ['hot', 'fresh', 'rich'],
+          avoid: 'chili_oil',
+          clue: '汤气过窗，我就坐好。',
+          gratitude: 'bag'
+        },
+        ittan_momen: {
+          likes: ['fresh', 'rich', 'sweet'],
+          avoid: 'chili_oil',
+          clue: '风一吹，饭香先到。',
+          gratitude: 'bond'
+        },
+        kitsunebi: {
+          likes: ['hot', 'crisp', 'sweet'],
+          avoid: 'sake_cup',
+          clue: '让小火照见酥边。',
+          gratitude: 'double'
+        },
+        makuragaeshi: {
+          likes: ['hot', 'rich', 'sweet'],
+          avoid: 'crisp_nori',
+          clue: '热汤闻着像晒过的枕头。',
+          gratitude: 'bag'
+        },
+        yamabiko: {
+          likes: ['sweet', 'fresh', 'rich'],
+          avoid: 'chili_oil',
+          clue: '叫一声甜，山也答应。',
+          gratitude: 'bond'
+        },
+        tofu_kozo: {
+          likes: ['hot', 'rich', 'fresh'],
+          avoid: 'sake_cup',
+          clue: '给豆腐披件汤衣。',
+          gratitude: 'coins'
+        },
+        azukiarai: {
+          likes: ['sweet', 'rich', 'fresh'],
+          avoid: 'chili_oil',
+          clue: '沙沙声歇了，豆香还在。',
+          gratitude: 'coins'
+        },
+        zashiki_warashi: {
+          likes: ['fresh', 'rich', 'sweet'],
+          avoid: 'sake_cup',
+          clue: '风车转过来，正好开饭。',
+          gratitude: 'coins'
+        },
+        yuki_onna: {
+          likes: ['hot', 'fresh', 'sweet'],
+          avoid: 'chili_oil',
+          clue: '雪停在碗沿，汤还冒气。',
+          gratitude: 'bag'
+        },
+        tengu: {
+          likes: ['hot', 'sake', 'crisp'],
+          avoid: 'honey_bean',
+          clue: '扇子收了，温酒别凉。',
+          gratitude: 'double'
+        },
+        umibozu: {
+          likes: ['crisp', 'sake', 'fresh'],
+          avoid: 'chili_oil',
+          clue: '海风晾干了，鱼该翻面。',
+          gratitude: 'bond'
+        },
+        okuri_inu: {
+          likes: ['crisp', 'sake', 'hot'],
+          avoid: 'scallion',
+          clue: '巷尾的鱼香替我留盏灯。',
+          gratitude: 'bond'
+        },
+        kyubi: {
+          likes: ['hot', 'crisp', 'rich'],
+          avoid: 'honey_bean',
+          clue: '九只礼包，只留一角酥。',
+          gratitude: 'double'
+        },
+        ryujin: {
+          likes: ['hot', 'sake', 'fresh'],
+          avoid: 'bonito',
+          clue: '酒里月亮，别让鱼惊走。',
+          gratitude: 'coins'
+        },
+        nue: {
+          likes: ['hot', 'rich', 'sake'],
+          avoid: 'crisp_nori',
+          clue: '萝卜冒热气，三声同歇。',
+          gratitude: 'bag'
+        }
+      });
       cclegacy._RF.pop();
     }
   };
@@ -2622,6 +3482,7 @@ System.register("chunks:///_virtual/Fx.ts", ['./rollupPluginModLoBabelHelpers.js
           this.rewardText = void 0;
           this.rewardOpacity = void 0;
           this.frameCount = 0;
+          this.visibleRooms = 4;
           this.summaryQueued = 0;
           this.summaryAmount = 0;
           this.summaryAge = 0;
@@ -2802,11 +3663,11 @@ System.register("chunks:///_virtual/Fx.ts", ['./rollupPluginModLoBabelHelpers.js
           caption.outlineWidth = PX;
           caption.updateRenderData(true);
           var halfWidth = caption.node.getComponent(UITransform).width / PX / 2 + 2;
-          var box = roomBox(roomIndex);
+          var box = roomBox(roomIndex, this.visibleRooms);
           var center = box.x + (kind ? box.w / 2 : 36);
           var x = Math.max(halfWidth, Math.min(WIDTH - halfWidth, center));
           // 所有房间的进账都在房区上方出现，避免后排房间的飘字越过前排住客头像。
-          var y = roomBox(0).y - FLOAT_LINE_GAP;
+          var y = roomBox(0, this.visibleRooms).y - FLOAT_LINE_GAP;
           // 相邻飘字横向相交时留出一行。新飘字起步更快，还须避开前一条已经上升的距离。
           var neighbors = this.floating.filter(function (item) {
             return Math.abs(item.x - x) < item.halfWidth + halfWidth;
@@ -2829,8 +3690,9 @@ System.register("chunks:///_virtual/Fx.ts", ['./rollupPluginModLoBabelHelpers.js
             specialRoom: kind ? roomIndex : undefined
           });
         };
-        _proto.sync = function sync(state, now, time) {
+        _proto.sync = function sync(state, now, time, visibleRooms) {
           var _this2 = this;
+          this.visibleRooms = visibleRooms;
           var _inn = inn(state),
             leaves = _inn.leaves;
           var _loop2 = function _loop2() {
@@ -2857,9 +3719,10 @@ System.register("chunks:///_virtual/Fx.ts", ['./rollupPluginModLoBabelHelpers.js
               item = this.createLeaf(leaf.id);
               this.leaves.set(leaf.id, item);
             }
-            var box = roomBox(leaf.roomIndex);
+            var box = roomBox(leaf.roomIndex, visibleRooms);
             // 四列等距排开，最大呼吸幅度下相邻牌子也有各自的点击区域。
-            var x = 28 + leaf.roomIndex % 4 * ((WIDTH - 56) / 3);
+            var columns = Math.min(4, visibleRooms - Math.floor(leaf.roomIndex / 4) * 4);
+            var x = columns < 4 ? box.x + box.w / 2 : 28 + leaf.roomIndex % 4 * ((WIDTH - 56) / 3);
             place(item.node, x, box.y - 3 - slot * 24);
             var scale = 1 + 0.0125 * (1 + Math.sin(time * Math.PI * 2 / 1.45));
             item.node.setScale(scale, scale, 1);
@@ -2962,19 +3825,25 @@ System.register("chunks:///_virtual/Fx.ts", ['./rollupPluginModLoBabelHelpers.js
   };
 });
 
-System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './ad-usage.ts', './balance.ts', './bonds.ts', './daily.ts', './bags.ts', './daily2.ts', './economy.ts', './guests.ts', './modifiers.ts', './offline.ts', './peddler.ts', './rng.ts', './staff.ts', './state.ts'], function (exports) {
-  var _createForOfIteratorHelperLoose, _extends, cclegacy, adStatus, recordAd, RULES, recordBondProgress, recordDailyEvents, BAGS, DAILY, estimateOffline, credit, steadyRate, species, menuFee, fillRooms, drawGuest, modifiers, emptyOfflineReport, offlineReport, pausePeddler, nextPeddlerEvent, advancePeddler, random, scheduleStaff, inn;
+System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './ad-usage.ts', './balance.ts', './clock.ts', './bonds.ts', './daily.ts', './bags.ts', './daily2.ts', './economy.ts', './guests.ts', './modifiers.ts', './offline.ts', './peddler.ts', './rng.ts', './service.ts', './staff.ts', './state.ts'], function (exports) {
+  var _extends, _createForOfIteratorHelperLoose, cclegacy, adStatus, recordAd, BELL, RULES, SERVICE, updateOrderDeadlines, realTimeAt, businessAfter, recordBondProgress, recordDailyEvents, BAGS, DAILY, estimateOffline, credit, steadyRate, species, menuFee, fillRooms, drawGuest, modifiers, emptyOfflineReport, offlineReport, pausePeddler, nextPeddlerEvent, advancePeddler, random, serveCounter, startService, advanceServiceTickets, scheduleStaff, inn;
   return {
     setters: [function (module) {
-      _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
       _extends = module.extends;
+      _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
     }, function (module) {
       cclegacy = module.cclegacy;
     }, function (module) {
       adStatus = module.adStatus;
       recordAd = module.recordAd;
     }, function (module) {
+      BELL = module.BELL;
       RULES = module.RULES;
+      SERVICE = module.SERVICE;
+    }, function (module) {
+      updateOrderDeadlines = module.updateOrderDeadlines;
+      realTimeAt = module.realTimeAt;
+      businessAfter = module.businessAfter;
     }, function (module) {
       recordBondProgress = module.recordBondProgress;
     }, function (module) {
@@ -3004,15 +3873,21 @@ System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.
     }, function (module) {
       random = module.random;
     }, function (module) {
+      serveCounter = module.serveCounter;
+      startService = module.startService;
+      advanceServiceTickets = module.advanceServiceTickets;
+    }, function (module) {
       scheduleStaff = module.scheduleStaff;
     }, function (module) {
       inn = module.inn;
     }],
     execute: function () {
       exports({
+        bellView: bellView,
         claimDaily: claimDaily,
         claimOffline: claimOffline,
         exposeLeaf: exposeLeaf,
+        performAction: performAction,
         serveOrder: serveOrder,
         startBoost: startBoost,
         tick: tick
@@ -3085,37 +3960,23 @@ System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.
         var _inn = inn(state),
           leaves = _inn.leaves,
           orders = _inn.orders;
-        var _loop = function _loop() {
+        while (leaves.length || orders.length) {
           var _leaf$expiresAt;
           var leaf = leaves[0];
           var leafExpiry = (_leaf$expiresAt = leaf == null ? void 0 : leaf.expiresAt) != null ? _leaf$expiresAt : Infinity;
-          var orderIndex = -1,
-            orderExpiry = Infinity;
-          // 料理星级会拉长等待时间，晚开的订单也可能先过期。
-          orders.forEach(function (order, index) {
-            if (order.expiresAt < orderExpiry) {
-              orderIndex = index;
-              orderExpiry = order.expiresAt;
-            }
-          });
           var automaticLeaf = nextAutomatic(leaves);
           var automaticOrder = serveAutomatically ? nextAutomatic(orders) : {
             index: -1,
             at: Infinity
           };
           var automaticAt = Math.min(automaticLeaf.at, automaticOrder.at);
-          var expiry = Math.min(leafExpiry, orderExpiry);
-          if (automaticAt <= expiry && automaticAt <= until) {
+          if (automaticAt <= leafExpiry && automaticAt <= until) {
             if (automaticLeaf.at === automaticAt) settleLeaf(state, leaves.splice(automaticLeaf.index, 1)[0], true, automaticAt, events, true);else settleOrder(state, orders.splice(automaticOrder.index, 1)[0], automaticAt, events, true);
-          } else if (expiry < until) {
-            if (leafExpiry === expiry) settleLeaf(state, leaves.shift(), false, expiry, events);else expireOrder(orders.splice(orderIndex, 1)[0], expiry, events);
+          } else if (leafExpiry < until) {
+            settleLeaf(state, leaves.shift(), false, leafExpiry, events);
           } else {
-            return 1; // break
+            break;
           }
-        };
-
-        while (leaves.length || orders.length) {
-          if (_loop()) break;
         }
       }
       function exposeLeaf(state, id, nowSec) {
@@ -3142,7 +4003,7 @@ System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.
           return order.id === id;
         });
         var order = orders[index];
-        if (!order || nowSec > order.expiresAt) return events;
+        if (!order) return events;
         orders.splice(index, 1);
         var before = events.length;
         settleOrder(state, order, nowSec, events);
@@ -3192,11 +4053,14 @@ System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.
           }, at, events);
           if (!state.discovered.includes(guest.id)) {
             state.discovered.push(guest.id);
-            events.push({
+            var bonus = state.firstVisitBonuses[guest.id];
+            events.push(_extends({
               type: 'discovered',
               yokaiId: guest.id,
               at: at
-            });
+            }, bonus !== undefined && {
+              bonus: bonus
+            }));
           }
         });
         fillRooms(state, at, events);
@@ -3224,6 +4088,149 @@ System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.
         }
         current.nextArrival = current.businessSec + tuning.arrivalInterval;
       }
+      function bellView(state, nowSec) {
+        var _state$bell = state.bell,
+          heat = _state$bell.heat,
+          ringTimes = _state$bell.ringTimes,
+          feverUntil = _state$bell.feverUntil,
+          cooldownUntil = _state$bell.cooldownUntil;
+        var feverRemainingSec = Math.max(0, (feverUntil != null ? feverUntil : nowSec) - nowSec);
+        var fever = feverRemainingSec > 0;
+        var cooldownRemainingSec = fever ? 0 : Math.max(0, (cooldownUntil != null ? cooldownUntil : nowSec) - nowSec);
+        return {
+          heat: !fever && feverUntil !== null ? 0 : heat,
+          fever: fever,
+          feverRemainingSec: feverRemainingSec,
+          cooldownRemainingSec: cooldownRemainingSec,
+          remainingRings: BELL.maxRings - ringTimes.filter(function (at) {
+            return at > nowSec - BELL.windowSec;
+          }).length
+        };
+      }
+      function finishFever(state, events) {
+        var bell = state.bell;
+        var current = inn(state);
+        var at = bell.feverUntil;
+        current.nextArrival = current.businessSec + (current.nextArrival - current.businessSec) * BELL.arrivalMul;
+        bell.heat = 0;
+        bell.feverUntil = null;
+        events.push({
+          type: 'feverEnded',
+          cooldownUntil: bell.cooldownUntil,
+          at: at
+        });
+      }
+      function ringBell(state, events) {
+        var current = inn(state);
+        var at = state.nowSec;
+        var bell = state.bell,
+          boostUntil = state.boostUntil;
+        bell.ringTimes = bell.ringTimes.filter(function (time) {
+          return time > at - BELL.windowSec;
+        });
+        var before = realTimeAt(current.nextArrival, current, at, boostUntil);
+        if (bell.ringTimes.length >= BELL.maxRings) return _extends({
+          effective: false,
+          arrivalAt: before,
+          advancedSec: 0
+        }, bellView(state, at));
+        bell.ringTimes.push(at);
+        var advancedSec = Math.min(BELL.advanceSec, before - at);
+        current.nextArrival = current.businessSec + businessAfter(before - at - advancedSec, at, boostUntil);
+        var started = false;
+        if (bell.feverUntil === null && (bell.cooldownUntil === null || at >= bell.cooldownUntil)) {
+          bell.heat = Math.min(BELL.maxHeat, bell.heat + BELL.heatPerRing);
+          if (bell.heat === BELL.maxHeat) {
+            bell.feverUntil = at + BELL.feverSec;
+            bell.cooldownUntil = bell.feverUntil + BELL.cooldownSec;
+            var _modifiers = modifiers(state),
+              feverArrivalMul = _modifiers.feverArrivalMul;
+            current.nextArrival = current.businessSec + (current.nextArrival - current.businessSec) / feverArrivalMul;
+            started = true;
+          }
+        }
+        var view = bellView(state, at);
+        var arrivalAt = realTimeAt(current.nextArrival, current, at, boostUntil);
+        events.push({
+          type: 'bellRung',
+          heat: view.heat,
+          remainingRings: view.remainingRings,
+          arrivalAt: arrivalAt,
+          advancedSec: advancedSec,
+          at: at
+        });
+        if (started) events.push({
+          type: 'feverStarted',
+          until: bell.feverUntil,
+          at: at
+        });
+        if (current.nextArrival <= current.businessSec) arrive(state, at, events);
+        return _extends({
+          effective: true,
+          arrivalAt: arrivalAt,
+          advancedSec: advancedSec
+        }, view);
+      }
+      function performAction(state, action, nowSec) {
+        if (!Number.isFinite(nowSec) || nowSec < state.nowSec) return {
+          type: 'invalidTime',
+          ok: false,
+          events: []
+        };
+        var events = tick(state, nowSec - state.nowSec, nowSec);
+        var before = events.length;
+        var result;
+        switch (action.type) {
+          case 'serveAll':
+            {
+              var orders = inn(state).orders.splice(0);
+              for (var _iterator = _createForOfIteratorHelperLoose(orders), _step; !(_step = _iterator()).done;) {
+                var order = _step.value;
+                settleOrder(state, order, nowSec, events);
+              }
+              result = {
+                type: action.type,
+                served: orders.length,
+                events: events
+              };
+              break;
+            }
+          case 'ringBell':
+            result = _extends({
+              type: action.type
+            }, ringBell(state, events), {
+              events: events
+            });
+            break;
+          case 'startService':
+            result = _extends({
+              type: action.type
+            }, startService(state, events), {
+              events: events
+            });
+            break;
+          case 'serveCounter':
+            result = _extends({
+              type: action.type
+            }, serveCounter(state, action.seat, action.dishId, action.toppingId, events), {
+              events: events
+            });
+            break;
+        }
+        recordDailyEvents(state, events, before);
+        return result;
+      }
+      function pauseBusiness(state, at, events) {
+        var current = inn(state);
+        if (state.bell.feverUntil !== null && state.bell.feverUntil <= at) {
+          advanceTickets(state, state.bell.feverUntil, events, false);
+          finishFever(state, events);
+        }
+        advanceTickets(state, at, events, false);
+        updateOrderDeadlines(current, at, state.boostUntil, at - state.nowSec);
+        delete current.clock;
+        pausePeddler(state, at);
+      }
       function runSegment(state, start, end, speed, events) {
         var _current$clock;
         var current = inn(state);
@@ -3237,20 +4244,28 @@ System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.
         var limit = clock.businessSec + (end - clock.at) * speed;
         var peddlerAt = nextPeddlerEvent(state, start);
         for (;;) {
+          var _state$bell$feverUnti;
           var nextCheckout = Infinity;
-          for (var _iterator = _createForOfIteratorHelperLoose(current.rooms), _step; !(_step = _iterator()).done;) {
-            var room = _step.value;
+          for (var _iterator2 = _createForOfIteratorHelperLoose(current.rooms), _step2; !(_step2 = _iterator2()).done;) {
+            var room = _step2.value;
             if (room.guest) nextCheckout = Math.min(nextCheckout, room.guest.due);
           }
           var next = Math.min(nextCheckout, current.nextArrival);
-          var businessAt = next <= limit ? Math.min(end, clock.at + (next - clock.businessSec) / speed) : Infinity;
+          var businessAt = clock.at + (next - clock.businessSec) / speed;
+          var feverUntil = (_state$bell$feverUnti = state.bell.feverUntil) != null ? _state$bell$feverUnti : Infinity;
+          if (feverUntil <= end && feverUntil <= peddlerAt && feverUntil <= businessAt) {
+            advanceTickets(state, feverUntil, events, true);
+            current.businessSec = feverUntil === businessAt ? next : clock.businessSec + (feverUntil - clock.at) * speed;
+            finishFever(state, events);
+            continue;
+          }
           if (peddlerAt <= end && peddlerAt <= businessAt) {
             advanceTickets(state, peddlerAt, events, true);
             advancePeddler(state, peddlerAt, events);
             peddlerAt = nextPeddlerEvent(state, peddlerAt);
             continue;
           }
-          if (next > limit) break;
+          if (businessAt > end) break;
           advanceTickets(state, businessAt, events, true);
           current.businessSec = next;
           if (nextCheckout === next) checkout(state, businessAt, events);
@@ -3258,6 +4273,8 @@ System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.
         }
         current.businessSec = limit;
         advanceTickets(state, end, events, true);
+        var firstTicketAt = Math.max(start, clock.at + (SERVICE.firstTicketSec - clock.businessSec) / speed);
+        advanceServiceTickets(state.service, end, firstTicketAt <= end ? firstTicketAt : undefined);
       }
       function tick(state, dtSec, nowSec) {
         var events = [];
@@ -3267,10 +4284,7 @@ System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.
         // 小数时间相减的舍入误差不算缺席，否则逐帧推进会反复重设营业钟。
         var precision = Number.EPSILON * Math.max(Math.abs(nowSec), dtSec);
         var start = windowStart - state.nowSec > precision ? windowStart : state.nowSec;
-        if (start > state.nowSec) {
-          delete inn(state).clock;
-          pausePeddler(state, start);
-        }
+        if (start > state.nowSec) pauseBusiness(state, start, events);
         if (state.boostUntil > start) {
           var end = Math.min(nowSec, state.boostUntil);
           runSegment(state, start, end, modifiers(state, state.activeInn, start).boostSpeed, events);
@@ -3289,6 +4303,7 @@ System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.
         var events = tick(state, nowSec - state.nowSec, nowSec);
         if (hasDay) recordAd(state, 'boost', nowSec);
         state.boostUntil = nowSec + RULES.boostSec;
+        updateOrderDeadlines(inn(state), nowSec, state.boostUntil);
         return events;
       }
       function claimOffline(state, nowSec, doubled) {
@@ -3303,24 +4318,20 @@ System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.
           report: emptyOfflineReport()
         };
         var adReward = doubled && recordAd(state, 'offline_double', nowSec);
-        var tuning = modifiers(state, state.activeInn, nowSec);
-        var estimate = estimateOffline(state, elapsedSec, tuning);
+        var tuning = modifiers(state, state.activeInn, nowSec, {
+          mode: 'offline',
+          aromaAt: Infinity
+        });
+        var estimate = estimateOffline(state, elapsedSec, nowSec, tuning);
         var amount = estimate.amount * (adReward ? tuning.offlineAdMul : 1);
         // 在旧账到账前按离开时的名册抽样，速报中的信物通知排在旧账和关单之后。
         var keepsakeEvents = [];
         var report = offlineReport(state, elapsedSec, estimate.visitors, nowSec, adReward, tuning, keepsakeEvents);
-        // 旧账票单独到账；离线期间的上菜已计入稳态估价，旧订单沿用关单规则。
-        advanceTickets(state, nowSec, events, false);
-        var current = inn(state);
-        for (var _iterator2 = _createForOfIteratorHelperLoose(current.orders), _step2; !(_step2 = _iterator2()).done;) {
-          var order = _step2.value;
-          expireOrder(order, nowSec, events);
-        }
-        current.orders.length = 0;
+        // 离线估算接待和账票单独结算，实际住客和待上菜跟营业钟一起暂停。
+        pauseBusiness(state, nowSec, events);
+        advanceServiceTickets(state.service, nowSec);
         credit(state, amount, nowSec, events);
         events.push.apply(events, keepsakeEvents);
-        delete current.clock;
-        pausePeddler(state, nowSec);
         state.nowSec = nowSec;
         return {
           amount: amount,
@@ -3358,11 +4369,12 @@ System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.
   };
 });
 
-System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './index.ts', './art.ts', './assets.ts', './audio.ts', './config.ts', './layout.ts', './platform.ts', './tutorial.ts', './BottomBar.ts', './BootViews.ts', './Fx.ts', './LobbyExtras.ts', './LobbyView.ts', './NightView.ts', './OrdersView.ts', './RoomsView.ts', './TopBar.ts', './TutorialView.ts', './DexPanel.ts', './NightPanels.ts', './PanelHost.ts', './daily.ts', './game.ts', './landmarks.ts', './staff2.ts', './modifiers.ts', './shop.ts', './state.ts', './economy.ts', './bags2.ts', './keepsakes2.ts', './ad-usage.ts', './ads.ts', './weather.ts'], function (exports) {
-  var _inheritsLoose, _createForOfIteratorHelperLoose, _createClass, _asyncToGenerator, _regeneratorRuntime, cclegacy, _decorator, Canvas, isValid, view, input, Input, profiler, game, Game, KeyCode, Label, UITransform, Vec3, Button, Component, YOKAI_BY_ID, loadAssets, InnAudio, SAVE_INTERVAL, PX, color, C, layer, fitStage, coins, worldToPage, screenPoint, Layout, Platform, Tutorial, BottomBar, MAIN_BUTTONS, LoadingView, TitleView, Fx, LobbyExtras, LobbyView, WeatherView, LandmarkView, PeddlerView, OrdersView, RoomsView, TopBar, TutorialView, invitationCandidates, dailyReady, PanelManager, registerInnPanels, setDay, tick, claimOffline, startBoost, serveOrder, exposeLeaf, claimDaily, LANDMARKS, STAFF, modifiers, listOffers, buy, setFeatured, inn, offlineIncome, openBag, equipKeepsake, adStatus, sendInvitation, acceptPeddler, useWeatherCharm, currentWeather;
+System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './index.ts', './art.ts', './assets.ts', './audio.ts', './config.ts', './layout.ts', './platform.ts', './tutorial.ts', './BottomBar.ts', './BootViews.ts', './CounterView.ts', './Fx.ts', './LobbyExtras.ts', './LobbyView.ts', './NightView.ts', './OrdersView.ts', './RoomsView.ts', './ServiceEntrance.ts', './TopBar.ts', './TutorialView.ts', './DexPanel.ts', './NightPanels.ts', './PanelHost.ts', './daily.ts', './game.ts', './landmarks.ts', './staff2.ts', './modifiers.ts', './shop.ts', './state.ts', './service.ts', './economy.ts', './bags2.ts', './keepsakes2.ts', './ad-usage.ts', './ads.ts', './weather.ts'], function (exports) {
+  var _inheritsLoose, _extends, _createForOfIteratorHelperLoose, _createClass, _asyncToGenerator, _regeneratorRuntime, cclegacy, _decorator, Canvas, isValid, view, input, Input, profiler, game, Game, KeyCode, Label, UITransform, Vec3, Button, Component, YOKAI_BY_ID, loadAssets, InnAudio, SAVE_INTERVAL, PX, color, C, layer, fitStage, coins, worldToPage, screenPoint, Layout, Platform, Tutorial, FIRST_DISH, BottomBar, MAIN_BUTTONS, LoadingView, TitleView, CounterView, firstServingChoices, Fx, LobbyExtras, LobbyView, WeatherView, LandmarkView, PeddlerView, OrdersView, RoomsView, ServiceEntrance, TopBar, TutorialView, invitationCandidates, dailyReady, PanelManager, registerInnPanels, setDay, tick, bellView, claimOffline, startBoost, performAction, serveOrder, exposeLeaf, claimDaily, LANDMARKS, STAFF, modifiers, listOffers, buy, setFeatured, inn, lastServiceReport, offlineIncome, openBag, equipKeepsake, adStatus, sendInvitation, acceptPeddler, useWeatherCharm, currentWeather;
   return {
     setters: [function (module) {
       _inheritsLoose = module.inheritsLoose;
+      _extends = module.extends;
       _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
       _createClass = module.createClass;
       _asyncToGenerator = module.asyncToGenerator;
@@ -3406,12 +4418,16 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
       Platform = module.Platform;
     }, function (module) {
       Tutorial = module.Tutorial;
+      FIRST_DISH = module.FIRST_DISH;
     }, function (module) {
       BottomBar = module.BottomBar;
       MAIN_BUTTONS = module.MAIN_BUTTONS;
     }, function (module) {
       LoadingView = module.LoadingView;
       TitleView = module.TitleView;
+    }, function (module) {
+      CounterView = module.CounterView;
+      firstServingChoices = module.firstServingChoices;
     }, function (module) {
       Fx = module.Fx;
     }, function (module) {
@@ -3427,6 +4443,8 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
     }, function (module) {
       RoomsView = module.RoomsView;
     }, function (module) {
+      ServiceEntrance = module.ServiceEntrance;
+    }, function (module) {
       TopBar = module.TopBar;
     }, function (module) {
       TutorialView = module.TutorialView;
@@ -3441,8 +4459,10 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
       setDay = module.setDay;
     }, function (module) {
       tick = module.tick;
+      bellView = module.bellView;
       claimOffline = module.claimOffline;
       startBoost = module.startBoost;
+      performAction = module.performAction;
       serveOrder = module.serveOrder;
       exposeLeaf = module.exposeLeaf;
       claimDaily = module.claimDaily;
@@ -3458,6 +4478,8 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
       setFeatured = module.setFeatured;
     }, function (module) {
       inn = module.inn;
+    }, function (module) {
+      lastServiceReport = module.lastServiceReport;
     }, function (module) {
       offlineIncome = module.offlineIncome;
     }, function (module) {
@@ -3508,6 +4530,10 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           _this.fx = void 0;
           _this.audio = void 0;
           _this.orders = void 0;
+          _this.serviceEntrance = void 0;
+          _this.counter = void 0;
+          _this.counterOpen = false;
+          _this.reportAt = void 0;
           _this.tutorial = void 0;
           _this.guide = void 0;
           _this.panels = void 0;
@@ -3585,7 +4611,10 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           } else this.step(this.currentTime());
           this.fx.update(this.animationTime, dt);
           var panels = this.panels;
-          panels.updateNotices(dt, (!this.tutorial.prompt || panels.name === 'staff' || panels.name === 'build') && !this.rewardBusy);
+          if (this.reportAt !== undefined && this.animationTime >= this.reportAt && !panels.current && this.canPlay()) {
+            this.openServiceReport();
+          }
+          panels.updateNotices(dt, !this.counterOpen && (!this.tutorial.prompt || panels.name === 'staff' || panels.name === 'build') && !this.rewardBusy);
         };
         _proto.initialize = /*#__PURE__*/function () {
           var _initialize = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee(loading) {
@@ -3712,10 +4741,11 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                   this.guideLayer = layer(this.stage, '引导层');
                   this.guideLayer.active = false;
                   this.guide = new TutorialView(this.guideLayer, layout, assets.sprites.get('keeper'), function () {
-                    _this3.tutorial["continue"]();
-                    _this3.render();
-                  }, function () {
                     return _this3.skipTutorial();
+                  }, function () {
+                    _this3.tutorial.skipStep();
+                    if (_this3.panels.name === 'kitchen' || _this3.panels.name === 'staff') _this3.panels.close();
+                    _this3.render();
                   });
                   this.screen = 'title';
                   loading.root.active = false;
@@ -3760,7 +4790,11 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           });
           this.bottom = new BottomBar(layer(this.floor, '操作栏'), layout, function (button) {
             return _this4.mainAction(button);
-          }, this.platform.adFree('boost'));
+          }, this.platform.adFree('boost'), function () {
+            return _this4.playAction({
+              type: 'ringBell'
+            });
+          });
           this.orders = new OrdersView(layer(this.floor, '点菜气泡'), layout, function (id) {
             return _this4.tapOrder(id);
           });
@@ -3770,7 +4804,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
               return _this4.tapBag();
             },
             openSlot: function openSlot(slot) {
-              if (!_this4.panels.current && _this4.canPlay()) _this4.openPanel({
+              if (!_this4.panels.current && !_this4.counterOpen && _this4.canPlay()) _this4.openPanel({
                 name: 'keepsakes',
                 slot: slot
               });
@@ -3785,6 +4819,32 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
               name: 'peddler',
               until: until
             });
+          });
+          this.serviceEntrance = new ServiceEntrance(layer(this.floor, '大堂快捷操作'), layout, {
+            open: function open() {
+              return _this4.openCounter();
+            },
+            serveAll: function serveAll() {
+              return _this4.playAction({
+                type: 'serveAll'
+              });
+            },
+            report: function report() {
+              return _this4.openFromLobbyReport();
+            }
+          });
+          this.counter = new CounterView(layer(this.floor, '开席吧台'), layout, assets, {
+            close: function close() {
+              return _this4.closeCounter();
+            },
+            select: function select() {
+              return _this4.render();
+            },
+            serve: function serve(action) {
+              return _this4.playAction(_extends({
+                type: 'serveCounter'
+              }, action));
+            }
           });
           this.status = layer(this.main, '状态栏');
           this.top = new TopBar(this.status, layout, {
@@ -3867,11 +4927,11 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
         };
         _proto.onKeyDown = function onKeyDown(event) {
           var _this$panels;
-          if (!((_this$panels = this.panels) != null && _this$panels.current) || this.hidden) return;
-          if (event.keyCode === KeyCode.ESCAPE || event.keyCode === KeyCode.MOBILE_BACK) {
+          if (this.hidden || event.keyCode !== KeyCode.ESCAPE && event.keyCode !== KeyCode.MOBILE_BACK) return;
+          if ((_this$panels = this.panels) != null && _this$panels.current) {
             this.panels.back();
             this.render();
-          }
+          } else if (this.counterOpen) this.closeCounter();
         };
         _proto.currentTime = function currentTime() {
           return Math.max(this.state.nowSec, this.platform.now());
@@ -3913,12 +4973,17 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
             return event.type === 'keepsakeUnlocked' || (event.type === 'orderServed' || event.type === 'guestPaid') && event.auto;
           })) this.save();
         };
-        _proto.play = function play(events, exposedId) {
+        _proto.play = function play(events, exposedId, tray) {
+          if (tray === void 0) {
+            tray = false;
+          }
           if (events.length) {
             var _this$eventLog;
             (_this$eventLog = this.eventLog).push.apply(_this$eventLog, events.slice(-EVENT_LIMIT));
             if (this.eventLog.length > EVENT_LIMIT) this.eventLog.splice(0, this.eventLog.length - EVENT_LIMIT);
-            this.tutorial.observe(events);
+            this.tutorial.observe(events, tray);
+            var trayCount = 0,
+              trayTips = 0;
             for (var _iterator = _createForOfIteratorHelperLoose(events), _step; !(_step = _iterator()).done;) {
               var event = _step.value;
               switch (event.type) {
@@ -3933,15 +4998,34 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                     break;
                   }
                 case 'orderServed':
-                  this.fx.serve(event.roomIndex, event.amount, event.favorite, event.auto);
+                  if (tray && !event.auto) {
+                    trayCount++;
+                    trayTips += event.amount;
+                  } else {
+                    this.fx.serve(event.roomIndex, event.amount, event.favorite, event.auto);
+                    this.audio.play('serve');
+                  }
+                  break;
+                case 'bellRung':
+                  this.bottom.shakeBell();
+                  break;
+                case 'counterServed':
+                  this.counter.showServing(event, this.animationTime);
                   this.audio.play('serve');
+                  break;
+                case 'gratitude':
+                  this.counter.showGratitude(event.reward);
+                  this.audio.play('discover');
+                  break;
+                case 'serviceClosed':
+                  this.reportAt = this.animationTime + 1.55;
                   break;
                 case 'orderExpired':
                   this.orders.expire(event.id, this.animationTime);
                   this.audio.play('expired');
                   break;
                 case 'discovered':
-                  this.panels.announce('新客人：' + YOKAI_BY_ID.get(event.yokaiId).name + '！');
+                  this.panels.announce('图鉴新收录 ' + YOKAI_BY_ID.get(event.yokaiId).name + (event.bonus ? ' · 登门红包 +' + coins(event.bonus) : ''));
                   this.audio.play('discover');
                   break;
                 case 'innLevelUp':
@@ -3978,6 +5062,10 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                   break;
               }
             }
+            if (trayCount) {
+              this.fx.reward('上菜 ×' + trayCount + ' +' + coins(trayTips));
+              this.audio.play('serve');
+            }
             if (this.panels.name === 'dex' && this.viewedDiscoveries < this.state.discovered.length) {
               this.viewedDiscoveries = this.state.discovered.length;
               this.save();
@@ -4005,7 +5093,9 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           var now = (_offline$openedAt = offline == null ? void 0 : offline.openedAt) != null ? _offline$openedAt : this.currentTime();
           var dayIndex = this.platform.dayIndex();
           var inMain = this.screen === 'main';
-          var tuning = inMain ? modifiers(this.state, this.state.activeInn, now) : undefined;
+          var tuning = inMain ? modifiers(this.state, this.state.activeInn, now, {
+            dayIndex: dayIndex
+          }) : undefined;
           var offers = inMain ? listOffers(this.state) : [];
           panels.sync({
             state: this.state,
@@ -4022,28 +5112,80 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           });
           if (!tuning || !tutorial) return;
           var suspended = !!offline || this.rewardBusy;
-          // 用刚结算的帧更新订单，避免倒计时先越过截止时间而漏掉过期淡出。
-          var orderNow = this.state.nowSec;
-          if (!suspended) tutorial.sync(this.state, offers, orderNow, panels.name);
-          this.lobby.sync(this.state, events, this.animationTime);
+          var shop = inn(this.state);
+          var add = offers.find(function (offer) {
+            return offer.action.type === 'addRoom';
+          });
+          var visibleRooms = shop.rooms.length + Number(!!add);
+          var bell = bellView(this.state, now);
+          this.lobby.sync(this.state, events, this.animationTime, visibleRooms);
+          this.lobby.setFever(bell.fever);
           this.lobbyExtras.sync(this.state, this.animationTime);
           this.weather.sync(tuning.weatherId, this.weatherEffects, this.animationTime);
-          this.landmarks.sync(inn(this.state).landmarks);
+          this.landmarks.sync(shop.landmarks);
           this.peddler.sync(this.state.peddler.until, now);
-          this.rooms.sync(this.state, offers, function (index, guest) {
+          this.rooms.sync(this.state, add, visibleRooms, function (index, guest) {
             return _this6.lobby.isMoving(index, guest);
           });
-          this.top.sync(this.state, now, !tutorial.done, tuning.weatherId, dailyReady(this.state.daily));
-          this.bottom.sync(this.state, now, tuning, this.state.discovered.length > this.viewedDiscoveries || this.state.keepsakes.length > this.viewedKeepsakes, suspended);
-          this.leafLayer.active = panels.name === 'none' && !this.rewardBusy;
+          this.bottom.sync(this.state, now, tuning, bell, this.state.discovered.length > this.viewedDiscoveries || this.state.keepsakes.length > this.viewedKeepsakes, suspended);
+          this.leafLayer.active = panels.name === 'none' && !suspended && !this.counterOpen;
           this.orders.layer.active = this.leafLayer.active;
-          this.orders.sync(inn(this.state).orders, orderNow, this.animationTime);
-          this.fx.sync(this.state, now, this.animationTime);
-          var prompt = tutorial.prompt;
-          var guiding = !suspended && (panels.name === 'none' || panels.name === 'build' && prompt === 'addRoom' || panels.name === 'kitchen' && prompt === 'unlockDish');
+          this.orders.sync(shop.orders, visibleRooms, this.animationTime);
+          this.fx.sync(this.state, now, this.animationTime, visibleRooms);
+          this.serviceEntrance.sync(this.state, now, !!lastServiceReport(this.state), this.counterOpen);
+          this.counter.sync(this.state, this.counterOpen, this.animationTime);
+          if (!suspended) tutorial.sync(this.state, offers, {
+            panel: panels.name,
+            counterOpen: this.counterOpen,
+            dishSelected: this.counter.dishSelected,
+            toppingSelected: this.counter.toppingSelected
+          });
+          var prompt = suspended ? undefined : tutorial.prompt;
+          var guiding = !suspended && (panels.name === 'none' || !!prompt);
+          this.top.sync(this.state, now, guiding && !tutorial.done, tuning.weatherId, dailyReady(this.state.daily), bell);
           var target;
-          if (prompt === 'serveOrder' && tutorial.orderId !== undefined) target = this.orders.target(tutorial.orderId);else if (prompt === 'openKitchen') target = this.bottom.target('kitchen');else if (prompt === 'openBuild') target = this.bottom.target('build');else if (prompt === 'unlockDish' || prompt === 'addRoom') target = panels.tutorialTarget(prompt);
-          this.guide.sync(guiding && !tutorial.done, guiding ? prompt : undefined, target, tutorial.needsContinue, this.animationTime, !prompt && this.leafLayer.active ? this.currentLeafHint() : undefined);
+          switch (prompt) {
+            case 'ringBell':
+              target = this.bottom.bellTarget;
+              break;
+            case 'serveTray':
+              target = this.serviceEntrance.trayTarget;
+              break;
+            case 'addRoom':
+              target = this.rooms.addTarget;
+              break;
+            case 'openKitchen':
+              target = this.bottom.target('kitchen');
+              break;
+            case 'unlockDish':
+              target = panels.tutorialTarget('解锁' + FIRST_DISH.name);
+              break;
+            case 'openService':
+            case 'resumeService':
+              target = this.serviceEntrance.openTarget;
+              break;
+            case 'chooseDish':
+            case 'chooseTopping':
+              {
+                var choices = firstServingChoices(this.state, this.counter.targetSeat);
+                if (choices) target = this.counter.target(prompt === 'chooseDish' ? '主菜 ' + choices.dishId : '加料 ' + choices.toppingId);
+                break;
+              }
+            case 'firstServing':
+              target = this.counter.target('端上');
+              break;
+            case 'openBag':
+              target = this.lobbyExtras.bag;
+              break;
+            case 'openStaff':
+              target = this.bottom.target('staff');
+              break;
+            case 'hireWaiter':
+              target = panels.tutorialTarget('雇佣 waiter');
+              break;
+          }
+          var guideHint = this.counter.feedbackVisible ? undefined : tutorial.hint;
+          this.guide.sync(guiding && !tutorial.done, prompt, target, guideHint, this.animationTime, !prompt && this.leafLayer.active ? this.currentLeafHint() : undefined);
         };
         _proto.currentLeafHint = function currentLeafHint() {
           var leaf = inn(this.state).leaves[0];
@@ -4124,7 +5266,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           this.save();
         };
         _proto.openSettings = function openSettings() {
-          if (this.panels.current || this.screen === 'main' && !this.canPlay()) return;
+          if (this.panels.current || this.counterOpen || this.screen === 'main' && !this.canPlay()) return;
           this.feedbackUnavailable = false;
           this.openPanel({
             name: 'settings'
@@ -4140,7 +5282,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           this.render();
         };
         _proto.openFromMain = function openFromMain(panel) {
-          if (!this.panels.current && this.canPlay()) this.openPanel(panel);
+          if (!this.panels.current && !this.counterOpen && this.canPlay()) this.openPanel(panel);
         };
         _proto.closePanel = function closePanel() {
           this.panels.close();
@@ -4148,7 +5290,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
         };
         _proto.mainAction = function mainAction(action) {
           var _this7 = this;
-          if (this.panels.current || !this.canPlay()) return;
+          if (this.panels.current || this.counterOpen || !this.canPlay()) return;
           if (action === 'boost') {
             this.requestOnlineReward('boost', function (now) {
               var events = startBoost(_this7.state, now);
@@ -4160,7 +5302,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           });
         };
         _proto.selectRoom = function selectRoom(index) {
-          if (this.panels.current || !this.canPlay()) return;
+          if (this.panels.current || this.counterOpen || !this.canPlay()) return;
           var _inn = inn(this.state),
             rooms = _inn.rooms;
           if (index < rooms.length) this.openPanel({
@@ -4182,13 +5324,54 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           var result = buy(this.state, action);
           if (result.ok) {
             var _result$events;
-            var guided = this.tutorial.completePurchase(action);
+            var guided = this.tutorial.closeAfterPurchase(action);
             if (guided || this.panels.name === 'room') this.panels.close();
             this.audio.play('buy');
             this.play((_result$events = result.events) != null ? _result$events : []);
             this.save();
           }
           return result;
+        };
+        _proto.openCounter = function openCounter() {
+          if (this.panels.current || this.counterOpen || !this.canPlay()) return;
+          this.step(this.currentTime());
+          if (this.state.service.active) {
+            this.counterOpen = true;
+            this.render();
+            return;
+          }
+          this.counter.reset();
+          var result = performAction(this.state, {
+            type: 'startService'
+          }, this.state.nowSec);
+          this.counterOpen = result.type === 'startService' && result.ok;
+          this.play(result.events);
+          if (this.counterOpen) this.save();
+        };
+        _proto.closeCounter = function closeCounter() {
+          this.counterOpen = false;
+          if (this.reportAt !== undefined) this.openServiceReport();else this.render();
+        };
+        _proto.openFromLobbyReport = function openFromLobbyReport() {
+          if (!this.panels.current && !this.counterOpen && this.canPlay()) this.openServiceReport();
+        };
+        _proto.openServiceReport = function openServiceReport() {
+          var report = lastServiceReport(this.state);
+          if (!report) return;
+          this.counterOpen = false;
+          this.reportAt = undefined;
+          this.openPanel({
+            name: 'serviceReport',
+            report: report
+          });
+        };
+        _proto.playAction = function playAction(action) {
+          if (this.panels.current || !this.canPlay() || this.counterOpen !== (action.type === 'serveCounter')) return;
+          this.step(this.currentTime());
+          if (action.type === 'serveCounter' && !this.state.service.active) return;
+          var result = performAction(this.state, action, this.state.nowSec);
+          this.play(result.events, undefined, action.type === 'serveAll');
+          if (result.events.length) this.save();
         };
         _proto.tapOrder = function tapOrder(id) {
           if (this.panels.current || !this.canPlay()) return;
@@ -4211,7 +5394,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           this.save();
         };
         _proto.tapBag = function tapBag() {
-          if (this.panels.current || !this.canPlay() || !this.state.bags) return;
+          if (this.panels.current || this.counterOpen || !this.canPlay() || !this.state.bags) return;
           this.step(this.currentTime());
           this.play(openBag(this.state, this.state.nowSec));
           this.save();
@@ -4439,7 +5622,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                 step: _this12.tutorial.step,
                 done: _this12.tutorial.done
               } : {
-                step: 'welcome',
+                step: 'ringBell',
                 done: false
               };
             },
@@ -4447,7 +5630,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
               return _this12.skipTutorial();
             },
             ui: function ui() {
-              var _this12$lobbyExtras, _this12$panels$name, _this12$panels, _this12$offline$opene, _this12$offline, _this12$weather$visib, _this12$weather, _this12$landmarks$vis, _this12$landmarks;
+              var _this12$lobbyExtras, _this12$panels$name, _this12$panels, _this12$offline$opene, _this12$offline, _this12$weather$visib, _this12$weather, _this12$landmarks$vis, _this12$landmarks, _this12$lobby$lit, _this12$lobby;
               return {
                 screen: _this12.screen,
                 build: button('build'),
@@ -4461,7 +5644,9 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                 orders: _this12.screen === 'main' ? pageTargets(_this12.orders.targets()) : [],
                 weather: _this12.screen === 'main' ? currentWeather(_this12.state, (_this12$offline$opene = (_this12$offline = _this12.offline) == null ? void 0 : _this12$offline.openedAt) != null ? _this12$offline$opene : _this12.currentTime()) : null,
                 weatherEffects: (_this12$weather$visib = (_this12$weather = _this12.weather) == null ? void 0 : _this12$weather.visible) != null ? _this12$weather$visib : false,
-                landmarks: (_this12$landmarks$vis = (_this12$landmarks = _this12.landmarks) == null ? void 0 : _this12$landmarks.visible) != null ? _this12$landmarks$vis : []
+                landmarks: (_this12$landmarks$vis = (_this12$landmarks = _this12.landmarks) == null ? void 0 : _this12$landmarks.visible) != null ? _this12$landmarks$vis : [],
+                counterOpen: _this12.counterOpen,
+                lanternsLit: (_this12$lobby$lit = (_this12$lobby = _this12.lobby) == null ? void 0 : _this12$lobby.lit) != null ? _this12$lobby$lit : false
               };
             },
             buttons: function buttons() {
@@ -4521,6 +5706,9 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           this.lobbyExtras.clear();
           this.fx.clear();
           this.orders.clear();
+          this.counterOpen = false;
+          this.reportAt = undefined;
+          this.counter.reset();
           this.save();
           this.render();
         };
@@ -4539,8 +5727,8 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
   };
 });
 
-System.register("chunks:///_virtual/guests.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './economy.ts', './modifiers.ts', './rng.ts', './staff.ts', './state.ts'], function (exports) {
-  var _createForOfIteratorHelperLoose, _extends, cclegacy, eligible, species, modifiers, random, scheduleStaff, inn;
+System.register("chunks:///_virtual/guests.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './clock.ts', './economy.ts', './modifiers.ts', './rng.ts', './staff.ts', './state.ts'], function (exports) {
+  var _createForOfIteratorHelperLoose, _extends, cclegacy, OPENING, realTimeAt, eligible, species, credit, modifiers, random, scheduleStaff, inn;
   return {
     setters: [function (module) {
       _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
@@ -4548,8 +5736,13 @@ System.register("chunks:///_virtual/guests.ts", ['./rollupPluginModLoBabelHelper
     }, function (module) {
       cclegacy = module.cclegacy;
     }, function (module) {
+      OPENING = module.OPENING;
+    }, function (module) {
+      realTimeAt = module.realTimeAt;
+    }, function (module) {
       eligible = module.eligible;
       species = module.species;
+      credit = module.credit;
     }, function (module) {
       modifiers = module.modifiers;
     }, function (module) {
@@ -4592,7 +5785,7 @@ System.register("chunks:///_virtual/guests.ts", ['./rollupPluginModLoBabelHelper
           var guest = species(yokaiId);
           room.guest = {
             yokaiId: yokaiId,
-            due: current.businessSec + guest.staySec
+            due: current.businessSec + guest.staySec * tuning.stayMul
           };
           if (state.daily.tasks.length > 0) events.push({
             type: 'guestHosted',
@@ -4600,22 +5793,30 @@ System.register("chunks:///_virtual/guests.ts", ['./rollupPluginModLoBabelHelper
             roomIndex: roomIndex,
             at: at
           });
+          if (!state.discovered.includes(yokaiId) && state.firstVisitBonuses[yokaiId] === undefined) {
+            var amount = OPENING.firstVisitCoins[guest.rarity];
+            state.firstVisitBonuses[yokaiId] = amount;
+            events.push({
+              type: 'firstVisitBonus',
+              yokaiId: yokaiId,
+              amount: amount,
+              at: at
+            });
+            credit(state, amount, at, events);
+          }
           if (random(state) >= tuning.orderChance) continue;
           // 喜好菜已解锁时直接点这道，否则按旧档的解锁顺序均匀抽取。
           var favorite = state.dishes[guest.favorite] !== undefined;
           var menu = Object.keys(state.dishes);
           var dishId = favorite ? guest.favorite : menu[Math.floor(random(state) * menu.length)];
-          var windowSec = tuning.orderWindowFor(dishId);
-          var order = _extends({
+          var order = {
             id: state.nextOrderId++,
             roomIndex: roomIndex,
             yokaiId: yokaiId,
             dishId: dishId,
             favorite: favorite,
-            expiresAt: at + windowSec
-          }, windowSec !== tuning.orderWindow && {
-            windowSec: windowSec
-          });
+            expiresAt: realTimeAt(room.guest.due, current, at, state.boostUntil)
+          };
           var autoAt = scheduleStaff(state, at, tuning.autoServe, tuning.autoServeDelay);
           if (autoAt !== undefined) order.autoAt = autoAt;
           current.orders.push(order);
@@ -4631,15 +5832,18 @@ System.register("chunks:///_virtual/guests.ts", ['./rollupPluginModLoBabelHelper
   };
 });
 
-System.register("chunks:///_virtual/index.ts", ['cc', './balance.ts', './ads2.ts', './ads.ts', './bags.ts', './bonds2.ts', './daily2.ts', './daily.ts', './dishes.ts', './keepsakes.ts', './landmarks.ts', './staff2.ts', './weather2.ts', './weather.ts', './yokai.ts', './economy.ts', './game.ts', './bags2.ts', './keepsakes2.ts', './modifiers.ts', './shop.ts', './save.ts', './state.ts', './ad-usage.ts'], function (exports) {
+System.register("chunks:///_virtual/index.ts", ['cc', './balance.ts', './ads2.ts', './ads.ts', './bags.ts', './bonds2.ts', './daily2.ts', './daily.ts', './dishes.ts', './flavors.ts', './keepsakes.ts', './landmarks.ts', './staff2.ts', './weather2.ts', './weather.ts', './yokai.ts', './economy.ts', './game.ts', './service.ts', './bags2.ts', './keepsakes2.ts', './modifiers.ts', './shop.ts', './save.ts', './state.ts', './ad-usage.ts'], function (exports) {
   var cclegacy;
   return {
     setters: [function (module) {
       cclegacy = module.cclegacy;
     }, function (module) {
       var _setter = {};
+      _setter.BELL = module.BELL;
       _setter.LEVELS = module.LEVELS;
+      _setter.OPENING = module.OPENING;
       _setter.RULES = module.RULES;
+      _setter.SERVICE = module.SERVICE;
       _setter.arrivalInterval = module.arrivalInterval;
       _setter.roomMultiplier = module.roomMultiplier;
       exports(_setter);
@@ -4673,6 +5877,13 @@ System.register("chunks:///_virtual/index.ts", ['cc', './balance.ts', './ads2.ts
       exports('DISHES', module.DISHES);
     }, function (module) {
       var _setter = {};
+      _setter.DISH_FLAVORS = module.DISH_FLAVORS;
+      _setter.FLAVORS = module.FLAVORS;
+      _setter.TOPPINGS = module.TOPPINGS;
+      _setter.YOKAI_TASTES = module.YOKAI_TASTES;
+      exports(_setter);
+    }, function (module) {
+      var _setter = {};
       _setter.KEEPSAKES = module.KEEPSAKES;
       _setter.KEEPSAKE_SLOTS = module.KEEPSAKE_SLOTS;
       exports(_setter);
@@ -4701,12 +5912,19 @@ System.register("chunks:///_virtual/index.ts", ['cc', './balance.ts', './ads2.ts
       exports(_setter);
     }, function (module) {
       var _setter = {};
+      _setter.bellView = module.bellView;
       _setter.claimDaily = module.claimDaily;
       _setter.claimOffline = module.claimOffline;
       _setter.exposeLeaf = module.exposeLeaf;
+      _setter.performAction = module.performAction;
       _setter.serveOrder = module.serveOrder;
       _setter.startBoost = module.startBoost;
       _setter.tick = module.tick;
+      exports(_setter);
+    }, function (module) {
+      var _setter = {};
+      _setter.lastServiceReport = module.lastServiceReport;
+      _setter.serviceView = module.serviceView;
       exports(_setter);
     }, function (module) {
       exports('openBag', module.openBag);
@@ -5871,10 +7089,11 @@ System.register("chunks:///_virtual/LobbyExtras.ts", ['cc', './index.ts', './art
 });
 
 System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './art.ts', './assets.ts', './config.ts', './index.ts', './layout.ts', './Portrait.ts', './RoomsView.ts', './state.ts', './staff2.ts'], function (exports) {
-  var _createForOfIteratorHelperLoose, cclegacy, Tween, tween, UITransform, Sprite, Graphics, YOKAI_BY_ID, STAFF_ART, lobbyFrame, PX, place, point, layer, sprite, rect, C, portrait, footSprite, roomFoot, inn, STAFF_IDS, STAFF;
+  var _createForOfIteratorHelperLoose, _createClass, cclegacy, Tween, tween, UITransform, Sprite, Graphics, YOKAI_BY_ID, STAFF_ART, lobbyFrame, PX, color, place, point, layer, sprite, drawAt, rect, C, portrait, footSprite, roomBox, inn, STAFF_IDS, STAFF;
   return {
     setters: [function (module) {
       _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
+      _createClass = module.createClass;
     }, function (module) {
       cclegacy = module.cclegacy;
       Tween = module.Tween;
@@ -5890,17 +7109,19 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
     }, function (module) {
       PX = module.PX;
     }, null, function (module) {
+      color = module.color;
       place = module.place;
       point = module.point;
       layer = module.layer;
       sprite = module.sprite;
+      drawAt = module.drawAt;
       rect = module.rect;
       C = module.C;
     }, function (module) {
       portrait = module.portrait;
       footSprite = module.footSprite;
     }, function (module) {
-      roomFoot = module.roomFoot;
+      roomBox = module.roomBox;
     }, function (module) {
       inn = module.inn;
     }, function (module) {
@@ -5925,6 +7146,7 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
         function LobbyView(background, motion, layout, assets) {
           this.backdropDetails = void 0;
           this.scenery = void 0;
+          this.lights = void 0;
           this.ceilingRows = 0;
           this.keeper = void 0;
           this.actors = void 0;
@@ -5940,6 +7162,18 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
           place(scenery, 108, 196);
           this.scenery = scenery.getComponent(Sprite);
           this.backdropDetails = layer(background, '天象与客栈地标');
+          var lights = drawAt(background, '灯火通明灯光', 0, 0);
+          for (var _i = 0, _arr = [[67, 72, 7], [170, 72, 7], [29, 102, 4], [46, 102, 4], [63, 102, 4], [80, 102, 4], [97, 102, 4]]; _i < _arr.length; _i++) {
+            var _arr$_i = _arr[_i],
+              x = _arr$_i[0],
+              y = _arr$_i[1],
+              size = _arr$_i[2];
+            rect(lights, x - size, y - size + 2, size * 2 + 1, size * 2 - 2, '#ffae4133');
+            rect(lights, x - size + 2, y - size, size * 2 - 3, size * 2 + 1, '#ffae4144');
+            rect(lights, x - 1, y - 2, 3, 5, '#ffe29ec0');
+          }
+          this.lights = lights.node;
+          this.lights.active = false;
           this.keeper = footSprite(background, '掌柜', assets.sprites.get('keeper'), 1, true);
           place(this.keeper, 66, 148);
           place(sprite(background, '前层柜台', assets.counter), 64.5, 154);
@@ -5962,10 +7196,10 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
           rect(g, -7, -4, 14, 9, C.ink);
           rect(g, -6, -3, 12, 7, C.woodHi);
           rect(g, -5, 0, 10, 1, C.woodLo);
-          for (var _i = 0, _arr = [-4, 0, 4]; _i < _arr.length; _i++) {
-            var x = _arr[_i];
-            rect(g, x - 1, -2, 2, 2, C.gold);
-            rect(g, x - 1, 1, 2, 2, C.goldLo);
+          for (var _i2 = 0, _arr2 = [-4, 0, 4]; _i2 < _arr2.length; _i2++) {
+            var _x = _arr2[_i2];
+            rect(g, _x - 1, -2, 2, 2, C.gold);
+            rect(g, _x - 1, 1, 2, 2, C.goldLo);
           }
           this.actors = layer(motion, '大堂里的客人');
         }
@@ -5979,11 +7213,16 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
           this.scenery.spriteFrame = lobbyFrame(this.assets.lobbyTexture, ceilingRows);
           previous == null || previous.destroy();
         };
+        _proto.setFever = function setFever(fever) {
+          if (this.lights.active === fever) return;
+          this.lights.active = fever;
+          this.scenery.color = color(fever ? '#fff5dc' : '#ffffff');
+        };
         _proto.isMoving = function isMoving(index, guest) {
           var _this$transfers$get;
           return ((_this$transfers$get = this.transfers.get(index)) == null ? void 0 : _this$transfers$get.guest) === guest;
         };
-        _proto.sync = function sync(state, events, animationTime) {
+        _proto.sync = function sync(state, events, animationTime, visibleRooms) {
           var _this = this;
           var shop = inn(state);
           var previous = this.roomGuests;
@@ -6035,11 +7274,11 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
             var event = _step4.value;
             if (event.type === 'guestLeftNoRoom') this.turnAway(event.yokaiId);
           }
-          this.syncStaff(state, events, animationTime);
+          this.syncStaff(state, events, animationTime, visibleRooms);
         };
         _proto.clear = function clear() {
-          for (var _i2 = 0, _Array$from = Array.from(this.actors.children); _i2 < _Array$from.length; _i2++) {
-            var node = _Array$from[_i2];
+          for (var _i3 = 0, _Array$from = Array.from(this.actors.children); _i3 < _Array$from.length; _i3++) {
+            var node = _Array$from[_i3];
             this.remove(node);
           }
           this.queued = [];
@@ -6056,7 +7295,7 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
           Tween.stopAllByTarget(this.abacus);
           this.abacus.angle = 0;
         };
-        _proto.syncStaff = function syncStaff(state, events, time) {
+        _proto.syncStaff = function syncStaff(state, events, time, visibleRooms) {
           var _this2 = this;
           STAFF_IDS.forEach(function (id, index) {
             var _ref3 = _this2.staff.get(id),
@@ -6078,8 +7317,7 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
             var _STAFF_POSITION$waite = STAFF_POSITION.waiter,
               x = _STAFF_POSITION$waite[0],
               y = _STAFF_POSITION$waite[1];
-            var _roomFoot = roomFoot(servedRoom),
-              roomX = _roomFoot[0];
+            var roomX = roomBox(servedRoom, visibleRooms).x + 38;
             var dx = Math.round(Math.max(-16, Math.min(16, (roomX - x) / 4)));
             Tween.stopAllByTarget(waiter);
             tween(waiter).to(0.14, {
@@ -6184,6 +7422,12 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
           node.active = false;
           node.destroy();
         };
+        _createClass(LobbyView, [{
+          key: "lit",
+          get: function get() {
+            return this.lights.active;
+          }
+        }]);
         return LobbyView;
       }());
       cclegacy._RF.pop();
@@ -6191,24 +7435,27 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
   };
 });
 
-System.register("chunks:///_virtual/main", ['./Boot.ts', './GameRoot.ts', './art.ts', './assets.ts', './audio.ts', './config.ts', './layout.ts', './platform.ts', './privacyText.ts', './tutorial.ts', './BootViews.ts', './BottomBar.ts', './Fx.ts', './Keepsake.ts', './LobbyExtras.ts', './LobbyView.ts', './NightView.ts', './OrdersView.ts', './Portrait.ts', './RoomsView.ts', './TopBar.ts', './TutorialView.ts', './BuildPanel.ts', './DexPanel.ts', './Dialogs.ts', './KeepsakePanel.ts', './KitchenPanel.ts', './NightPanels.ts', './PanelHost.ts', './PrivacyPanels.ts', './StaffPanel.ts', './ad-usage.ts', './ads.ts', './bags2.ts', './balance.ts', './bonds.ts', './daily.ts', './ads2.ts', './bags.ts', './bonds2.ts', './daily2.ts', './dishes.ts', './keepsakes.ts', './landmarks.ts', './staff2.ts', './weather2.ts', './yokai.ts', './economy.ts', './game.ts', './guests.ts', './index.ts', './keepsakes2.ts', './modifiers.ts', './offline.ts', './peddler.ts', './rng.ts', './save.ts', './shop.ts', './staff.ts', './state.ts', './weather.ts'], function () {
+System.register("chunks:///_virtual/main", ['./Boot.ts', './GameRoot.ts', './art.ts', './assets.ts', './audio.ts', './config.ts', './layout.ts', './platform.ts', './privacyText.ts', './tutorial.ts', './BootViews.ts', './BottomBar.ts', './CounterView.ts', './Fx.ts', './Keepsake.ts', './LobbyExtras.ts', './LobbyView.ts', './NightView.ts', './OrdersView.ts', './Portrait.ts', './RoomsView.ts', './ServiceEntrance.ts', './TopBar.ts', './TutorialView.ts', './BuildPanel.ts', './DexPanel.ts', './Dialogs.ts', './KeepsakePanel.ts', './KitchenPanel.ts', './NightPanels.ts', './PanelHost.ts', './PrivacyPanels.ts', './ServiceReportPanel.ts', './StaffPanel.ts', './ad-usage.ts', './ads.ts', './bags2.ts', './balance.ts', './bonds.ts', './clock.ts', './daily.ts', './ads2.ts', './bags.ts', './bonds2.ts', './daily2.ts', './dishes.ts', './flavors.ts', './keepsakes.ts', './landmarks.ts', './staff2.ts', './weather2.ts', './yokai.ts', './economy.ts', './game.ts', './guests.ts', './index.ts', './keepsakes2.ts', './modifiers.ts', './offline.ts', './peddler.ts', './rng.ts', './save.ts', './service.ts', './shop.ts', './staff.ts', './state.ts', './weather.ts'], function () {
   return {
-    setters: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+    setters: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
     execute: function () {}
   };
 });
 
 System.register("chunks:///_virtual/modifiers.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './bags.ts', './bonds2.ts', './keepsakes.ts', './landmarks.ts', './staff2.ts', './weather2.ts', './yokai.ts', './state.ts', './weather.ts'], function (exports) {
-  var _createForOfIteratorHelperLoose, cclegacy, arrivalInterval, roomMultiplier, RULES, FEATURED, DISH_STARS, BAGS, BOND_LEVELS, KEEPSAKES, LANDMARKS, STAFF, WEATHER, YOKAI, inn, currentWeather;
+  var _createForOfIteratorHelperLoose, cclegacy, OPENING, arrivalInterval, roomMultiplier, RULES, BELL, SERVICE, FEATURED, DISH_STARS, BAGS, BOND_LEVELS, KEEPSAKES, LANDMARKS, STAFF, WEATHER, YOKAI, inn, currentWeather;
   return {
     setters: [function (module) {
       _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
     }, function (module) {
       cclegacy = module.cclegacy;
     }, function (module) {
+      OPENING = module.OPENING;
       arrivalInterval = module.arrivalInterval;
       roomMultiplier = module.roomMultiplier;
       RULES = module.RULES;
+      BELL = module.BELL;
+      SERVICE = module.SERVICE;
       FEATURED = module.FEATURED;
       DISH_STARS = module.DISH_STARS;
     }, function (module) {
@@ -6233,8 +7480,8 @@ System.register("chunks:///_virtual/modifiers.ts", ['./rollupPluginModLoBabelHel
     execute: function () {
       exports('modifiers', modifiers);
       cclegacy._RF.push({}, "c464bR4AntGAbEVor//g+NG", "modifiers", undefined);
-      function modifiers(state, innIndex, nowSec, _ctx) {
-        var _state$staff$waiter, _state$staff$accounta, _state$staff$greeter, _state$staff$chef, _STAFF$greeter$arriva, _STAFF$waiter$chance$, _STAFF$waiter$delay$w, _STAFF$accountant$cha, _STAFF$accountant$del, _STAFF$accountant$int, _STAFF$greeter$rare$g, _STAFF$chef$fee$chef, _STAFF$chef$offline$c;
+      function modifiers(state, innIndex, nowSec, ctx) {
+        var _state$staff$waiter, _state$staff$accounta, _state$staff$greeter, _state$staff$chef, _STAFF$greeter$arriva, _ctx$mode, _STAFF$waiter$chance$, _STAFF$waiter$delay$w, _STAFF$accountant$cha, _STAFF$accountant$del, _STAFF$accountant$int, _ctx$mode2, _STAFF$greeter$rare$g, _STAFF$chef$fee$chef, _STAFF$chef$offline$c, _ctx$aromaAt, _state$service$active;
         if (innIndex === void 0) {
           innIndex = state.activeInn;
         }
@@ -6247,8 +7494,12 @@ System.register("chunks:///_virtual/modifiers.ts", ['./rollupPluginModLoBabelHel
         var greeter = ((_state$staff$greeter = state.staff.greeter) != null ? _state$staff$greeter : 0) - 1;
         var chef = ((_state$staff$chef = state.staff.chef) != null ? _state$staff$chef : 0) - 1;
         var arrivalSpeed = (_STAFF$greeter$arriva = STAFF.greeter.arrival[greeter]) != null ? _STAFF$greeter$arriva : 1;
+        var opening = state.innLevel <= OPENING.maxLevel;
+        var fever = ((_ctx$mode = ctx == null ? void 0 : ctx.mode) != null ? _ctx$mode : 'online') === 'online' && state.bell.feverUntil !== null && nowSec < state.bell.feverUntil;
+        var feverArrivalMul = fever ? BELL.arrivalMul : 1;
         var signInterval = arrivalInterval(current.signLevel);
-        var interval = signInterval / arrivalSpeed;
+        var stayMul = opening ? OPENING.stayFactor : 1;
+        var interval = signInterval * (opening ? OPENING.arrivalFactor : 1) / (arrivalSpeed * feverArrivalMul);
         var roomFeeMul = current.rooms.map(function (room) {
           return roomMultiplier(room.level);
         });
@@ -6257,7 +7508,7 @@ System.register("chunks:///_virtual/modifiers.ts", ['./rollupPluginModLoBabelHel
         var autoExpose = (_STAFF$accountant$cha = STAFF.accountant.chance[accountant]) != null ? _STAFF$accountant$cha : 0;
         var autoExposeDelay = (_STAFF$accountant$del = STAFF.accountant.delay[accountant]) != null ? _STAFF$accountant$del : 0;
         var autoExposeInterest = (_STAFF$accountant$int = STAFF.accountant.interest[accountant]) != null ? _STAFF$accountant$int : 0;
-        var boostSpeed = nowSec < state.boostUntil ? RULES.boostSpeed : 1;
+        var boostSpeed = ((_ctx$mode2 = ctx == null ? void 0 : ctx.mode) != null ? _ctx$mode2 : 'online') === 'online' && nowSec < state.boostUntil ? RULES.boostSpeed : 1;
         var blessed = current.rooms.some(function (room) {
           var _room$guest;
           return ((_room$guest = room.guest) == null ? void 0 : _room$guest.yokaiId) === 'zashiki_warashi';
@@ -6277,6 +7528,36 @@ System.register("chunks:///_virtual/modifiers.ts", ['./rollupPluginModLoBabelHel
           rare: 1,
           legendary: 1
         };
+        if (opening) sources.push({
+          key: 'opening',
+          label: '开店热闹期',
+          effect: "\u5230\u5E97\u95F4\u9694 \xD7" + OPENING.arrivalFactor + "\uFF0C\u4F4F\u5E97\u65F6\u957F \xD7" + stayMul
+        });
+        if (fever) {
+          feeMul *= BELL.feeMul;
+          sources.push({
+            key: 'bellFever',
+            label: '灯火通明',
+            effect: "\u5230\u5BA2\u901F\u5EA6 \xD7" + BELL.arrivalMul + "\uFF0C\u623F\u8D39 \xD7" + BELL.feeMul
+          });
+        }
+        var aroma = state.service.aroma;
+        if ((ctx == null ? void 0 : ctx.mode) !== 'steady' && aroma && ((_ctx$aromaAt = ctx == null ? void 0 : ctx.aromaAt) != null ? _ctx$aromaAt : nowSec) < aroma.until) {
+          feeMul *= aroma.multiplier;
+          sources.push({
+            key: 'serviceAroma',
+            label: '今夜余香',
+            effect: "\u623F\u8D39 \xD7" + aroma.multiplier
+          });
+        }
+        var serviceComboMul = function serviceComboMul(combo) {
+          return Math.min(1 + SERVICE.comboStep * combo, SERVICE.maxComboMul);
+        };
+        if ((_state$service$active = state.service.active) != null && _state$service$active.combo) sources.push({
+          key: 'serviceCombo',
+          label: '开席连击',
+          effect: "\u7EDD\u8D5E\u9910\u8D39 \xD7" + serviceComboMul(state.service.active.combo)
+        });
         if (current.signLevel > 1) sources.push({
           key: 'sign',
           label: '招牌',
@@ -6378,7 +7659,7 @@ System.register("chunks:///_virtual/modifiers.ts", ['./rollupPluginModLoBabelHel
         })) sources.push({
           key: 'dishStars',
           label: '料理星级',
-          effect: "\u6BCF\u9AD8\u4E00\u661F\u5C0F\u8D39\u589E\u52A0 " + DISH_STARS.tipPerStar * 100 + "% \u57FA\u7840\u989D\uFF0C\u7B49\u5F85\u65F6\u95F4 +" + DISH_STARS.windowPerStar + " \u79D2"
+          effect: "\u6BCF\u9AD8\u4E00\u661F\u5C0F\u8D39\u589E\u52A0 " + DISH_STARS.tipPerStar * 100 + "% \u57FA\u7840\u989D"
         });
         function bondFeeMul(guest) {
           var _state$bonds$guest$id, _state$bonds$guest$id2, _BOND_LEVELS$feeMul, _BOND_LEVELS;
@@ -6407,9 +7688,6 @@ System.register("chunks:///_virtual/modifiers.ts", ['./rollupPluginModLoBabelHel
           var _state$dishes$dishId;
           return ((_state$dishes$dishId = state.dishes[dishId]) != null ? _state$dishes$dishId : 1) - 1;
         };
-        var orderWindowFor = function orderWindowFor(dishId) {
-          return RULES.orderWindow + extraStars(dishId) * DISH_STARS.windowPerStar;
-        };
         function orderTip(guest, roomMul, dishId, favorite, service) {
           if (service === void 0) {
             service = 'offline';
@@ -6424,14 +7702,14 @@ System.register("chunks:///_virtual/modifiers.ts", ['./rollupPluginModLoBabelHel
         return {
           arrivalMul: RULES.arrivalSec / interval,
           arrivalInterval: interval,
+          stayMul: stayMul,
+          feverArrivalMul: feverArrivalMul,
           boostSpeed: boostSpeed,
           weatherId: weatherId,
           rareMul: rareMul,
           feeMul: feeMul,
           tipMul: RULES.tip,
           orderChance: RULES.orderChance,
-          orderWindow: RULES.orderWindow,
-          orderWindowFor: orderWindowFor,
           offlineMul: offlineMul,
           offlineCapSec: offlineCapSec,
           offlineAdMul: RULES.adFactor,
@@ -6455,7 +7733,8 @@ System.register("chunks:///_virtual/modifiers.ts", ['./rollupPluginModLoBabelHel
           expectedLeafMul: expectedLeafMul,
           guestWeight: guestWeight,
           guestFeeMul: guestFeeMul,
-          orderTip: orderTip
+          orderTip: orderTip,
+          serviceComboMul: serviceComboMul
         };
       }
       cclegacy._RF.pop();
@@ -7055,8 +8334,8 @@ System.register("chunks:///_virtual/offline.ts", ['./rollupPluginModLoBabelHelpe
   };
 });
 
-System.register("chunks:///_virtual/OrdersView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './index.ts', './config.ts', './layout.ts', './RoomsView.ts', './dishes.ts', './balance.ts'], function (exports) {
-  var _createForOfIteratorHelperLoose, cclegacy, Button, Graphics, UIOpacity, HEIGHT, WIDTH, bevel, C, drawAt, rect, Progress, roomBox, DISHES, RULES;
+System.register("chunks:///_virtual/OrdersView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './index.ts', './config.ts', './layout.ts', './RoomsView.ts', './dishes.ts'], function (exports) {
+  var _createForOfIteratorHelperLoose, cclegacy, Button, Graphics, UIOpacity, HEIGHT, WIDTH, place, drawAt, rect, C, roomBox, DISHES;
   return {
     setters: [function (module) {
       _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
@@ -7069,17 +8348,14 @@ System.register("chunks:///_virtual/OrdersView.ts", ['./rollupPluginModLoBabelHe
       HEIGHT = module.HEIGHT;
       WIDTH = module.WIDTH;
     }, function (module) {
-      bevel = module.bevel;
-      C = module.C;
+      place = module.place;
       drawAt = module.drawAt;
       rect = module.rect;
-      Progress = module.Progress;
+      C = module.C;
     }, function (module) {
       roomBox = module.roomBox;
     }, function (module) {
       DISHES = module.DISHES;
-    }, function (module) {
-      RULES = module.RULES;
     }],
     execute: function () {
       cclegacy._RF.push({}, "2e605gNextHT6XqjOzEXtLs", "OrdersView", undefined);
@@ -7087,7 +8363,7 @@ System.register("chunks:///_virtual/OrdersView.ts", ['./rollupPluginModLoBabelHe
       var DISH_NAMES = new Map(DISHES.map(function (dish) {
         return [dish.id, dish.name];
       }));
-      var BUBBLE_THEME = ['#45303c', '#dca75a', '#33232f'];
+      var BUBBLE_THEME = [C.cream, C.gold, '#b68a45'];
       var OrdersView = exports('OrdersView', /*#__PURE__*/function () {
         function OrdersView(layer, layout, serve) {
           this.bubbles = new Map();
@@ -7097,21 +8373,20 @@ System.register("chunks:///_virtual/OrdersView.ts", ['./rollupPluginModLoBabelHe
           this.serve = serve;
         }
         var _proto = OrdersView.prototype;
-        _proto.sync = function sync(orders, now, time) {
+        _proto.sync = function sync(orders, visibleRooms, time) {
           var live = new Set();
           for (var _iterator = _createForOfIteratorHelperLoose(orders), _step; !(_step = _iterator()).done;) {
             var order = _step.value;
-            var remaining = order.expiresAt - now;
-            if (remaining < 0) continue;
             live.add(order.id);
             var bubble = this.bubbles.get(order.id);
             if (!bubble) {
-              bubble = this.create(order, time);
+              bubble = this.create(order, time, visibleRooms);
               this.bubbles.set(order.id, bubble);
             }
-            bubble.progress.sync(remaining / RULES.orderWindow);
-            var blink = remaining <= 5 && Math.floor(time * 5) % 2 === 0 ? 145 : 255;
-            bubble.opacity.opacity = blink * Math.min(1, (time - bubble.appeared) / 0.12);
+            var room = roomBox(order.roomIndex, visibleRooms);
+            place(bubble.node, room.x, room.y + 11);
+            place(bubble.art, WIDTH / 2 + 1, HEIGHT / 2 - Number(Math.sin(time * 2 * Math.PI / 1.2) > 0));
+            bubble.opacity.opacity = 255 * Math.min(1, (time - bubble.appeared) / 0.12);
           }
           for (var _iterator2 = _createForOfIteratorHelperLoose(this.bubbles), _step2; !(_step2 = _iterator2()).done;) {
             var _step2$value = _step2.value,
@@ -7179,9 +8454,9 @@ System.register("chunks:///_virtual/OrdersView.ts", ['./rollupPluginModLoBabelHe
           bubble.node.active = false;
           bubble.node.destroy();
         };
-        _proto.create = function create(order, time) {
+        _proto.create = function create(order, time, visibleRooms) {
           var _this = this;
-          var room = roomBox(order.roomIndex);
+          var room = roomBox(order.roomIndex, visibleRooms);
           // 叶钱牌会伸进客房格上沿约 10 像素，气泡从 11 开始，两块点击区域不重叠。
           // 价格牌与上下两排的点击区域相互独立。
           var box = {
@@ -7190,38 +8465,32 @@ System.register("chunks:///_virtual/OrdersView.ts", ['./rollupPluginModLoBabelHe
             w: 50,
             h: 17
           };
-          var button = this.layout.button(this.layer, '点菜 #' + order.id, box, '', function () {
+          var node = this.layout.button(this.layer, '点菜 #' + order.id, box, '', function () {
             return _this.serve(order.id);
-          }, BUBBLE_THEME);
-          var node = button.node;
-          // 底板和菜名占左栏，触控仍覆盖房间宽度，右栏头像始终可见。
-          var plate = node.getComponent(Graphics);
-          plate.clear();
-          bevel(plate, 27, box.h, BUBBLE_THEME);
+          }, BUBBLE_THEME).node;
+          node.getComponent(Graphics).clear();
+          var plate = drawAt(node, '奶白点菜单', WIDTH / 2 + 1, HEIGHT / 2);
+          rect(plate, 0, 0, 28, 14, C.goldLo);
+          rect(plate, 1, 1, 26, 12, C.cream);
+          rect(plate, 1, 1, 26, 1, C.gold);
+          rect(plate, 20, 14, 4, 1, C.goldLo);
+          rect(plate, 21, 15, 2, 1, C.goldLo);
           var dish = DISH_NAMES.get(order.dishId);
-          this.layout.localLabel(node, dish, 13.5, 7, {
-            size: Math.min(12, Math.floor(25 / dish.length)),
+          this.layout.localLabel(plate.node, dish, 14, 7, {
+            size: Math.min(10, Math.floor(25 / dish.length)),
             align: 'center',
-            ink: C.cream
+            ink: C.ink
           });
           if (order.favorite) {
-            // 爱心放在气泡右上角外侧，不占菜名的位置
-            var heart = drawAt(node, '喜好料理', WIDTH / 2 + 22, HEIGHT / 2 - 3);
-            rect(heart, 0, 0, 2, 1, '#ff9587');
-            rect(heart, 3, 0, 2, 1, '#ff9587');
-            rect(heart, 0, 1, 5, 2, '#ff9587');
-            rect(heart, 1, 3, 3, 1, '#ff9587');
-            rect(heart, 2, 4, 1, 1, '#ff9587');
+            rect(plate, 23, 0, 2, 1, C.red);
+            rect(plate, 26, 0, 2, 1, C.red);
+            rect(plate, 23, 1, 5, 2, C.red);
+            rect(plate, 24, 3, 3, 1, C.red);
+            rect(plate, 25, 4, 1, 1, C.red);
           }
-          var progress = new Progress(node, {
-            x: WIDTH / 2 + 3,
-            y: HEIGHT / 2 + 13,
-            w: 21,
-            h: 2
-          });
           return {
             node: node,
-            progress: progress,
+            art: plate.node,
             opacity: node.addComponent(UIOpacity),
             appeared: time
           };
@@ -7233,8 +8502,8 @@ System.register("chunks:///_virtual/OrdersView.ts", ['./rollupPluginModLoBabelHe
   };
 });
 
-System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './index.ts', './art.ts', './config.ts', './layout.ts', './BuildPanel.ts', './DexPanel.ts', './Dialogs.ts', './KeepsakePanel.ts', './KitchenPanel.ts', './NightPanels.ts', './PrivacyPanels.ts', './StaffPanel.ts', './keepsakes.ts', './state.ts', './staff2.ts', './ad-usage.ts', './weather.ts'], function (exports) {
-  var _createForOfIteratorHelperLoose, _createClass, cclegacy, ScrollView, Button, Node, YOKAI_BY_ID, PX, TOP_BAR_HEIGHT, HEIGHT, layer, panel, C, resizeShield, adCaption, shield, WOOD, buildSheetHeight, buildPanel, invitationCandidates, dexPanel, roomDialog, offlineDialog, settingsDialog, adDialog, keepsakeSheetHeight, keepsakePanel, kitchenPanel, weatherPanel, dailyPanel, peddlerDialog, privacyDialog, privacyPolicy, STAFF_SHEET_HEIGHT, staffPanel, bonusPanel, KEEPSAKES, inn, STAFF_IDS, adStatus, currentWeather;
+System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './index.ts', './art.ts', './config.ts', './layout.ts', './BuildPanel.ts', './DexPanel.ts', './Dialogs.ts', './KeepsakePanel.ts', './KitchenPanel.ts', './NightPanels.ts', './PrivacyPanels.ts', './ServiceReportPanel.ts', './StaffPanel.ts', './keepsakes.ts', './state.ts', './staff2.ts', './ad-usage.ts', './weather.ts'], function (exports) {
+  var _createForOfIteratorHelperLoose, _createClass, cclegacy, ScrollView, Button, Node, YOKAI_BY_ID, PX, TOP_BAR_HEIGHT, HEIGHT, layer, panel, C, resizeShield, adCaption, shield, WOOD, buildSheetHeight, buildPanel, invitationCandidates, dexPanel, roomDialog, offlineDialog, settingsDialog, adDialog, keepsakeSheetHeight, keepsakePanel, kitchenPanel, weatherPanel, dailyPanel, peddlerDialog, privacyDialog, privacyPolicy, serviceReportPanel, STAFF_SHEET_HEIGHT, staffPanel, bonusPanel, KEEPSAKES, inn, STAFF_IDS, adStatus, currentWeather;
   return {
     setters: [function (module) {
       _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
@@ -7281,6 +8550,8 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
     }, function (module) {
       privacyDialog = module.privacyDialog;
       privacyPolicy = module.privacyPolicy;
+    }, function (module) {
+      serviceReportPanel = module.serviceReportPanel;
     }, function (module) {
       STAFF_SHEET_HEIGHT = module.STAFF_SHEET_HEIGHT;
       staffPanel = module.staffPanel;
@@ -7464,9 +8735,9 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
           this.bounds = bounds;
           this.placeContent();
         };
-        _proto.tutorialTarget = function tutorialTarget(step) {
+        _proto.tutorialTarget = function tutorialTarget(name) {
           var _this$visible$getChil, _this$visible;
-          return (_this$visible$getChil = (_this$visible = this.visible) == null ? void 0 : _this$visible.getChildByName(step === 'unlockDish' ? '解锁黄瓜卷' : '加盖客房价格')) != null ? _this$visible$getChil : undefined;
+          return (_this$visible$getChil = (_this$visible = this.visible) == null ? void 0 : _this$visible.getChildByName(name)) != null ? _this$visible$getChil : undefined;
         };
         _proto.sync = function sync(context) {
           var _this$registry$get, _this$visible2, _content$sheet$height, _this$visible$getComp;
@@ -7653,11 +8924,19 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
             }
           };
         });
-        manager.register('kitchen', function (_entry, _ref10) {
-          var state = _ref10.state,
-            offers = _ref10.offers;
-          var relevant = offers.filter(function (_ref11) {
-            var action = _ref11.action;
+        manager.register('serviceReport', function (_ref10) {
+          var report = _ref10.report;
+          return {
+            draw: function draw(root) {
+              return serviceReportPanel(root, layout, report, actions.close);
+            }
+          };
+        });
+        manager.register('kitchen', function (_entry, _ref11) {
+          var state = _ref11.state,
+            offers = _ref11.offers;
+          var relevant = offers.filter(function (_ref12) {
+            var action = _ref12.action;
             return action.type === 'unlockDish' || action.type === 'upgradeDish';
           });
           return {
@@ -7670,11 +8949,11 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
             }
           };
         });
-        manager.register('dex', function (entry, _ref12) {
+        manager.register('dex', function (entry, _ref13) {
           var _entry$selection;
-          var state = _ref12.state,
-            now = _ref12.now,
-            busy = _ref12.busy;
+          var state = _ref13.state,
+            now = _ref13.now,
+            busy = _ref13.busy;
           var selection = (_entry$selection = entry.selection) != null ? _entry$selection : state.discovered[state.discovered.length - 1];
           var candidates = invitationCandidates(state);
           var status = adStatus(state, 'invitation', now);
@@ -7698,11 +8977,11 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
             }
           };
         });
-        manager.register('weather', function (_entry, _ref13) {
+        manager.register('weather', function (_entry, _ref14) {
           var _state$weatherOverrid, _state$weatherOverrid2;
-          var state = _ref13.state,
-            now = _ref13.now,
-            busy = _ref13.busy;
+          var state = _ref14.state,
+            now = _ref14.now,
+            busy = _ref14.busy;
           var kind = currentWeather(state, now);
           var overrideLeft = Math.max(0, Math.ceil(((_state$weatherOverrid = (_state$weatherOverrid2 = state.weatherOverride) == null ? void 0 : _state$weatherOverrid2.until) != null ? _state$weatherOverrid : now) - now));
           var status = adStatus(state, 'weather_charm', now);
@@ -7718,9 +8997,9 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
             }
           };
         });
-        manager.register('daily', function (_entry, _ref14) {
-          var state = _ref14.state,
-            busy = _ref14.busy;
+        manager.register('daily', function (_entry, _ref15) {
+          var state = _ref15.state,
+            busy = _ref15.busy;
           return {
             data: [state.daily, busy],
             sheet: {
@@ -7732,11 +9011,11 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
             }
           };
         });
-        manager.register('peddler', function (_ref15, _ref16) {
-          var until = _ref15.until;
-          var state = _ref16.state,
-            now = _ref16.now,
-            busy = _ref16.busy;
+        manager.register('peddler', function (_ref16, _ref17) {
+          var until = _ref16.until;
+          var state = _ref17.state,
+            now = _ref17.now,
+            busy = _ref17.busy;
           var left = state.peddler.until === until ? Math.max(0, Math.ceil(until - now)) : 0;
           var status = adStatus(state, 'peddler', now);
           var free = actions.adFree('peddler');
@@ -7749,9 +9028,9 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
             }
           };
         });
-        manager.register('keepsakes', function (_ref17, _ref18) {
-          var slot = _ref17.slot;
-          var state = _ref18.state;
+        manager.register('keepsakes', function (_ref18, _ref19) {
+          var slot = _ref18.slot;
+          var state = _ref19.state;
           return {
             data: [state.keepsakes, state.shelf],
             sheet: {
@@ -7765,10 +9044,10 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
             }
           };
         });
-        manager.register('room', function (_ref19, _ref20) {
-          var index = _ref19.index;
-          var state = _ref20.state,
-            offers = _ref20.offers;
+        manager.register('room', function (_ref20, _ref21) {
+          var index = _ref20.index;
+          var state = _ref21.state,
+            offers = _ref21.offers;
           var relevant = offers.filter(function (offer) {
             return offer.action.type === 'upgradeRoom' && offer.action.index === index;
           });
@@ -7782,12 +9061,12 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
             }
           };
         });
-        manager.register('offline', function (_ref21, _ref22) {
-          var quote = _ref21.quote;
-          var state = _ref22.state,
-            busy = _ref22.busy,
-            offlineHint = _ref22.offlineHint,
-            offlineAdUnavailable = _ref22.offlineAdUnavailable;
+        manager.register('offline', function (_ref22, _ref23) {
+          var quote = _ref22.quote;
+          var state = _ref23.state,
+            busy = _ref23.busy,
+            offlineHint = _ref23.offlineHint,
+            offlineAdUnavailable = _ref23.offlineAdUnavailable;
           var status = adStatus(state, 'offline_double', quote.openedAt);
           var free = actions.adFree('offline_double');
           return {
@@ -7800,10 +9079,10 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
         }, function () {
           return actions.claim(false);
         });
-        manager.register('settings', function (_entry, _ref23) {
-          var settings = _ref23.settings,
-            feedbackUnavailable = _ref23.feedbackUnavailable,
-            weatherEffects = _ref23.weatherEffects;
+        manager.register('settings', function (_entry, _ref24) {
+          var settings = _ref24.settings,
+            feedbackUnavailable = _ref24.feedbackUnavailable,
+            weatherEffects = _ref24.weatherEffects;
           return {
             data: [settings, feedbackUnavailable, weatherEffects],
             draw: function draw(root) {
@@ -7818,8 +9097,8 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
             }
           };
         });
-        manager.register('privacy', function (_entry, _ref24) {
-          var busy = _ref24.busy;
+        manager.register('privacy', function (_entry, _ref25) {
+          var busy = _ref25.busy;
           return {
             data: [busy],
             draw: function draw(root) {
@@ -8155,7 +9434,7 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
           _this3 = _Platform.call.apply(_Platform, [this].concat(args)) || this;
           _this3.privacy = new LocalPrivacy(_this3.storage);
           _this3.isDebugBrowser = sys.isBrowser;
-          _this3.freeAds = _this3.isDebugBrowser && new URLSearchParams((_globalThis$location = globalThis.location) == null ? void 0 : _globalThis$location.search).get('freeAds') === '1';
+          _this3.freeAds = sys.isBrowser && new URLSearchParams((_globalThis$location = globalThis.location) == null ? void 0 : _globalThis$location.search).get('freeAds') === '1';
           _this3.finishAd = void 0;
           return _this3;
         }
@@ -8571,56 +9850,55 @@ System.register("chunks:///_virtual/rng.ts", ['cc'], function (exports) {
   };
 });
 
-System.register("chunks:///_virtual/RoomsView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './art.ts', './index.ts', './layout.ts', './Portrait.ts', './state.ts'], function (exports) {
-  var _createForOfIteratorHelperLoose, cclegacy, YOKAI_BY_ID, slab, C, layer, panel, LOCKED, drawIcon, drawAt, WOOD, rect, Progress, coins, color, sprite, place, portrait, inn;
+System.register("chunks:///_virtual/RoomsView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './art.ts', './index.ts', './config.ts', './layout.ts', './Portrait.ts', './state.ts'], function (exports) {
+  var _createForOfIteratorHelperLoose, _createClass, cclegacy, Tween, tween, Vec3, YOKAI_BY_ID, PX, slab, C, place, coins, color, sprite, layer, WOOD, drawAt, rect, Progress, portrait, inn;
   return {
     setters: [function (module) {
       _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
+      _createClass = module.createClass;
     }, function (module) {
       cclegacy = module.cclegacy;
+      Tween = module.Tween;
+      tween = module.tween;
+      Vec3 = module.Vec3;
     }, function (module) {
       YOKAI_BY_ID = module.YOKAI_BY_ID;
     }, null, function (module) {
+      PX = module.PX;
+    }, function (module) {
       slab = module.slab;
       C = module.C;
-      layer = module.layer;
-      panel = module.panel;
-      LOCKED = module.LOCKED;
-      drawIcon = module.drawIcon;
-      drawAt = module.drawAt;
-      WOOD = module.WOOD;
-      rect = module.rect;
-      Progress = module.Progress;
+      place = module.place;
       coins = module.coins;
       color = module.color;
       sprite = module.sprite;
-      place = module.place;
+      layer = module.layer;
+      WOOD = module.WOOD;
+      drawAt = module.drawAt;
+      rect = module.rect;
+      Progress = module.Progress;
     }, function (module) {
       portrait = module.portrait;
     }, function (module) {
       inn = module.inn;
     }],
     execute: function () {
-      exports({
-        roomBox: roomBox,
-        roomFoot: roomFoot
-      });
-      cclegacy._RF.push({}, "a1fdct+xFBNzJ7/r3ildct+", "RoomsView", undefined); // 绘制十二格客房及其状态，并为房间、入住动画和树叶钱提供统一坐标。
-      function roomBox(index) {
+      exports('roomBox', roomBox);
+      cclegacy._RF.push({}, "a1fdct+xFBNzJ7/r3ildct+", "RoomsView", undefined);
+      function roomBox(index, visible) {
+        var row = Math.floor(index / 4);
+        var columns = Math.min(4, visible - row * 4);
         return {
-          x: 7 + index % 4 * 51,
-          y: 198 + Math.floor(index / 4) * 34,
+          x: Math.floor((216 - (columns * 51 - 1)) / 2) + index % 4 * 51,
+          y: 198 + row * 34,
           w: 50,
           h: 32
         };
       }
-      function roomFoot(index) {
-        var box = roomBox(index);
-        return [box.x + 38, box.y + 26];
-      }
       var RoomTile = /*#__PURE__*/function () {
         function RoomTile(parent, layout, assets, index, select) {
-          this.locked = void 0;
+          this.root = void 0;
+          this.contents = void 0;
           this.available = void 0;
           this.availableMark = void 0;
           this.availablePrice = void 0;
@@ -8632,26 +9910,34 @@ System.register("chunks:///_virtual/RoomsView.ts", ['./rollupPluginModLoBabelHel
           this.occupant = void 0;
           this.lastId = void 0;
           this.affordable = true;
+          this.builtLastFrame = false;
           this.layout = layout;
           this.assets = assets;
           this.index = index;
-          var box = roomBox(index);
-          this.locked = layer(parent, '未开放的客房');
-          panel(this.locked, '锁住的门框', box, LOCKED);
-          drawIcon(drawAt(this.locked, '锁', box.x + 18, box.y + 10), 'lock', 0, 0);
-          this.available = layout.button(parent, '加盖客房', box, '', function () {
+          this.root = layer(parent, '客房格 ' + (index + 1));
+          this.contents = layer(this.root, '房格内容');
+          this.contents.setPosition(-25 * PX, 16 * PX);
+          var box = {
+            x: 108,
+            y: 192,
+            w: 50,
+            h: 32
+          };
+          this.available = layout.button(this.contents, '加盖客房', box, '', function () {
             return select(index);
           });
-          this.availableMark = layout.localLabel(this.available.node, '+', box.w / 2, 9, {
+          this.availableMark = layout.localLabel(this.available.node, '+ 加盖', box.w / 2, 9, {
+            size: 10,
             align: 'center'
           });
           this.availablePrice = layout.localLabel(this.available.node, '', box.w / 2, 22, {
+            size: 10,
             align: 'center'
           });
-          this.built = layout.button(parent, '客房 ' + (index + 1), box, '', function () {
+          this.built = layout.button(this.contents, '客房 ' + (index + 1), box, '', function () {
             return select(index);
           }, WOOD);
-          this.roomContents = layer(parent, '客房内景');
+          this.roomContents = layer(this.contents, '客房内景');
           var frame = drawAt(this.roomContents, '门廊', box.x + 27, box.y + 4);
           rect(frame, 3, 0, 16, 2, C.woodHi);
           rect(frame, 0, 2, 22, 20, C.woodHi);
@@ -8670,11 +9956,32 @@ System.register("chunks:///_virtual/RoomsView.ts", ['./rollupPluginModLoBabelHel
           });
         }
         var _proto = RoomTile.prototype;
-        _proto.sync = function sync(shop, coinsAvailable, add, moving) {
+        _proto.sync = function sync(shop, visible, coinsAvailable, add, animate, reset, moving) {
           var _room$guest;
           var room = shop.rooms[this.index];
           var next = this.index === shop.rooms.length ? add : undefined;
-          this.locked.active = !room && !next;
+          this.root.active = Boolean(room || next);
+          if (!this.root.active) {
+            this.builtLastFrame = false;
+            return;
+          }
+          var box = roomBox(this.index, visible);
+          place(this.root, box.x + box.w / 2, box.y + box.h / 2);
+          if (room && !this.builtLastFrame && animate) {
+            Tween.stopAllByTarget(this.root);
+            this.root.setScale(0.82, 0.82, 1);
+            tween(this.root).to(0.16, {
+              scale: new Vec3(1.04, 1.04, 1)
+            }, {
+              easing: 'quadOut'
+            }).to(0.09, {
+              scale: Vec3.ONE
+            }).start();
+          } else if (!room || reset) {
+            Tween.stopAllByTarget(this.root);
+            this.root.setScale(1, 1, 1);
+          }
+          this.builtLastFrame = Boolean(room);
           this.available.node.active = Boolean(next);
           this.built.node.active = Boolean(room);
           this.roomContents.active = Boolean(room);
@@ -8706,8 +10013,7 @@ System.register("chunks:///_virtual/RoomsView.ts", ['./rollupPluginModLoBabelHel
               var face = this.assets.roomFaces.get(id);
               if (face) {
                 this.occupant = sprite(this.art, YOKAI_BY_ID.get(id).name, face, 20 / face.rect.width);
-                var box = roomBox(this.index);
-                place(this.occupant, box.x + 38, box.y + 15);
+                place(this.occupant, 146, 207);
               } else {
                 this.occupant = portrait(this.art, this.layout, this.assets, id, {
                   fit: {
@@ -8715,18 +10021,25 @@ System.register("chunks:///_virtual/RoomsView.ts", ['./rollupPluginModLoBabelHel
                     height: 22
                   }
                 });
-                place.apply(void 0, [this.occupant].concat(roomFoot(this.index)));
+                place(this.occupant, 146, 218);
               }
             }
           }
           if (this.occupant && room.guest) this.occupant.active = !moving(this.index, room.guest);
           this.progress.sync(room.guest ? 1 - (room.guest.due - shop.businessSec) / YOKAI_BY_ID.get(room.guest.yokaiId).staySec : 0);
         };
+        _createClass(RoomTile, [{
+          key: "addTarget",
+          get: function get() {
+            return this.available.node;
+          }
+        }]);
         return RoomTile;
       }();
       var RoomsView = exports('RoomsView', /*#__PURE__*/function () {
         function RoomsView(parent, layout, assets, select) {
           this.tiles = void 0;
+          this.builtCount = 0;
           slab(parent, '客房区底板', {
             x: 0,
             y: 196,
@@ -8740,16 +10053,23 @@ System.register("chunks:///_virtual/RoomsView.ts", ['./rollupPluginModLoBabelHel
           });
         }
         var _proto2 = RoomsView.prototype;
-        _proto2.sync = function sync(state, offers, moving) {
-          var add = offers.find(function (offer) {
-            return offer.action.type === 'addRoom';
-          });
+        _proto2.sync = function sync(state, add, visible, moving) {
           var shop = inn(state);
+          var reset = shop.rooms.length < this.builtCount;
+          var animate = this.builtCount > 0 && shop.rooms.length > this.builtCount;
+          this.builtCount = shop.rooms.length;
           for (var _iterator = _createForOfIteratorHelperLoose(this.tiles), _step; !(_step = _iterator()).done;) {
             var tile = _step.value;
-            tile.sync(shop, state.coins, add, moving);
+            tile.sync(shop, visible, state.coins, add, animate, reset, moving);
           }
         };
+        _createClass(RoomsView, [{
+          key: "addTarget",
+          get: function get() {
+            var _this$tiles$this$buil;
+            return (_this$tiles$this$buil = this.tiles[this.builtCount]) == null ? void 0 : _this$tiles$this$buil.addTarget;
+          }
+        }]);
         return RoomsView;
       }());
       cclegacy._RF.pop();
@@ -8757,8 +10077,8 @@ System.register("chunks:///_virtual/RoomsView.ts", ['./rollupPluginModLoBabelHel
   };
 });
 
-System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './ads2.ts', './bags.ts', './bonds2.ts', './daily2.ts', './dishes.ts', './keepsakes.ts', './landmarks.ts', './staff2.ts', './weather2.ts', './yokai.ts', './economy.ts', './state.ts'], function (exports) {
-  var _createForOfIteratorHelperLoose, _extends, cclegacy, RULES, LEVELS, levelFor, DISH_STARS, FEATURED, ADS, PEDDLER, BAGS, BOND_LEVELS, DAILY, DAILY_TASKS, DISHES, KEEPSAKE_SLOTS, LANDMARKS, STAFF_IDS, STAFF_MAX_LEVEL, WEATHER, YOKAI, species, newState, VERSION;
+System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './clock.ts', './ads2.ts', './bags.ts', './bonds2.ts', './daily2.ts', './dishes.ts', './flavors.ts', './keepsakes.ts', './landmarks.ts', './staff2.ts', './weather2.ts', './yokai.ts', './economy.ts', './state.ts'], function (exports) {
+  var _createForOfIteratorHelperLoose, _extends, cclegacy, RULES, LEVELS, levelFor, OPENING, DISH_STARS, FEATURED, BELL, SERVICE, realTimeAt, updateOrderDeadlines, ADS, PEDDLER, BAGS, BOND_LEVELS, DAILY, DAILY_TASKS, DISHES, YOKAI_TASTES, TOPPINGS, KEEPSAKE_SLOTS, LANDMARKS, STAFF, STAFF_IDS, STAFF_MAX_LEVEL, WEATHER, YOKAI, species, newState, VERSION, newServiceState;
   return {
     setters: [function (module) {
       _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
@@ -8769,8 +10089,14 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
       RULES = module.RULES;
       LEVELS = module.LEVELS;
       levelFor = module.levelFor;
+      OPENING = module.OPENING;
       DISH_STARS = module.DISH_STARS;
       FEATURED = module.FEATURED;
+      BELL = module.BELL;
+      SERVICE = module.SERVICE;
+    }, function (module) {
+      realTimeAt = module.realTimeAt;
+      updateOrderDeadlines = module.updateOrderDeadlines;
     }, function (module) {
       ADS = module.ADS;
       PEDDLER = module.PEDDLER;
@@ -8784,10 +10110,14 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
     }, function (module) {
       DISHES = module.DISHES;
     }, function (module) {
+      YOKAI_TASTES = module.YOKAI_TASTES;
+      TOPPINGS = module.TOPPINGS;
+    }, function (module) {
       KEEPSAKE_SLOTS = module.KEEPSAKE_SLOTS;
     }, function (module) {
       LANDMARKS = module.LANDMARKS;
     }, function (module) {
+      STAFF = module.STAFF;
       STAFF_IDS = module.STAFF_IDS;
       STAFF_MAX_LEVEL = module.STAFF_MAX_LEVEL;
     }, function (module) {
@@ -8799,6 +10129,7 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
     }, function (module) {
       newState = module.newState;
       VERSION = module.VERSION;
+      newServiceState = module.newServiceState;
     }],
     execute: function () {
       exports({
@@ -8839,7 +10170,10 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
           return list.indexOf(item) === i;
         });
       };
-      function validInn(value, state, active) {
+      function validInn(value, state, active, legacy) {
+        if (legacy === void 0) {
+          legacy = false;
+        }
         if (!object(value) || value.id !== 'main' && value.id !== 'onsen' || !integer(value.landmarks, 0, LANDMARKS.length) || !integer(value.signLevel, 1, RULES.signMax) || !nonnegative(value.businessSec) || !nonnegative(value.nextArrival) || value.nextArrival <= value.businessSec) return false;
         var rooms = value.rooms,
           lobby = value.lobby,
@@ -8883,9 +10217,15 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
           var _order$windowSec, _rooms$order$roomInde;
           var order = _step2.value;
           if (!object(order)) return false;
-          // 旧档没有 windowSec，沿用基础窗口；新档允许晚开的低星订单先过期。
+          // v3 的窗口只用于校验原档，迁移后使用住客退房时点。
           var window = (_order$windowSec = order.windowSec) != null ? _order$windowSec : RULES.orderWindow;
-          if (!integer(window, RULES.orderWindow, maxWindow) || order.windowSec !== undefined && order.windowSec !== window || (window - RULES.orderWindow) % DISH_STARS.windowPerStar !== 0 || !ticketIsValid(order, lastId, earliestExpiry, nextOrderId, window) || orderedRooms.includes(order.roomIndex) || !yokaiId(order.yokaiId) || ((_rooms$order$roomInde = rooms[order.roomIndex].guest) == null ? void 0 : _rooms$order$roomInde.yokaiId) !== order.yokaiId || !dishId(order.dishId) || dishes[order.dishId] === undefined || order.favorite !== (order.dishId === species(order.yokaiId).favorite)) return false;
+          if (!integer(window, RULES.orderWindow, maxWindow) || order.windowSec !== undefined && order.windowSec !== window || (window - RULES.orderWindow) % DISH_STARS.windowPerStar !== 0 || !integer(order.id, lastId + 1, nextOrderId - 1) || !integer(order.roomIndex, 0, maxRoomIndex) || !nonnegative(order.expiresAt) || legacy && !ticketIsValid(order, lastId, earliestExpiry, nextOrderId, window) || order.autoAt !== undefined && (!nonnegative(order.autoAt) || active && order.autoAt <= nowSec || !legacy && order.autoAt > nowSec + STAFF.waiter.delay[0]) || orderedRooms.includes(order.roomIndex) || !yokaiId(order.yokaiId) || ((_rooms$order$roomInde = rooms[order.roomIndex].guest) == null ? void 0 : _rooms$order$roomInde.yokaiId) !== order.yokaiId || !dishId(order.dishId) || dishes[order.dishId] === undefined || order.favorite !== (order.dishId === species(order.yokaiId).favorite)) return false;
+          if (!legacy && active) {
+            var expiry = realTimeAt(rooms[order.roomIndex].guest.due, {
+              businessSec: businessSec
+            }, nowSec, state.boostUntil);
+            if (Math.abs(order.expiresAt - expiry) > 4 * Number.EPSILON * Math.max(1, expiry)) return false;
+          }
           orderedRooms.push(order.roomIndex);
           lastId = order.id;
         }
@@ -8962,8 +10302,98 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
         var guest = species(invitation);
         return guest.rarity !== 'common' && guest.minLevel <= innLevel && (!guest.needsFavorite || dishes[guest.favorite] !== undefined);
       }
+      function validBell(value, nowSec) {
+        if (!object(value)) return false;
+        var heat = value.heat,
+          ringTimes = value.ringTimes,
+          feverUntil = value.feverUntil,
+          cooldownUntil = value.cooldownUntil;
+        if (!integer(heat, 0, BELL.maxHeat) || heat % BELL.heatPerRing !== 0 || !Array.isArray(ringTimes) || ringTimes.length > BELL.maxRings || !ringTimes.every(function (at, index) {
+          return nonnegative(at) && at <= nowSec && (index === 0 || at >= ringTimes[index - 1]);
+        }) || cooldownUntil !== null && !nonnegative(cooldownUntil)) return false;
+        if (feverUntil === null) return heat < BELL.maxHeat && (cooldownUntil === null || cooldownUntil <= nowSec || heat === 0 && cooldownUntil <= nowSec + BELL.cooldownSec);
+        return nonnegative(feverUntil) && feverUntil > nowSec && feverUntil <= nowSec + BELL.feverSec && cooldownUntil === feverUntil + BELL.cooldownSec && heat === BELL.maxHeat;
+      }
+      function validAroma(value, nowSec) {
+        return object(value) && nonnegative(value.until) && value.until <= nowSec + SERVICE.aromaSec && nonnegative(value.multiplier) && value.multiplier >= SERVICE.aromaBase && value.multiplier <= SERVICE.maxAromaMul;
+      }
+      function validService(value, nowSec, discovered) {
+        if (!object(value)) return false;
+        var tickets = value.tickets,
+          nextTicketAt = value.nextTicketAt,
+          firstTicketClaimed = value.firstTicketClaimed,
+          beginnerBagClaimed = value.beginnerBagClaimed,
+          active = value.active,
+          lastReport = value.lastReport,
+          aroma = value.aroma;
+        if (!integer(tickets, 0, SERVICE.maxTickets) || typeof firstTicketClaimed !== 'boolean' || typeof beginnerBagClaimed !== 'boolean' || beginnerBagClaimed !== (lastReport !== null) || aroma === null !== (lastReport === null) || aroma !== null && !validAroma(aroma, nowSec)) return false;
+        if (!firstTicketClaimed && (tickets !== 0 || active !== null || lastReport !== null)) return false;
+        var refilling = firstTicketClaimed && tickets < SERVICE.maxTickets;
+        if (refilling ? !nonnegative(nextTicketAt) || nextTicketAt <= nowSec || nextTicketAt > nowSec + SERVICE.ticketIntervalSec : nextTicketAt !== null) return false;
+        function guestIsValid(value) {
+          if (!object(value) || !yokaiId(value.yokaiId) || !discovered.includes(value.yokaiId) || typeof value.rare !== 'boolean') return false;
+          var likes = YOKAI_TASTES[value.yokaiId].likes;
+          return Array.isArray(value.wishes) && value.wishes.length === 2 && unique(value.wishes) && value.wishes.every(function (wish) {
+            return likes.includes(wish);
+          });
+        }
+        function servingIsValid(value) {
+          if (!object(value) || !guestIsValid(value.guest) || !integer(value.seat, 0, SERVICE.seats - 1) || !dishId(value.dishId) || !TOPPINGS.some(function (topping) {
+            return topping.id === value.toppingId;
+          }) || !integer(value.matches, 0, 2) || value.rating !== ['ordinary', 'satisfied', 'excellent'][value.matches] || typeof value.incident !== 'boolean' || !integer(value.combo, 0, SERVICE.guests) || !integer(value.mealCoins, SERVICE.minimumMeal) || !integer(value.comboBonus, 0, value.mealCoins) || !object(value.bondGain)) return false;
+          var _value$bondGain = value.bondGain,
+            visits = _value$bondGain.visits,
+            favServed = _value$bondGain.favServed,
+            levelUps = _value$bondGain.levelUps;
+          return integer(visits, 0, SERVICE.bondVisits + SERVICE.gratitudeVisits) && integer(favServed, 0, 1) && Array.isArray(levelUps) && unique(levelUps) && levelUps.every(function (level) {
+            return integer(level, 2, BOND_LEVELS.length);
+          });
+        }
+        function gratitudeIsValid(value, servings) {
+          var rare = servings.find(function (entry) {
+            return entry.guest.rare && entry.rating === 'excellent';
+          });
+          if (!rare) return value === null;
+          if (!object(value) || !yokaiId(value.yokaiId) || value.yokaiId !== rare.guest.yokaiId || value.kind !== YOKAI_TASTES[value.yokaiId].gratitude) return false;
+          switch (value.kind) {
+            case 'coins':
+              return integer(value.amount);
+            case 'bag':
+              return integer(value.bags, 0, 1);
+            case 'bond':
+              return value.visits === SERVICE.gratitudeVisits;
+            case 'double':
+              return value.multiplier === SERVICE.gratitudeDouble;
+            default:
+              return false;
+          }
+        }
+        if (active !== null) {
+          var _active$served$combo, _active$served;
+          if (!object(active) || !nonnegative(active.startedAt) || active.startedAt > nowSec || !Array.isArray(active.seats) || active.seats.length !== SERVICE.seats || !active.seats.every(function (guest) {
+            return guest === null || guestIsValid(guest);
+          }) || !Array.isArray(active.queue) || !active.queue.every(guestIsValid) || active.queue.length > 0 && active.seats.includes(null) || !Array.isArray(active.served) || active.served.length >= SERVICE.guests || !active.served.every(servingIsValid) || !gratitudeIsValid(active.gratitude, active.served) || active.combo !== ((_active$served$combo = (_active$served = active.served[active.served.length - 1]) == null ? void 0 : _active$served.combo) != null ? _active$served$combo : 0)) return false;
+          var guests = [].concat(active.seats.filter(function (guest) {
+            return guest !== null;
+          }), active.queue, active.served.map(function (entry) {
+            return entry.guest;
+          }));
+          if (guests.length !== SERVICE.guests || guests.filter(function (guest) {
+            return guest.rare;
+          }).length !== 1) return false;
+        }
+        if (lastReport === null) return true;
+        if (!object(lastReport) || !nonnegative(lastReport.startedAt) || !nonnegative(lastReport.closedAt) || lastReport.startedAt > lastReport.closedAt || lastReport.closedAt > nowSec || !Array.isArray(lastReport.servings) || lastReport.servings.length !== SERVICE.guests || !lastReport.servings.every(servingIsValid) || lastReport.servings.filter(function (entry) {
+          return entry.guest.rare;
+        }).length !== 1 || !gratitudeIsValid(lastReport.gratitude, lastReport.servings) || !integer(lastReport.excellentCount, 0, SERVICE.guests) || !integer(lastReport.bestCombo, 0, SERVICE.guests) || !integer(lastReport.mealCoins) || !integer(lastReport.comboBonus, 0, lastReport.mealCoins) || !integer(lastReport.totalMealCoins) || !integer(lastReport.bagsEarned, 0, 2) || !integer(lastReport.beginnerBag, 0, 1) || !validAroma(lastReport.aroma, nowSec)) return false;
+        return true;
+      }
       function validState(v) {
-        if (v.version !== VERSION || !integer(v.rng, 0, 0xffffffff) || !nonnegative(v.nowSec) || !nonnegative(v.boostUntil) || !integer(v.coins) || !integer(v.totalIncome) || v.coins > v.totalIncome + RULES.startingCoins || !integer(v.innLevel, 1, LEVELS.length) || v.innLevel !== levelFor(v.totalIncome) || !integer(v.nextLeafId, 1) || !integer(v.nextOrderId, 1) || !Array.isArray(v.inns) || !integer(v.activeInn, 0, v.inns.length - 1) || !validCatalog(v, v.innLevel) || !validExtras(v) || !validAdRewards(v, v.nowSec, v.innLevel)) return false;
+        if (v.version !== VERSION || !integer(v.rng, 0, 0xffffffff) || !nonnegative(v.nowSec) || !nonnegative(v.boostUntil) || !integer(v.coins) || !integer(v.totalIncome) || v.coins > v.totalIncome + RULES.startingCoins || !integer(v.innLevel, 1, LEVELS.length) || v.innLevel !== levelFor(v.totalIncome) || !integer(v.nextLeafId, 1) || !integer(v.nextOrderId, 1) || !Array.isArray(v.inns) || !integer(v.activeInn, 0, v.inns.length - 1) || !validCatalog(v, v.innLevel) || !validExtras(v) || !validAdRewards(v, v.nowSec, v.innLevel) || !validBell(v.bell, v.nowSec) || !Array.isArray(v.discovered) || !validService(v.service, v.nowSec, v.discovered) || !object(v.firstVisitBonuses) || !Object.entries(v.firstVisitBonuses).every(function (_ref5) {
+          var id = _ref5[0],
+            amount = _ref5[1];
+          return yokaiId(id) && amount === OPENING.firstVisitCoins[species(id).rarity];
+        })) return false;
         return v.inns.every(function (store, index) {
           return validInn(store, v, index === v.activeInn);
         }) && v.inns[0].id === 'main' && unique(v.inns.map(function (store) {
@@ -8983,6 +10413,7 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
           discovered = old.discovered;
         if (!Array.isArray(dishes) || !unique(dishes) || !dishes.every(dishId) || !Array.isArray(discovered) || !discovered.every(yokaiId)) throw new Error('旧档的菜单或图鉴无效');
         return _extends({}, newState(), {
+          version: 3,
           rng: old.rng,
           nowSec: old.nowSec,
           boostUntil: old.boostUntil,
@@ -9018,6 +10449,30 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
           }))
         });
       }
+      function fromV3(old) {
+        if (!nonnegative(old.nowSec) || !nonnegative(old.boostUntil) || !integer(old.innLevel, 1, LEVELS.length) || !Array.isArray(old.inns) || !integer(old.activeInn, 0, old.inns.length - 1) || !validCatalog(old, old.innLevel)) throw new Error('旧档的客栈或营业钟无效');
+        var nowSec = old.nowSec,
+          boostUntil = old.boostUntil,
+          activeInn = old.activeInn;
+        for (var _iterator3 = _createForOfIteratorHelperLoose(old.inns.entries()), _step3; !(_step3 = _iterator3()).done;) {
+          var _step3$value = _step3.value,
+            index = _step3$value[0],
+            store = _step3$value[1];
+          if (!validInn(store, old, index === activeInn, true)) throw new Error('旧档的房间或订单无效');
+          updateOrderDeadlines(store, nowSec, boostUntil);
+        }
+        return _extends({}, old, {
+          version: 4,
+          service: newServiceState(nowSec),
+          firstVisitBonuses: {},
+          bell: {
+            heat: 0,
+            ringTimes: [],
+            feverUntil: null,
+            cooldownUntil: null
+          }
+        });
+      }
 
       // 旧档中的在店客人保留原住宿进度，v1 的新订单从下一次入住开始产生。
       var migrations = {
@@ -9028,7 +10483,8 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
             nextOrderId: 1
           });
         },
-        2: fromV2
+        2: fromV2,
+        3: fromV3
       };
       function migrate(record) {
         while (integer(record.version, 0, VERSION - 1)) {
@@ -9075,6 +10531,571 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
           // 截断的写入或损坏的 JSON 都回到新档，由界面决定是否提示玩家。
         }
         return fresh('invalidSave');
+      }
+      cclegacy._RF.pop();
+    }
+  };
+});
+
+System.register("chunks:///_virtual/service.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './bonds.ts', './bags.ts', './dishes.ts', './flavors.ts', './economy.ts', './modifiers.ts', './rng.ts'], function (exports) {
+  var _extends, cclegacy, SERVICE, recordBondProgress, BAGS, DISHES, TOPPINGS, YOKAI_TASTES, DISH_FLAVORS, species, steadyRate, credit, modifiers, random;
+  return {
+    setters: [function (module) {
+      _extends = module.extends;
+    }, function (module) {
+      cclegacy = module.cclegacy;
+    }, function (module) {
+      SERVICE = module.SERVICE;
+    }, function (module) {
+      recordBondProgress = module.recordBondProgress;
+    }, function (module) {
+      BAGS = module.BAGS;
+    }, function (module) {
+      DISHES = module.DISHES;
+    }, function (module) {
+      TOPPINGS = module.TOPPINGS;
+      YOKAI_TASTES = module.YOKAI_TASTES;
+      DISH_FLAVORS = module.DISH_FLAVORS;
+    }, function (module) {
+      species = module.species;
+      steadyRate = module.steadyRate;
+      credit = module.credit;
+    }, function (module) {
+      modifiers = module.modifiers;
+    }, function (module) {
+      random = module.random;
+    }],
+    execute: function () {
+      exports({
+        advanceServiceTickets: advanceServiceTickets,
+        lastServiceReport: lastServiceReport,
+        serveCounter: serveCounter,
+        serviceView: serviceView,
+        startService: startService
+      });
+      cclegacy._RF.push({}, "f4409hDqIVAC7EsPWgp91AQ", "service", undefined);
+      function advanceServiceTickets(service, at, firstTicketAt) {
+        if (!service.firstTicketClaimed && firstTicketAt !== undefined) {
+          service.firstTicketClaimed = true;
+          service.tickets = 1;
+          service.nextTicketAt = firstTicketAt + SERVICE.ticketIntervalSec;
+        }
+        if (service.nextTicketAt === null || at < service.nextTicketAt) return;
+        var intervals = 1 + Math.floor((at - service.nextTicketAt) / SERVICE.ticketIntervalSec);
+        service.tickets = Math.min(SERVICE.maxTickets, service.tickets + intervals);
+        service.nextTicketAt = service.tickets === SERVICE.maxTickets ? null : service.nextTicketAt + intervals * SERVICE.ticketIntervalSec;
+      }
+      function draw(state, choices) {
+        return choices[Math.floor(random(state) * choices.length)];
+      }
+      function counterGuest(state, yokaiId, rare) {
+        var likes = YOKAI_TASTES[yokaiId].likes;
+        var first = draw(state, likes);
+        return {
+          yokaiId: yokaiId,
+          rare: rare,
+          wishes: [first, draw(state, likes.filter(function (flavor) {
+            return flavor !== first;
+          }))]
+        };
+      }
+      function startService(state, events) {
+        var _service$nextTicketAt;
+        var service = state.service,
+          discovered = state.discovered,
+          nowSec = state.nowSec;
+        if (service.active) return {
+          ok: false,
+          reason: 'inProgress'
+        };
+        if (!service.tickets) return {
+          ok: false,
+          reason: 'noTicket'
+        };
+        if (!discovered.length) return {
+          ok: false,
+          reason: 'noGuests'
+        };
+        var rareChoices = discovered.filter(function (id) {
+          return species(id).rarity !== 'common';
+        });
+        var rare = draw(state, rareChoices.length ? rareChoices : discovered);
+        var pool = discovered.filter(function (id) {
+          return id !== rare;
+        });
+        var seating = [counterGuest(state, rare, true)];
+        // 稀客固定坐第一个座位。名册未凑齐时，抽完一轮后才允许重复。
+        while (seating.length < SERVICE.guests) {
+          if (!pool.length) pool.push.apply(pool, discovered);
+          var id = pool.splice(Math.floor(random(state) * pool.length), 1)[0];
+          seating.push(counterGuest(state, id, false));
+        }
+        service.tickets--;
+        (_service$nextTicketAt = service.nextTicketAt) != null ? _service$nextTicketAt : service.nextTicketAt = nowSec + SERVICE.ticketIntervalSec;
+        service.active = {
+          startedAt: nowSec,
+          seats: seating.slice(0, SERVICE.seats),
+          queue: seating.slice(SERVICE.seats),
+          served: [],
+          combo: 0,
+          gratitude: null
+        };
+        events.push({
+          type: 'serviceStarted',
+          guestCount: SERVICE.guests,
+          at: nowSec
+        });
+        return {
+          ok: true
+        };
+      }
+      function addBag(state) {
+        if (state.bags >= BAGS.max) return 0;
+        state.bags++;
+        return 1;
+      }
+      function grantGratitude(state, yokaiId, rate) {
+        var kind = YOKAI_TASTES[yokaiId].gratitude;
+        switch (kind) {
+          case 'coins':
+            return {
+              yokaiId: yokaiId,
+              kind: kind,
+              amount: Math.floor(rate * SERVICE.gratitudeCoinSec)
+            };
+          case 'bag':
+            return {
+              yokaiId: yokaiId,
+              kind: kind,
+              bags: addBag(state)
+            };
+          case 'bond':
+            return {
+              yokaiId: yokaiId,
+              kind: kind,
+              visits: SERVICE.gratitudeVisits
+            };
+          case 'double':
+            return {
+              yokaiId: yokaiId,
+              kind: kind,
+              multiplier: SERVICE.gratitudeDouble
+            };
+        }
+      }
+      function closeService(state, active, events) {
+        var service = state.service,
+          nowSec = state.nowSec;
+        var served = active.served,
+          gratitude = active.gratitude;
+        var excellentCount = served.filter(function (entry) {
+          return entry.rating === 'excellent';
+        }).length;
+        var mealCoins = served.reduce(function (sum, entry) {
+          return sum + entry.mealCoins;
+        }, 0);
+        var totalMealCoins = mealCoins * ((gratitude == null ? void 0 : gratitude.kind) === 'double' ? gratitude.multiplier : 1);
+        var newAromaMul = Math.min(SERVICE.maxAromaMul, Math.round((SERVICE.aromaBase + SERVICE.aromaStep * excellentCount) * 10) / 10);
+        var aroma = {
+          multiplier: Math.max(newAromaMul, service.aroma && service.aroma.until > nowSec ? service.aroma.multiplier : 1),
+          until: nowSec + SERVICE.aromaSec
+        };
+        var beginnerBag = service.beginnerBagClaimed ? 0 : addBag(state);
+        service.beginnerBagClaimed = true;
+        var report = {
+          startedAt: active.startedAt,
+          closedAt: nowSec,
+          servings: served,
+          excellentCount: excellentCount,
+          bestCombo: Math.max.apply(Math, served.map(function (entry) {
+            return entry.combo;
+          })),
+          mealCoins: mealCoins,
+          comboBonus: served.reduce(function (sum, entry) {
+            return sum + entry.comboBonus;
+          }, 0),
+          totalMealCoins: totalMealCoins,
+          gratitude: gratitude,
+          beginnerBag: beginnerBag,
+          bagsEarned: beginnerBag + ((gratitude == null ? void 0 : gratitude.kind) === 'bag' ? gratitude.bags : 0),
+          aroma: aroma
+        };
+        service.active = null;
+        service.lastReport = report;
+        service.aroma = aroma;
+        credit(state, totalMealCoins, nowSec, events);
+        events.push({
+          type: 'serviceClosed',
+          report: report,
+          at: nowSec
+        });
+      }
+      function serveCounter(state, seat, dishId, toppingId, events) {
+        var _bond$visits, _bond$favServed, _active$queue$shift;
+        var service = state.service,
+          nowSec = state.nowSec;
+        var active = service.active;
+        if (!active) return {
+          ok: false,
+          reason: 'noService'
+        };
+        var guest = Number.isInteger(seat) ? active.seats[seat] : null;
+        if (!guest) return {
+          ok: false,
+          reason: 'emptySeat'
+        };
+        if (!DISHES.some(function (dish) {
+          return dish.id === dishId;
+        }) || state.dishes[dishId] === undefined) return {
+          ok: false,
+          reason: 'lockedDish'
+        };
+        var topping = TOPPINGS.find(function (item) {
+          return item.id === toppingId;
+        });
+        if (!topping || topping.level > state.innLevel) return {
+          ok: false,
+          reason: 'lockedTopping'
+        };
+        var taste = YOKAI_TASTES[guest.yokaiId];
+        var flavors = DISH_FLAVORS[dishId];
+        var matches = guest.wishes.filter(function (flavor) {
+          return flavors.includes(flavor) || topping.flavor === flavor;
+        }).length;
+        var rating = matches === 2 ? 'excellent' : matches === 1 ? 'satisfied' : 'ordinary';
+        var combo = rating === 'excellent' ? active.combo + 1 : 0;
+        var tuning = modifiers(state, state.activeInn, nowSec, {
+          mode: 'steady'
+        });
+        var rate = steadyRate(state, tuning);
+        var base = rate * SERVICE.mealSec * SERVICE.ratings[rating];
+        var mealCoins = Math.max(SERVICE.minimumMeal, Math.round(base * tuning.serviceComboMul(combo)));
+        var comboBonus = mealCoins - Math.max(SERVICE.minimumMeal, Math.round(base));
+        var incident = toppingId === taste.avoid;
+        var gratitude = guest.rare && rating === 'excellent' && !active.gratitude ? grantGratitude(state, guest.yokaiId, rate) : null;
+        var visits = SERVICE.bondVisits + ((gratitude == null ? void 0 : gratitude.kind) === 'bond' ? gratitude.visits : 0);
+        var favServed = dishId === species(guest.yokaiId).favorite ? 1 : 0;
+        var bond = state.bonds[guest.yokaiId];
+        var bondEvents = [];
+        var priorVisits = (_bond$visits = bond == null ? void 0 : bond.visits) != null ? _bond$visits : 0,
+          priorFavServed = (_bond$favServed = bond == null ? void 0 : bond.favServed) != null ? _bond$favServed : 0;
+        recordBondProgress(state, guest.yokaiId, {
+          visits: visits,
+          favServed: favServed
+        }, nowSec, bondEvents);
+        var updatedBond = state.bonds[guest.yokaiId];
+        var serving = {
+          seat: seat,
+          guest: guest,
+          dishId: dishId,
+          toppingId: toppingId,
+          matches: matches,
+          rating: rating,
+          incident: incident,
+          combo: combo,
+          mealCoins: mealCoins,
+          comboBonus: comboBonus,
+          bondGain: {
+            visits: updatedBond.visits - priorVisits,
+            favServed: updatedBond.favServed - priorFavServed,
+            levelUps: bondEvents.flatMap(function (event) {
+              return event.type === 'bondLevelUp' ? [event.level] : [];
+            })
+          }
+        };
+        active.combo = combo;
+        active.served.push(serving);
+        active.seats[seat] = (_active$queue$shift = active.queue.shift()) != null ? _active$queue$shift : null;
+        events.push(_extends({
+          type: 'counterServed'
+        }, serving, {
+          at: nowSec
+        }));
+        if (gratitude) {
+          active.gratitude = gratitude;
+          events.push({
+            type: 'gratitude',
+            reward: gratitude,
+            at: nowSec
+          });
+          if (gratitude.kind === 'coins') credit(state, gratitude.amount, nowSec, events);
+        }
+        events.push.apply(events, bondEvents);
+        var closed = active.served.length === SERVICE.guests;
+        if (closed) closeService(state, active, events);
+        return {
+          ok: true,
+          serving: serving,
+          report: closed ? service.lastReport : null
+        };
+      }
+      function guestView(guest) {
+        var taste = YOKAI_TASTES[guest.yokaiId];
+        return _extends({}, guest, {
+          wishes: [].concat(guest.wishes),
+          name: species(guest.yokaiId).name
+        }, guest.rare ? {
+          avoid: taste.avoid,
+          clue: taste.clue
+        } : {});
+      }
+      function serviceView(state) {
+        var _state$service = state.service,
+          tickets = _state$service.tickets,
+          nextTicketAt = _state$service.nextTicketAt,
+          active = _state$service.active;
+        return {
+          tickets: tickets,
+          nextTicketAt: nextTicketAt,
+          active: active && {
+            startedAt: active.startedAt,
+            seats: active.seats.map(function (guest) {
+              return guest && guestView(guest);
+            }),
+            queueRemaining: active.queue.length,
+            servedCount: active.served.length,
+            combo: active.combo
+          },
+          dishes: DISHES.map(function (_ref) {
+            var id = _ref.id,
+              name = _ref.name;
+            return {
+              id: id,
+              name: name,
+              flavors: DISH_FLAVORS[id],
+              unlocked: state.dishes[id] !== undefined
+            };
+          }),
+          toppings: TOPPINGS.map(function (_ref2) {
+            var id = _ref2.id,
+              name = _ref2.name,
+              flavor = _ref2.flavor,
+              level = _ref2.level;
+            return {
+              id: id,
+              name: name,
+              flavor: flavor,
+              level: level,
+              unlocked: state.innLevel >= level
+            };
+          })
+        };
+      }
+      function lastServiceReport(state) {
+        return state.service.lastReport;
+      }
+      cclegacy._RF.pop();
+    }
+  };
+});
+
+System.register("chunks:///_virtual/ServiceEntrance.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './index.ts', './config.ts', './layout.ts', './state.ts', './balance.ts'], function (exports) {
+  var _createClass, cclegacy, HEIGHT, WIDTH, clock, color, C, RED, WOOD, drawAt, rect, inn, SERVICE, RULES;
+  return {
+    setters: [function (module) {
+      _createClass = module.createClass;
+    }, function (module) {
+      cclegacy = module.cclegacy;
+    }, null, function (module) {
+      HEIGHT = module.HEIGHT;
+      WIDTH = module.WIDTH;
+    }, function (module) {
+      clock = module.clock;
+      color = module.color;
+      C = module.C;
+      RED = module.RED;
+      WOOD = module.WOOD;
+      drawAt = module.drawAt;
+      rect = module.rect;
+    }, function (module) {
+      inn = module.inn;
+    }, function (module) {
+      SERVICE = module.SERVICE;
+      RULES = module.RULES;
+    }],
+    execute: function () {
+      cclegacy._RF.push({}, "2611369XuVBsYrDT6XYFpjo", "ServiceEntrance", undefined);
+      var ServiceEntrance = exports('ServiceEntrance', /*#__PURE__*/function () {
+        function ServiceEntrance(parent, layout, actions) {
+          this.service = void 0;
+          this.caption = void 0;
+          this.tray = void 0;
+          this.count = void 0;
+          this.reportButton = void 0;
+          this.enabled = void 0;
+          this.service = layout.button(parent, '开席', {
+            x: 6,
+            y: 171,
+            w: 62,
+            h: 23
+          }, '', actions.open, RED);
+          this.caption = layout.localLabel(this.service.node, '', 31, 11, {
+            size: 10,
+            align: 'center'
+          });
+          this.reportButton = layout.button(parent, '打烊成绩单', {
+            x: 71,
+            y: 171,
+            w: 60,
+            h: 23
+          }, '成绩单', actions.report, WOOD, undefined, 10);
+          this.tray = layout.button(parent, '上菜托盘', {
+            x: 142,
+            y: 171,
+            w: 68,
+            h: 23
+          }, '上菜托盘', actions.serveAll, WOOD, undefined, 10);
+          var badge = drawAt(this.tray.node, '待上菜数量', WIDTH / 2 + 54, HEIGHT / 2 - 3);
+          rect(badge, 0, 0, 14, 12, C.ink);
+          rect(badge, 1, 1, 12, 10, C.redHi);
+          this.count = layout.localLabel(badge.node, '', 7, 6, {
+            size: 9,
+            align: 'center'
+          });
+        }
+        var _proto = ServiceEntrance.prototype;
+        _proto.sync = function sync(state, now, hasReport, covered) {
+          var _state$service = state.service,
+            active = _state$service.active,
+            nextTicketAt = _state$service.nextTicketAt,
+            tickets = _state$service.tickets;
+          var unlocked = !!active || tickets > 0 && state.discovered.length > 0;
+          var shop = inn(state);
+          var firstTicket = Math.max(0, SERVICE.firstTicketSec - shop.businessSec);
+          var boosted = Math.min(firstTicket, Math.max(0, state.boostUntil - now) * RULES.boostSpeed);
+          var left = nextTicketAt === null ? firstTicket - boosted + boosted / RULES.boostSpeed : nextTicketAt - now;
+          var caption = active ? '继续开席' : tickets ? '开席 ×' + tickets : '开席 ' + clock(left);
+          if (this.caption.string !== caption || this.enabled !== unlocked) {
+            this.enabled = unlocked;
+            this.caption.string = caption;
+            this.caption.color = color(unlocked ? C.cream : C.dim);
+          }
+          this.service.node.active = !covered;
+          this.service.setEnabled(unlocked);
+          this.reportButton.node.active = hasReport && !covered;
+          var orders = shop.orders.length;
+          this.tray.node.active = orders > 0 && !covered;
+          if (this.count.string !== String(orders)) this.count.string = String(orders);
+        };
+        _createClass(ServiceEntrance, [{
+          key: "openTarget",
+          get: function get() {
+            return this.service.node;
+          }
+        }, {
+          key: "trayTarget",
+          get: function get() {
+            return this.tray.node;
+          }
+        }]);
+        return ServiceEntrance;
+      }());
+      cclegacy._RF.pop();
+    }
+  };
+});
+
+System.register("chunks:///_virtual/ServiceReportPanel.ts", ['cc', './art.ts', './index.ts', './layout.ts', './CounterView.ts', './balance.ts'], function (exports) {
+  var cclegacy, YOKAI_BY_ID, panel, WOOD, C, coins, RED, RATING_TEXT, gratitudeText, SERVICE;
+  return {
+    setters: [function (module) {
+      cclegacy = module.cclegacy;
+    }, function (module) {
+      YOKAI_BY_ID = module.YOKAI_BY_ID;
+    }, null, function (module) {
+      panel = module.panel;
+      WOOD = module.WOOD;
+      C = module.C;
+      coins = module.coins;
+      RED = module.RED;
+    }, function (module) {
+      RATING_TEXT = module.RATING_TEXT;
+      gratitudeText = module.gratitudeText;
+    }, function (module) {
+      SERVICE = module.SERVICE;
+    }],
+    execute: function () {
+      exports('serviceReportPanel', serviceReportPanel);
+      cclegacy._RF.push({}, "70199xnT2xF6r0Yn7i5mnEx", "ServiceReportPanel", undefined);
+      function serviceReportPanel(root, layout, report, close) {
+        panel(root, '打烊卷页', {
+          x: 7,
+          y: 29,
+          w: 202,
+          h: 318
+        }, WOOD);
+        layout.label(root, '打烊成绩单', 108, 47, {
+          size: 17,
+          align: 'center',
+          ink: C.gold
+        });
+        layout.label(root, '客人 · 评价', 16, 67, {
+          size: 10
+        });
+        layout.label(root, '餐费', 200, 67, {
+          size: 10,
+          align: 'right'
+        });
+        report.servings.forEach(function (_ref, i) {
+          var guest = _ref.guest,
+            rating = _ref.rating,
+            mealCoins = _ref.mealCoins,
+            bondGain = _ref.bondGain;
+          var y = 74 + i * 28;
+          panel(root, '客人餐费 ' + (i + 1), {
+            x: 12,
+            y: y,
+            w: 192,
+            h: 27
+          });
+          layout.label(root, YOKAI_BY_ID.get(guest.yokaiId).name + (guest.rare ? ' · 稀客' : ''), 17, y + 7, {
+            size: 10
+          });
+          layout.label(root, RATING_TEXT[rating], 127, y + 7, {
+            size: 9,
+            ink: rating === 'excellent' ? C.gold : C.cream
+          });
+          layout.label(root, coins(mealCoins), 198, y + 7, {
+            size: 10,
+            align: 'right'
+          });
+          var level = bondGain.levelUps[bondGain.levelUps.length - 1];
+          var bond = '熟客 +' + bondGain.visits + (bondGain.favServed ? ' · 喜好 +' + bondGain.favServed : '') + (level ? ' · 升至 Lv.' + level : '');
+          layout.label(root, bond, 17, y + 19, {
+            size: 8,
+            ink: C.green
+          });
+        });
+        layout.label(root, '餐费到账 ' + coins(report.totalMealCoins), 15, 250, {
+          size: 11,
+          ink: C.gold
+        });
+        layout.label(root, '连击赏 +' + coins(report.comboBonus), 200, 250, {
+          size: 9,
+          align: 'right'
+        });
+        layout.label(root, '报恩 · ' + (report.gratitude ? gratitudeText(report.gratitude) : '本席无'), 15, 265, {
+          size: 10
+        });
+        layout.label(root, '礼袋 +' + report.bagsEarned + (report.beginnerBag ? ' · 含新手礼袋' : ''), 15, 280, {
+          size: 10
+        });
+        panel(root, '今夜余香', {
+          x: 12,
+          y: 289,
+          w: 192,
+          h: 20
+        }, RED);
+        layout.label(root, '今夜余香：房费 ×' + report.aroma.multiplier + '，' + SERVICE.aromaSec / 3600 + ' 小时', 108, 299, {
+          size: 10,
+          align: 'center'
+        });
+        layout.button(root, '关闭成绩单', {
+          x: 69,
+          y: 316,
+          w: 78,
+          h: 22
+        }, '收好成绩单', close, WOOD, undefined, 10);
       }
       cclegacy._RF.pop();
     }
@@ -9364,8 +11385,8 @@ System.register("chunks:///_virtual/staff2.ts", ['cc'], function (exports) {
       var STAFF = exports('STAFF', {
         waiter: {
           name: '跑堂猫又',
-          minLevel: 2,
-          hirePrice: 250000,
+          minLevel: 1,
+          hirePrice: 1000,
           upgradePrice: 650000,
           growth: 2.2,
           chance: [0.3, 0.45, 0.65, 0.85, 1],
@@ -9499,7 +11520,9 @@ System.register("chunks:///_virtual/StaffPanel.ts", ['./rollupPluginModLoBabelHe
             var preview = _extends({}, state, {
               staff: _extends({}, state.staff, (_extends2 = {}, _extends2[id] = level + 1, _extends2))
             });
-            var next = modifiers(preview, state.activeInn, now).sources.find(function (source) {
+            var next = modifiers(preview, state.activeInn, now, {
+              dayIndex: dayIndex
+            }).sources.find(function (source) {
               return source.key === id;
             });
             if (next) layout.label(parent, (level ? '下级 ' : '雇佣后 ') + next.effect, 16, y + 55, {
@@ -9576,27 +11599,41 @@ System.register("chunks:///_virtual/StaffPanel.ts", ['./rollupPluginModLoBabelHe
 });
 
 System.register("chunks:///_virtual/state.ts", ['cc', './balance.ts', './keepsakes.ts'], function (exports) {
-  var cclegacy, RULES, KEEPSAKE_SLOTS;
+  var cclegacy, SERVICE, RULES, OPENING, KEEPSAKE_SLOTS;
   return {
     setters: [function (module) {
       cclegacy = module.cclegacy;
     }, function (module) {
+      SERVICE = module.SERVICE;
       RULES = module.RULES;
+      OPENING = module.OPENING;
     }, function (module) {
       KEEPSAKE_SLOTS = module.KEEPSAKE_SLOTS;
     }],
     execute: function () {
       exports({
         inn: inn,
+        newServiceState: newServiceState,
         newState: newState
       });
       cclegacy._RF.push({}, "cdb2a3OsItCQK3h9v2nNvQ2", "state", undefined);
-      var VERSION = exports('VERSION', 3);
+      var VERSION = exports('VERSION', 4);
       function inn(state, index) {
         if (index === void 0) {
           index = state.activeInn;
         }
         return state.inns[index];
+      }
+      function newServiceState(migratedAt) {
+        return {
+          tickets: migratedAt === undefined ? 0 : 1,
+          nextTicketAt: migratedAt === undefined ? null : migratedAt + SERVICE.ticketIntervalSec,
+          firstTicketClaimed: migratedAt !== undefined,
+          beginnerBagClaimed: false,
+          active: null,
+          lastReport: null,
+          aroma: null
+        };
       }
       function newState(seed, nowSec) {
         if (seed === void 0) {
@@ -9626,7 +11663,7 @@ System.register("chunks:///_virtual/state.ts", ['cc', './balance.ts', './keepsak
             lobby: [],
             signLevel: 1,
             businessSec: 0,
-            nextArrival: RULES.arrivalSec,
+            nextArrival: RULES.arrivalSec * OPENING.arrivalFactor,
             leaves: [],
             orders: [],
             landmarks: 0
@@ -9656,6 +11693,14 @@ System.register("chunks:///_virtual/state.ts", ['cc', './balance.ts', './keepsak
             until: null
           },
           invitation: null,
+          firstVisitBonuses: {},
+          bell: {
+            heat: 0,
+            ringTimes: [],
+            feverUntil: null,
+            cooldownUntil: null
+          },
+          service: newServiceState(),
           nextLeafId: 1,
           nextOrderId: 1
         };
@@ -9666,7 +11711,7 @@ System.register("chunks:///_virtual/state.ts", ['cc', './balance.ts', './keepsak
 });
 
 System.register("chunks:///_virtual/TopBar.ts", ['cc', './index.ts', './config.ts', './layout.ts', './NightView.ts', './weather2.ts'], function (exports) {
-  var cclegacy, PX, WIDTH, TOP_BAR_HEIGHT, coins, clock, panel, drawIcon, drawAt, C, layer, slab, rect, weatherIcon, WEATHER;
+  var cclegacy, PX, WIDTH, TOP_BAR_HEIGHT, slab, coins, clock, panel, drawIcon, drawAt, C, layer, rect, weatherIcon, WEATHER;
   return {
     setters: [function (module) {
       cclegacy = module.cclegacy;
@@ -9675,6 +11720,7 @@ System.register("chunks:///_virtual/TopBar.ts", ['cc', './index.ts', './config.t
       WIDTH = module.WIDTH;
       TOP_BAR_HEIGHT = module.TOP_BAR_HEIGHT;
     }, function (module) {
+      slab = module.slab;
       coins = module.coins;
       clock = module.clock;
       panel = module.panel;
@@ -9682,7 +11728,6 @@ System.register("chunks:///_virtual/TopBar.ts", ['cc', './index.ts', './config.t
       drawAt = module.drawAt;
       C = module.C;
       layer = module.layer;
-      slab = module.slab;
       rect = module.rect;
     }, function (module) {
       weatherIcon = module.weatherIcon;
@@ -9702,6 +11747,8 @@ System.register("chunks:///_virtual/TopBar.ts", ['cc', './index.ts', './config.t
           this.weather = void 0;
           this.weatherGlyph = void 0;
           this.ledgerDot = void 0;
+          this.fever = void 0;
+          this.aroma = void 0;
           this.kind = void 0;
           panel(parent, '顶栏', {
             x: 0,
@@ -9759,9 +11806,23 @@ System.register("chunks:///_virtual/TopBar.ts", ['cc', './index.ts', './config.t
           }, C.ink);
           rect(dot, 1, 1, 5, 5, C.redHi);
           this.ledgerDot = dot.node;
+          this.fever = this.badge(parent, layout, '灯火通明徽章', 27, '#85412b');
+          this.aroma = this.badge(parent, layout, '今夜余香徽章', 37, '#4d3a4c');
         }
         var _proto = TopBar.prototype;
-        _proto.sync = function sync(state, now, tutorialActive, kind, dailyReady) {
+        _proto.badge = function badge(parent, layout, name, y, fill) {
+          var g = slab(parent, name, {
+            x: 4,
+            y: y,
+            w: 104,
+            h: 10
+          }, fill);
+          return layout.localLabel(g.node, '', 52, 5, {
+            align: 'center',
+            size: 8
+          });
+        };
+        _proto.sync = function sync(state, now, tutorialActive, kind, dailyReady, bell) {
           // 为等级和设置留出固定空间，后期余额按万或亿显示。
           var balance = state.coins >= 1e8 ? coins(Math.floor(state.coins / 1e8)) + '亿' : state.coins >= 1e6 ? coins(Math.floor(state.coins / 1e4)) + '万' : coins(state.coins);
           var level = '客栈 Lv.' + state.innLevel;
@@ -9778,6 +11839,13 @@ System.register("chunks:///_virtual/TopBar.ts", ['cc', './index.ts', './config.t
             this.weather.string = WEATHER[kind].name;
           }
           this.ledgerDot.active = dailyReady;
+          var aroma = state.service.aroma;
+          var feverText = bell.fever ? '灯火通明 ' + clock(bell.feverRemainingSec) : '';
+          var aromaText = aroma && aroma.until > now ? '今夜余香 ' + clock(aroma.until - now) : '';
+          this.fever.node.parent.active = !!feverText;
+          this.aroma.node.parent.active = !!aromaText;
+          if (this.fever.string !== feverText) this.fever.string = feverText;
+          if (this.aroma.string !== aromaText) this.aroma.string = aromaText;
         };
         return TopBar;
       }());
@@ -9786,8 +11854,8 @@ System.register("chunks:///_virtual/TopBar.ts", ['cc', './index.ts', './config.t
   };
 });
 
-System.register("chunks:///_virtual/tutorial.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './index.ts', './state.ts', './balance.ts'], function (exports) {
-  var _createForOfIteratorHelperLoose, _createClass, cclegacy, sys, inn, RULES;
+System.register("chunks:///_virtual/tutorial.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './index.ts', './dishes.ts', './state.ts', './balance.ts'], function (exports) {
+  var _createForOfIteratorHelperLoose, _createClass, cclegacy, sys, DISHES, inn, RULES;
   return {
     setters: [function (module) {
       _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
@@ -9796,6 +11864,8 @@ System.register("chunks:///_virtual/tutorial.ts", ['./rollupPluginModLoBabelHelp
       cclegacy = module.cclegacy;
       sys = module.sys;
     }, null, function (module) {
+      DISHES = module.DISHES;
+    }, function (module) {
       inn = module.inn;
     }, function (module) {
       RULES = module.RULES;
@@ -9803,126 +11873,132 @@ System.register("chunks:///_virtual/tutorial.ts", ['./rollupPluginModLoBabelHelp
     execute: function () {
       cclegacy._RF.push({}, "605b996TBhDzYm/65az/Fbn", "tutorial", undefined);
       var KEY = 'yokai-inn.tutorial';
-      var STEPS = ['welcome', 'waitOrder', 'serveOrder', 'checkout', 'waitPayment', 'waitKitchen', 'openKitchen', 'unlockDish', 'kitchenReview', 'waitBuild', 'openBuild', 'addRoom', 'buildReview', 'farewell', 'done'];
-      var KITCHEN_MESSAGE = '解锁新料理，喜欢它的客人会多给小费，也会引来新客人。';
-      var BUILD_MESSAGE = '房间越多，能同时接待的客人越多。';
+      var VERSION = 2;
+      var STAGES = ['ringBell', 'serveTray', 'addRoom', 'unlockDish', 'openService', 'firstServing', 'openBag', 'hireWaiter', 'done'];
+      var FIRST_DISH = exports('FIRST_DISH', DISHES[1]);
       var tutorialText = exports('tutorialText', {
-        welcome: '欢迎来到妖怪客栈！这里只在夜里开门，客人全是妖怪。',
-        serveOrder: '客人点菜了！点一下气泡就能上菜，拿小费。',
-        checkout: '住满时间客人会自己结账，铜钱自动到账。',
-        openKitchen: KITCHEN_MESSAGE,
-        unlockDish: KITCHEN_MESSAGE,
-        kitchenReview: KITCHEN_MESSAGE,
-        openBuild: BUILD_MESSAGE,
-        addRoom: BUILD_MESSAGE,
-        buildReview: BUILD_MESSAGE,
-        farewell: '剩下的交给你啦。离开时客栈也照常营业。'
+        ringBell: '摇一下招客铃。客人会早些到，热气也会上涨。',
+        serveTray: '有人点菜啦。点托盘，把待上的菜一次送齐。',
+        addRoom: '铜钱够了。点「加盖」给下一位客人腾个房间。',
+        openKitchen: '点「料理」，学一道新的主菜。',
+        unlockDish: '解锁' + FIRST_DISH.name + '，开席时也能端给客人。',
+        openService: '开席券到了！点「开席」，招待吧台的客人。',
+        resumeService: '点「继续开席」，给第一位客人配菜。',
+        chooseDish: '看看客人的两块心愿色牌。先选一道能对上口味的主菜。',
+        chooseTopping: '再选一份加料，试着凑齐两种口味。',
+        firstServing: '选好了，点「端上」，看看客人怎么说。',
+        openBag: '打烊送了新手礼袋。点柜台上的礼袋拆开它。',
+        openStaff: '点「伙计」，请跑堂猫又帮忙上菜。',
+        hireWaiter: '点「雇佣」，以后跑堂猫又会替你给住客上菜。'
       });
       var Tutorial = exports('Tutorial', /*#__PURE__*/function () {
         function Tutorial(hasSave) {
           this.progress = {
-            step: 'welcome',
-            paymentSeen: false,
+            version: VERSION,
+            stage: 'ringBell',
             leafSeen: false,
             offlineSeen: false
           };
           this.offlineHintFor = void 0;
-          this.orderId = void 0;
+          this.prompt = void 0;
+          this.hint = void 0;
           if (hasSave) {
             try {
               var _sys$localStorage$get;
               var saved = JSON.parse((_sys$localStorage$get = sys.localStorage.getItem(KEY)) != null ? _sys$localStorage$get : 'null');
+              var stage = saved == null ? void 0 : saved.stage;
               this.progress = {
-                step: saved != null && saved.step && STEPS.includes(saved.step) ? saved.step : 'done',
-                paymentSeen: (saved == null ? void 0 : saved.paymentSeen) === true,
+                version: VERSION,
+                stage: (saved == null ? void 0 : saved.version) === VERSION && stage && STAGES.includes(stage) ? stage : 'done',
                 leafSeen: (saved == null ? void 0 : saved.leafSeen) === true,
                 offlineSeen: (saved == null ? void 0 : saved.offlineSeen) === true
               };
             } catch (_unused) {
-              this.progress.step = 'done';
+              this.progress.stage = 'done';
             }
           }
           this.save();
         }
         var _proto = Tutorial.prototype;
-        _proto["continue"] = function _continue() {
-          switch (this.step) {
-            case 'welcome':
-              return this.move('waitOrder');
-            case 'checkout':
-              return this.move(this.progress.paymentSeen ? 'waitKitchen' : 'waitPayment');
-            case 'kitchenReview':
-              return this.move('waitBuild');
-            case 'buildReview':
-              return this.move('farewell');
-            case 'farewell':
-              return this.skip();
-          }
-        };
         _proto.skip = function skip() {
-          this.orderId = undefined;
           this.move('done');
         };
-        _proto.restart = function restart() {
-          this.orderId = undefined;
-          this.progress.paymentSeen = false;
-          this.move('welcome');
+        _proto.skipStep = function skipStep() {
+          var _STAGES;
+          this.move((_STAGES = STAGES[STAGES.indexOf(this.step) + 1]) != null ? _STAGES : 'done');
         };
-        _proto.observe = function observe(events) {
+        _proto.restart = function restart() {
+          this.move('ringBell');
+        };
+        _proto.observe = function observe(events, tray) {
           for (var _iterator = _createForOfIteratorHelperLoose(events), _step; !(_step = _iterator()).done;) {
             var event = _step.value;
-            if (this.step === 'serveOrder' && event.type === 'orderServed' && event.id === this.orderId) {
-              this.orderId = undefined;
-              this.move('checkout');
-            } else if (event.type === 'guestPaid') {
-              if (this.step === 'waitPayment') this.move('waitKitchen');else if (this.step === 'checkout' && !this.progress.paymentSeen) {
-                this.progress.paymentSeen = true;
-                this.save();
-              }
-            }
+            if (this.step === 'ringBell' && event.type === 'bellRung') this.move('serveTray');else if (this.step === 'serveTray' && tray && event.type === 'orderServed' && !event.auto) this.move('addRoom');else if (this.step === 'openService' && event.type === 'serviceStarted') this.move('firstServing');else if (this.step === 'firstServing' && event.type === 'counterServed') this.move('openBag');else if (this.step === 'openBag' && event.type === 'bagOpened') this.move('hireWaiter');
           }
         };
-        _proto.sync = function sync(state, offers, now, panel) {
-          var _this = this;
-          if (this.step === 'waitOrder' || this.step === 'serveOrder') {
-            var _ref, _live$find;
-            var live = panel === 'none' ? inn(state).orders.filter(function (item) {
-              return item.expiresAt >= now;
-            }) : [];
-            this.orderId = (_ref = (_live$find = live.find(function (item) {
-              return item.id === _this.orderId;
-            })) != null ? _live$find : live[0]) == null ? void 0 : _ref.id;
-            this.move(this.orderId === undefined ? 'waitOrder' : 'serveOrder');
-          }
-          if (this.step === 'waitKitchen' || this.step === 'openKitchen' || this.step === 'unlockDish') {
-            var unlocked = state.dishes.cucumber_roll !== undefined;
-            var affordable = offers.some(function (_ref2) {
-              var action = _ref2.action,
-                price = _ref2.price;
-              return action.type === 'unlockDish' && action.dishId === 'cucumber_roll' && price <= state.coins;
+        _proto.sync = function sync(state, offers, context) {
+          var _service$active;
+          this.prompt = undefined;
+          this.hint = undefined;
+          var shop = inn(state);
+          var panel = context.panel,
+            counterOpen = context.counterOpen,
+            dishSelected = context.dishSelected,
+            toppingSelected = context.toppingSelected;
+          var lobby = panel === 'none' && !counterOpen;
+          var affordable = function affordable(test) {
+            return offers.some(function (_ref) {
+              var action = _ref.action,
+                price = _ref.price;
+              return test(action) && price <= state.coins;
             });
-            if (unlocked) this.move('kitchenReview');else if (affordable && panel === 'kitchen') this.move('unlockDish');else this.move(affordable && panel === 'none' ? 'openKitchen' : 'waitKitchen');
-          }
-          if (this.step === 'waitBuild' || this.step === 'openBuild' || this.step === 'addRoom') {
-            var built = inn(state).rooms.length > RULES.startingRooms;
-            var _affordable = offers.some(function (_ref3) {
-              var action = _ref3.action,
-                price = _ref3.price;
-              return action.type === 'addRoom' && price <= state.coins;
-            });
-            if (built) this.move('buildReview');else if (_affordable && panel === 'build') this.move('addRoom');else this.move(_affordable && panel === 'none' ? 'openBuild' : 'waitBuild');
+          };
+          var service = state.service;
+          if (this.step === 'addRoom' && shop.rooms.length > RULES.startingRooms) this.move('unlockDish');
+          if (this.step === 'unlockDish' && state.dishes[FIRST_DISH.id] !== undefined) this.move('openService');
+          if (this.step === 'openService' && (service.active || service.lastReport)) this.move('firstServing');
+          if (this.step === 'firstServing' && ((_service$active = service.active) != null && _service$active.served.length || service.lastReport)) this.move('openBag');
+          if (this.step === 'openBag' && service.lastReport && !state.bags) this.move('hireWaiter');
+          if (this.step === 'hireWaiter' && state.staff.waiter !== undefined) this.move('done');
+          switch (this.step) {
+            case 'ringBell':
+              if (lobby) this.prompt = 'ringBell';
+              break;
+            case 'serveTray':
+              if (lobby && shop.orders.length) this.prompt = 'serveTray';else if (lobby) this.hint = '等客人点菜，也可以摇铃招客。';
+              break;
+            case 'addRoom':
+              if (lobby && affordable(function (action) {
+                return action.type === 'addRoom';
+              })) this.prompt = 'addRoom';else if (lobby) this.hint = '再招待几位客人，攒够加盖的铜钱。';
+              break;
+            case 'unlockDish':
+              if (!affordable(function (action) {
+                return action.type === 'unlockDish' && action.dishId === FIRST_DISH.id;
+              })) {
+                if (lobby) this.hint = '再攒些铜钱，就能解锁' + FIRST_DISH.name + '。';
+              } else if (panel === 'kitchen') this.prompt = 'unlockDish';else if (lobby) this.prompt = 'openKitchen';
+              break;
+            case 'openService':
+              if (lobby && service.tickets && state.discovered.length) this.prompt = 'openService';else if (lobby) this.hint = '继续招待住客，等第一张开席券。';
+              break;
+            case 'firstServing':
+              if (counterOpen) this.prompt = !dishSelected ? 'chooseDish' : !toppingSelected ? 'chooseTopping' : 'firstServing';else if (lobby && service.active) this.prompt = 'resumeService';
+              break;
+            case 'openBag':
+              if (lobby && service.lastReport && state.bags) this.prompt = 'openBag';else if (counterOpen) this.hint = '招待完六位客人，打烊就能拆礼袋。';
+              break;
+            case 'hireWaiter':
+              if (!affordable(function (action) {
+                return action.type === 'hireStaff' && action.staffId === 'waiter';
+              })) {
+                if (lobby) this.hint = '再攒些铜钱，就能雇跑堂猫又。';
+              } else if (panel === 'staff') this.prompt = 'hireWaiter';else if (lobby) this.prompt = 'openStaff';
+              break;
           }
         };
-        _proto.completePurchase = function completePurchase(action) {
-          if (this.step === 'unlockDish' && action.type === 'unlockDish' && action.dishId === 'cucumber_roll') {
-            this.move('waitBuild');
-            return true;
-          }
-          if (this.step === 'addRoom' && action.type === 'addRoom') {
-            this.move('farewell');
-            return true;
-          }
-          return false;
+        _proto.closeAfterPurchase = function closeAfterPurchase(action) {
+          return this.prompt === 'unlockDish' && action.type === 'unlockDish' && action.dishId === FIRST_DISH.id || this.prompt === 'hireWaiter' && action.type === 'hireStaff' && action.staffId === 'waiter';
         };
         _proto.takeLeafHint = function takeLeafHint() {
           if (this.progress.leafSeen) return false;
@@ -9938,9 +12014,11 @@ System.register("chunks:///_virtual/tutorial.ts", ['./rollupPluginModLoBabelHelp
           }
           return this.offlineHintFor === quote;
         };
-        _proto.move = function move(step) {
-          if (this.step === step) return;
-          this.progress.step = step;
+        _proto.move = function move(stage) {
+          if (this.step === stage) return;
+          this.progress.stage = stage;
+          this.prompt = undefined;
+          this.hint = undefined;
           this.save();
         };
         _proto.save = function save() {
@@ -9953,22 +12031,12 @@ System.register("chunks:///_virtual/tutorial.ts", ['./rollupPluginModLoBabelHelp
         _createClass(Tutorial, [{
           key: "step",
           get: function get() {
-            return this.progress.step;
+            return this.progress.stage;
           }
         }, {
           key: "done",
           get: function get() {
             return this.step === 'done';
-          }
-        }, {
-          key: "prompt",
-          get: function get() {
-            return this.step in tutorialText ? this.step : undefined;
-          }
-        }, {
-          key: "needsContinue",
-          get: function get() {
-            return this.step === 'welcome' || this.step === 'checkout' || this.step === 'farewell' || this.step === 'kitchenReview' || this.step === 'buildReview';
           }
         }]);
         return Tutorial;
@@ -9979,7 +12047,7 @@ System.register("chunks:///_virtual/tutorial.ts", ['./rollupPluginModLoBabelHelp
 });
 
 System.register("chunks:///_virtual/TutorialView.ts", ['cc', './config.ts', './layout.ts', './tutorial.ts'], function (exports) {
-  var cclegacy, UITransform, Vec3, UIOpacity, PX, WIDTH, HEIGHT, layer, WOOD, panel, sprite, place, C, resizeShield, rect, shield, drawAt, tutorialText;
+  var cclegacy, UITransform, Vec3, UIOpacity, PX, WIDTH, HEIGHT, place, layer, panel, WOOD, sprite, resizeShield, rect, C, shield, drawAt, tutorialText;
   return {
     setters: [function (module) {
       cclegacy = module.cclegacy;
@@ -9991,14 +12059,14 @@ System.register("chunks:///_virtual/TutorialView.ts", ['cc', './config.ts', './l
       WIDTH = module.WIDTH;
       HEIGHT = module.HEIGHT;
     }, function (module) {
-      layer = module.layer;
-      WOOD = module.WOOD;
-      panel = module.panel;
-      sprite = module.sprite;
       place = module.place;
-      C = module.C;
+      layer = module.layer;
+      panel = module.panel;
+      WOOD = module.WOOD;
+      sprite = module.sprite;
       resizeShield = module.resizeShield;
       rect = module.rect;
+      C = module.C;
       shield = module.shield;
       drawAt = module.drawAt;
     }, function (module) {
@@ -10009,7 +12077,7 @@ System.register("chunks:///_virtual/TutorialView.ts", ['cc', './config.ts', './l
       var LEAF_HINT = '这枚铜钱长着叶脉……是狸猫的障眼法，快点它识破！';
       var MASK = '#140c129c';
       var TutorialView = exports('TutorialView', /*#__PURE__*/function () {
-        function TutorialView(root, layout, keeper, next, skip) {
+        function TutorialView(root, layout, keeper, skip, skipStep) {
           var _this = this;
           this.guide = void 0;
           this.masks = void 0;
@@ -10017,6 +12085,7 @@ System.register("chunks:///_virtual/TutorialView.ts", ['cc', './config.ts', './l
           this.pulse = void 0;
           this.skipBar = void 0;
           this.hint = void 0;
+          this.waiting = void 0;
           this.bounds = {
             visible: {
               x: 0,
@@ -10031,7 +12100,6 @@ System.register("chunks:///_virtual/TutorialView.ts", ['cc', './config.ts', './l
           this.root = root;
           this.layout = layout;
           this.keeper = keeper;
-          this.next = next;
           this.hint = layer(root, '叶钱提示');
           panel(this.hint, '提示底板', {
             x: 0,
@@ -10047,6 +12115,18 @@ System.register("chunks:///_virtual/TutorialView.ts", ['cc', './config.ts', './l
             }
           });
           this.hint.active = false;
+          var waiting = panel(root, '引导小纸条', {
+            x: 9,
+            y: 269,
+            w: 198,
+            h: 19
+          }, WOOD);
+          this.waiting = layout.localLabel(waiting.node, '', 99, 9, {
+            size: 9,
+            align: 'center',
+            ink: C.cream
+          });
+          waiting.node.active = false;
           this.guide = layer(root, '新手引导');
           this.masks = Array.from({
             length: 4
@@ -10063,47 +12143,57 @@ System.register("chunks:///_virtual/TutorialView.ts", ['cc', './config.ts', './l
             w: 35,
             h: 20
           }, '跳过', skip);
+          layout.button(this.skipBar, '跳过此步', {
+            x: 169,
+            y: 26,
+            w: 44,
+            h: 19
+          }, '跳过此步', skipStep, WOOD, undefined, 9);
           this.skipBar.active = false;
         }
         var _proto = TutorialView.prototype;
         _proto.resize = function resize(bounds) {
           this.bounds = bounds;
           this.skipBar.setPosition(0, bounds.extra * PX, 0);
+          place(this.waiting.node.parent, 9, 269 + bounds.extra);
         };
-        _proto.sync = function sync(active, prompt, target, needsContinue, time, leafHint) {
+        _proto.sync = function sync(active, prompt, target, wait, time, leafHint) {
           this.skipBar.active = active;
           var targetBox = target != null && target.activeInHierarchy ? this.boxOf(target) : undefined;
-          this.guide.active = Boolean(prompt && (targetBox || needsContinue));
+          this.guide.active = Boolean(prompt && targetBox);
+          this.waiting.node.parent.active = active && !!wait && !this.guide.active;
+          if (wait && this.waiting.string !== wait) this.waiting.string = wait;
           this.hint.active = Boolean(leafHint) && !this.guide.active;
           if (leafHint && this.hint.active) {
             var leaf = this.boxOf(leafHint);
             var x = Math.max(4, Math.min(WIDTH - 164, leaf.x + leaf.w / 2 - 80));
             this.hint.setPosition(x * PX, (42 - leaf.y) * PX, 0);
           }
-          if (!prompt || !this.guide.active) return;
+          if (!prompt || !targetBox) return;
           if (targetBox) this.pulse.opacity = Math.floor(time * 4) % 2 === 0 ? 255 : 135;
           var signature = JSON.stringify([prompt, this.bounds.visible, targetBox]);
           if (signature === this.signature) return;
           this.signature = signature;
-          this.highlight(targetBox);
+          var counter = prompt === 'chooseDish' || prompt === 'chooseTopping' || prompt === 'firstServing';
+          this.highlight(targetBox, !counter);
           if (this.dialogue) {
             this.dialogue.active = false;
             this.dialogue.destroy();
           }
           this.dialogue = layer(this.guide, '掌柜对话');
-          var y = targetBox ? targetBox.y < HEIGHT / 2 ? 244 : 83 : 148;
+          var y = counter ? 232 + this.bounds.extra : targetBox.y < HEIGHT / 2 ? 244 : 83;
           var box = {
             x: 10,
             y: y,
             w: 196,
-            h: 82
+            h: counter ? 63 : 82
           };
-          if (needsContinue) this.layout.button(this.dialogue, '继续引导', box, '', this.next, WOOD);else panel(this.dialogue, '掌柜对话框', box, WOOD);
+          panel(this.dialogue, '掌柜对话框', box, WOOD);
           var size = this.keeper.originalSize;
           // 掌柜是像素图：能放大时只取整数倍，避免丢像素、发虚
-          var fit = Math.min(47 / size.width, 74 / size.height);
+          var fit = Math.min(47 / size.width, (box.h - 8) / size.height);
           var portrait = sprite(this.dialogue, '掌柜立绘', this.keeper, fit >= 1 ? Math.floor(fit) : fit);
-          place(portrait, 38, y + 40);
+          place(portrait, 38, y + box.h / 2);
           this.layout.label(this.dialogue, tutorialText[prompt], 65, y + 13, {
             size: 11,
             wrap: {
@@ -10111,13 +12201,6 @@ System.register("chunks:///_virtual/TutorialView.ts", ['cc', './config.ts', './l
               height: 49
             }
           });
-          if (needsContinue) {
-            this.layout.label(this.dialogue, '点击继续', 195, y + 69, {
-              align: 'right',
-              size: 10,
-              ink: C.gold
-            });
-          }
         };
         _proto.boxOf = function boxOf(node) {
           var hit = node.getComponent(UITransform);
@@ -10132,9 +12215,9 @@ System.register("chunks:///_virtual/TutorialView.ts", ['cc', './config.ts', './l
             h: (corner.y - other.y) / PX
           };
         };
-        _proto.highlight = function highlight(target) {
+        _proto.highlight = function highlight(target, maskInput) {
           var v = this.bounds.visible;
-          var regions = target ? [{
+          var regions = [{
             x: v.x,
             y: v.y,
             w: v.w,
@@ -10154,14 +12237,13 @@ System.register("chunks:///_virtual/TutorialView.ts", ['cc', './config.ts', './l
             y: target.y,
             w: v.x + v.w - target.x - target.w,
             h: target.h
-          }] : [v];
+          }];
           this.masks.forEach(function (mask, i) {
             var box = regions[i];
-            mask.node.active = Boolean(box && box.w > 0 && box.h > 0);
+            mask.node.active = maskInput && box.w > 0 && box.h > 0;
             if (mask.node.active) resizeShield(mask, box, MASK);
           });
           this.outline.clear();
-          if (!target) return;
           place(this.outline.node, target.x - 1, target.y - 1);
           rect(this.outline, 0, 0, target.w + 2, 1, C.gold);
           rect(this.outline, 0, target.h + 1, target.w + 2, 1, C.gold);
