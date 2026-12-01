@@ -1,0 +1,1900 @@
+{
+    "importBase": "import",
+    "nativeBase": "native",
+    "name": "resources",
+    "deps": [],
+    "uuids": [
+        "00d09a7d-556e-4c9f-b888-b281d4bf29bc",
+        "00d09a7d-556e-4c9f-b888-b281d4bf29bc@6c48a",
+        "00d09a7d-556e-4c9f-b888-b281d4bf29bc@f9941",
+        "01e0eb13-f48a-4006-8f41-4b27e2a0c183",
+        "01e0eb13-f48a-4006-8f41-4b27e2a0c183@6c48a",
+        "01e0eb13-f48a-4006-8f41-4b27e2a0c183@f9941",
+        "025b6d75-c271-4a58-8209-ac822867c2b8",
+        "025b6d75-c271-4a58-8209-ac822867c2b8@6c48a",
+        "025b6d75-c271-4a58-8209-ac822867c2b8@f9941",
+        "02a8eac4-8ad9-4c42-84e7-ea6688e8f49f",
+        "02a8eac4-8ad9-4c42-84e7-ea6688e8f49f@6c48a",
+        "02a8eac4-8ad9-4c42-84e7-ea6688e8f49f@f9941",
+        "05773631-3eb5-4c28-8cb2-d3d1b6d38172",
+        "05773631-3eb5-4c28-8cb2-d3d1b6d38172@6c48a",
+        "05773631-3eb5-4c28-8cb2-d3d1b6d38172@f9941",
+        "07fcec6b-34d6-473c-bbde-809d243e7396",
+        "07fcec6b-34d6-473c-bbde-809d243e7396@6c48a",
+        "07fcec6b-34d6-473c-bbde-809d243e7396@f9941",
+        "0988bf4e9",
+        "09972905-b02b-412b-9b51-490dc4eaee4d",
+        "09972905-b02b-412b-9b51-490dc4eaee4d@6c48a",
+        "09972905-b02b-412b-9b51-490dc4eaee4d@f9941",
+        "0c0fd6d8-7eaf-4818-bf31-097cc4322575",
+        "0c0fd6d8-7eaf-4818-bf31-097cc4322575@6c48a",
+        "0c0fd6d8-7eaf-4818-bf31-097cc4322575@f9941",
+        "0dd96d25-d80e-4c87-83c9-02dcf6c14ad6",
+        "0dd96d25-d80e-4c87-83c9-02dcf6c14ad6@6c48a",
+        "0dd96d25-d80e-4c87-83c9-02dcf6c14ad6@f9941",
+        "0e536c39-e242-4fc0-8176-07a04e85b79a",
+        "0e536c39-e242-4fc0-8176-07a04e85b79a@6c48a",
+        "0e536c39-e242-4fc0-8176-07a04e85b79a@f9941",
+        "0f0ef82ea",
+        "10dfe749-15ea-4506-b622-7578de1388fd",
+        "10dfe749-15ea-4506-b622-7578de1388fd@6c48a",
+        "10dfe749-15ea-4506-b622-7578de1388fd@f9941",
+        "118676d8-2359-4f3e-8332-91173a0f609b",
+        "118676d8-2359-4f3e-8332-91173a0f609b@6c48a",
+        "118676d8-2359-4f3e-8332-91173a0f609b@f9941",
+        "1421c9c4-eeb9-4f84-9f45-3fa0dda29db3",
+        "1421c9c4-eeb9-4f84-9f45-3fa0dda29db3@6c48a",
+        "1421c9c4-eeb9-4f84-9f45-3fa0dda29db3@f9941",
+        "14dd06e4-4940-4414-8c5a-2a739e373faa",
+        "14dd06e4-4940-4414-8c5a-2a739e373faa@6c48a",
+        "14dd06e4-4940-4414-8c5a-2a739e373faa@f9941",
+        "18a361f3-c137-4bf8-914e-2682dbe2c4ea",
+        "28662e0f-0eaa-482e-9ed8-747dd7f4a7d6",
+        "2d88bdac-c07a-498f-999d-b6a0f2d44da8",
+        "2d88bdac-c07a-498f-999d-b6a0f2d44da8@6c48a",
+        "2d88bdac-c07a-498f-999d-b6a0f2d44da8@f9941",
+        "2d8fff18-483f-46b8-bdf7-e0afa3b4d597",
+        "2d8fff18-483f-46b8-bdf7-e0afa3b4d597@6c48a",
+        "2d8fff18-483f-46b8-bdf7-e0afa3b4d597@f9941",
+        "2dfd0b74-ecad-4cdd-a019-a0f6ecd802b0",
+        "2dfd0b74-ecad-4cdd-a019-a0f6ecd802b0@6c48a",
+        "2dfd0b74-ecad-4cdd-a019-a0f6ecd802b0@f9941",
+        "2ea829df-7ba0-4b01-9dcd-6aac9961221c",
+        "2ea829df-7ba0-4b01-9dcd-6aac9961221c@6c48a",
+        "2ea829df-7ba0-4b01-9dcd-6aac9961221c@f9941",
+        "2eaa15d2-811f-4ee4-a767-2849828a8cbe",
+        "2eaa15d2-811f-4ee4-a767-2849828a8cbe@6c48a",
+        "2eaa15d2-811f-4ee4-a767-2849828a8cbe@f9941",
+        "301ef772-1a62-48eb-8b96-ded082a70f64",
+        "301ef772-1a62-48eb-8b96-ded082a70f64@6c48a",
+        "301ef772-1a62-48eb-8b96-ded082a70f64@f9941",
+        "31095620-8df4-4b54-99f7-e774289850f4",
+        "31095620-8df4-4b54-99f7-e774289850f4@6c48a",
+        "31095620-8df4-4b54-99f7-e774289850f4@f9941",
+        "36f2c02a-ba38-4fb8-bc20-aac9ff95cacb",
+        "37052786-f9a3-4cdc-9178-f8b6c965d546",
+        "37052786-f9a3-4cdc-9178-f8b6c965d546@6c48a",
+        "37052786-f9a3-4cdc-9178-f8b6c965d546@f9941",
+        "39a817ad-707c-4865-a7a5-47c27fdc6a58",
+        "39a817ad-707c-4865-a7a5-47c27fdc6a58@6c48a",
+        "39a817ad-707c-4865-a7a5-47c27fdc6a58@f9941",
+        "3a152e48-830f-4186-888e-bbcc10923628",
+        "3a152e48-830f-4186-888e-bbcc10923628@6c48a",
+        "3a152e48-830f-4186-888e-bbcc10923628@f9941",
+        "3a80bf8f-c4a4-4371-84f5-0d505d97797a",
+        "3a80bf8f-c4a4-4371-84f5-0d505d97797a@6c48a",
+        "3a80bf8f-c4a4-4371-84f5-0d505d97797a@f9941",
+        "3f4e5357-90da-4e7f-9623-6c44c709b7b2",
+        "3f57b1b7-abc7-457e-8e04-df98c6ee83a1",
+        "42b33e08-372a-48d1-80aa-a5ce656f8c22",
+        "4355ff93-df55-49af-aed0-0d0d09ddee25",
+        "4355ff93-df55-49af-aed0-0d0d09ddee25@6c48a",
+        "4355ff93-df55-49af-aed0-0d0d09ddee25@f9941",
+        "45d1d7c5-e6a0-4619-8544-f19e25b1c7da",
+        "45d1d7c5-e6a0-4619-8544-f19e25b1c7da@6c48a",
+        "45d1d7c5-e6a0-4619-8544-f19e25b1c7da@f9941",
+        "463cccf4-ef68-498c-982c-24ec0e1a3ffd",
+        "463cccf4-ef68-498c-982c-24ec0e1a3ffd@6c48a",
+        "463cccf4-ef68-498c-982c-24ec0e1a3ffd@f9941",
+        "49a477e3-f744-4cbb-af7a-9d01ad3b7dbd",
+        "49a477e3-f744-4cbb-af7a-9d01ad3b7dbd@6c48a",
+        "49a477e3-f744-4cbb-af7a-9d01ad3b7dbd@f9941",
+        "4baafc07-a8c1-480c-ad8b-e948986bd01e",
+        "4baafc07-a8c1-480c-ad8b-e948986bd01e@6c48a",
+        "4baafc07-a8c1-480c-ad8b-e948986bd01e@f9941",
+        "4eba10f9-1584-4cb6-90d5-c913edbaa304",
+        "4eba10f9-1584-4cb6-90d5-c913edbaa304@6c48a",
+        "4eba10f9-1584-4cb6-90d5-c913edbaa304@f9941",
+        "5322ded4-5ba8-48b9-92e9-f4ad443c198e",
+        "5322ded4-5ba8-48b9-92e9-f4ad443c198e@6c48a",
+        "5322ded4-5ba8-48b9-92e9-f4ad443c198e@f9941",
+        "564dc5c5-cd2b-4981-afe8-73d7beb268e2",
+        "564dc5c5-cd2b-4981-afe8-73d7beb268e2@6c48a",
+        "564dc5c5-cd2b-4981-afe8-73d7beb268e2@f9941",
+        "5aa4abfe-a940-4297-8285-567d547f762e",
+        "5aa4abfe-a940-4297-8285-567d547f762e@6c48a",
+        "5aa4abfe-a940-4297-8285-567d547f762e@f9941",
+        "5ae14a19-0929-4600-a1b1-72701483cf41",
+        "5ae14a19-0929-4600-a1b1-72701483cf41@6c48a",
+        "5ae14a19-0929-4600-a1b1-72701483cf41@f9941",
+        "5b60c9a2-17dd-4de2-becf-770bc27189fa",
+        "5cbaca86-1f15-4482-b911-538b7a931887",
+        "5cbaca86-1f15-4482-b911-538b7a931887@6c48a",
+        "5cbaca86-1f15-4482-b911-538b7a931887@f9941",
+        "5ffd7873-c33b-4e94-bf5b-4c433bc3fbb5",
+        "5ffd7873-c33b-4e94-bf5b-4c433bc3fbb5@6c48a",
+        "5ffd7873-c33b-4e94-bf5b-4c433bc3fbb5@f9941",
+        "60626b63-2794-40ca-9fd1-6acd92b55088",
+        "60626b63-2794-40ca-9fd1-6acd92b55088@6c48a",
+        "60626b63-2794-40ca-9fd1-6acd92b55088@f9941",
+        "659beee8-53f5-45bb-88b3-e9a457eaeaf9",
+        "659beee8-53f5-45bb-88b3-e9a457eaeaf9@6c48a",
+        "659beee8-53f5-45bb-88b3-e9a457eaeaf9@f9941",
+        "688ca2b2-78cb-4c94-8f41-cf3aabbe5c0e",
+        "688ca2b2-78cb-4c94-8f41-cf3aabbe5c0e@6c48a",
+        "688ca2b2-78cb-4c94-8f41-cf3aabbe5c0e@f9941",
+        "6b714e03-e3ef-4e67-a1e7-8cbd2b24bcfa",
+        "6b714e03-e3ef-4e67-a1e7-8cbd2b24bcfa@6c48a",
+        "6b714e03-e3ef-4e67-a1e7-8cbd2b24bcfa@f9941",
+        "6c3afc97-ae2b-4104-8564-112297bbae85",
+        "6c3afc97-ae2b-4104-8564-112297bbae85@6c48a",
+        "6c3afc97-ae2b-4104-8564-112297bbae85@f9941",
+        "6c8e3a51-f682-4b23-866b-1628675001cf",
+        "6c8e3a51-f682-4b23-866b-1628675001cf@6c48a",
+        "6c8e3a51-f682-4b23-866b-1628675001cf@f9941",
+        "6c920cab-68f2-4928-a711-b59ba937653d",
+        "707d672f-86fe-4c11-9077-64cffe67c80d",
+        "71105126-a813-4eb7-8bbd-6b251eb7249b",
+        "71105126-a813-4eb7-8bbd-6b251eb7249b@6c48a",
+        "71105126-a813-4eb7-8bbd-6b251eb7249b@f9941",
+        "745be039-87dc-44a3-b666-ded20044674b",
+        "745be039-87dc-44a3-b666-ded20044674b@6c48a",
+        "745be039-87dc-44a3-b666-ded20044674b@f9941",
+        "769ac4ef-513e-415d-a5e9-1763f9039d3d",
+        "77496c6d-837a-42a1-a4cf-93593887dfb4",
+        "77496c6d-837a-42a1-a4cf-93593887dfb4@6c48a",
+        "77496c6d-837a-42a1-a4cf-93593887dfb4@f9941",
+        "7895cb49-f8da-4167-91f4-6d2147a32df9",
+        "7895cb49-f8da-4167-91f4-6d2147a32df9@6c48a",
+        "7895cb49-f8da-4167-91f4-6d2147a32df9@f9941",
+        "7a57f675-351b-45f3-8745-a8baf3f2cddc",
+        "7a57f675-351b-45f3-8745-a8baf3f2cddc@6c48a",
+        "7a57f675-351b-45f3-8745-a8baf3f2cddc@f9941",
+        "7b899004-d091-4412-9764-22656b3a4ddf",
+        "7b899004-d091-4412-9764-22656b3a4ddf@6c48a",
+        "7b899004-d091-4412-9764-22656b3a4ddf@f9941",
+        "7f4a7bb0-c55b-44be-9e8e-805660644b08",
+        "7f4a7bb0-c55b-44be-9e8e-805660644b08@6c48a",
+        "7f4a7bb0-c55b-44be-9e8e-805660644b08@f9941",
+        "7fd81b4b-6978-42e6-a2be-a17f9c1f4338",
+        "7fd81b4b-6978-42e6-a2be-a17f9c1f4338@6c48a",
+        "7fd81b4b-6978-42e6-a2be-a17f9c1f4338@f9941",
+        "81c1680f-985d-4cb1-a55f-dbaaa6ca01cc",
+        "81c1680f-985d-4cb1-a55f-dbaaa6ca01cc@6c48a",
+        "81c1680f-985d-4cb1-a55f-dbaaa6ca01cc@f9941",
+        "8205e357-0548-4caa-a1c2-397bf3950783",
+        "8205e357-0548-4caa-a1c2-397bf3950783@6c48a",
+        "8205e357-0548-4caa-a1c2-397bf3950783@f9941",
+        "8707b068-2b41-44c5-a47b-32e2c0afa997",
+        "8707b068-2b41-44c5-a47b-32e2c0afa997@6c48a",
+        "8707b068-2b41-44c5-a47b-32e2c0afa997@f9941",
+        "889b840c-8505-4029-9321-709f4a68a19c",
+        "889b840c-8505-4029-9321-709f4a68a19c@6c48a",
+        "889b840c-8505-4029-9321-709f4a68a19c@f9941",
+        "8904c6e4-d150-4eec-8e1f-a6b9bf062472",
+        "8904c6e4-d150-4eec-8e1f-a6b9bf062472@6c48a",
+        "8904c6e4-d150-4eec-8e1f-a6b9bf062472@f9941",
+        "8dfe2731-2e24-4bb2-86b3-9be1bf64fff1",
+        "8dfe2731-2e24-4bb2-86b3-9be1bf64fff1@6c48a",
+        "8dfe2731-2e24-4bb2-86b3-9be1bf64fff1@f9941",
+        "98f25917-db30-4075-a373-5fdaf94e6adf",
+        "98f25917-db30-4075-a373-5fdaf94e6adf@6c48a",
+        "98f25917-db30-4075-a373-5fdaf94e6adf@f9941",
+        "990643e2-8322-4cd3-a0b4-1d16bc8774fe",
+        "990643e2-8322-4cd3-a0b4-1d16bc8774fe@6c48a",
+        "990643e2-8322-4cd3-a0b4-1d16bc8774fe@f9941",
+        "9c4e7365-cc37-45cc-85f5-c68d3729175a",
+        "9c4e7365-cc37-45cc-85f5-c68d3729175a@6c48a",
+        "9c4e7365-cc37-45cc-85f5-c68d3729175a@f9941",
+        "9e294613-0838-41b0-af7e-da1ed3602c06",
+        "9e294613-0838-41b0-af7e-da1ed3602c06@6c48a",
+        "9e294613-0838-41b0-af7e-da1ed3602c06@f9941",
+        "9e96349c-798e-448c-aa40-4c802a576a72",
+        "9e96349c-798e-448c-aa40-4c802a576a72@6c48a",
+        "9e96349c-798e-448c-aa40-4c802a576a72@f9941",
+        "a20528b0-5cad-4ffa-ab82-0767ee6434d9",
+        "a20528b0-5cad-4ffa-ab82-0767ee6434d9@6c48a",
+        "a20528b0-5cad-4ffa-ab82-0767ee6434d9@f9941",
+        "a280a99c-e521-4c8c-b568-5f0d4dcbd939",
+        "a280a99c-e521-4c8c-b568-5f0d4dcbd939@6c48a",
+        "a280a99c-e521-4c8c-b568-5f0d4dcbd939@f9941",
+        "a52df7cb-d611-4586-82be-aae007407cd0",
+        "a52df7cb-d611-4586-82be-aae007407cd0@6c48a",
+        "a52df7cb-d611-4586-82be-aae007407cd0@f9941",
+        "aaf873d4-91f9-49e2-8487-dcb06f3041de",
+        "aaf873d4-91f9-49e2-8487-dcb06f3041de@6c48a",
+        "aaf873d4-91f9-49e2-8487-dcb06f3041de@f9941",
+        "ac51c2eb-b136-4eec-8630-0858d2fe219d",
+        "ac51c2eb-b136-4eec-8630-0858d2fe219d@6c48a",
+        "ac51c2eb-b136-4eec-8630-0858d2fe219d@f9941",
+        "adfbffad-c939-40a0-abee-25451d6be9b5",
+        "adfbffad-c939-40a0-abee-25451d6be9b5@6c48a",
+        "adfbffad-c939-40a0-abee-25451d6be9b5@f9941",
+        "ae74b701-df88-41c1-b11c-f57fe7562931",
+        "ae74b701-df88-41c1-b11c-f57fe7562931@6c48a",
+        "ae74b701-df88-41c1-b11c-f57fe7562931@f9941",
+        "b4d558e8-10c1-463f-a2b3-57cdfd9c4fee",
+        "b4d558e8-10c1-463f-a2b3-57cdfd9c4fee@6c48a",
+        "b4d558e8-10c1-463f-a2b3-57cdfd9c4fee@f9941",
+        "b708273c-0d60-4bf0-9b8b-e81fa34c6962",
+        "b708273c-0d60-4bf0-9b8b-e81fa34c6962@6c48a",
+        "b708273c-0d60-4bf0-9b8b-e81fa34c6962@f9941",
+        "b885010b-c6e4-4f96-a525-66366b06b699",
+        "b885010b-c6e4-4f96-a525-66366b06b699@6c48a",
+        "b885010b-c6e4-4f96-a525-66366b06b699@f9941",
+        "b92ddca5-d82d-4178-9f0c-5f283edad264",
+        "b92ddca5-d82d-4178-9f0c-5f283edad264@6c48a",
+        "b92ddca5-d82d-4178-9f0c-5f283edad264@f9941",
+        "bab2ad7a-1123-483b-8028-b43d93dece5b",
+        "bab2ad7a-1123-483b-8028-b43d93dece5b@6c48a",
+        "bab2ad7a-1123-483b-8028-b43d93dece5b@f9941",
+        "bb9a10f6-3ea1-4758-8c46-a829893c39f7",
+        "bb9a10f6-3ea1-4758-8c46-a829893c39f7@6c48a",
+        "bb9a10f6-3ea1-4758-8c46-a829893c39f7@f9941",
+        "bddfb444-7c5c-462d-8ea9-907f7e786bc5",
+        "bddfb444-7c5c-462d-8ea9-907f7e786bc5@6c48a",
+        "bddfb444-7c5c-462d-8ea9-907f7e786bc5@f9941",
+        "c2d2504d-47e3-4fea-a302-1d45ee20af22",
+        "c2d2504d-47e3-4fea-a302-1d45ee20af22@6c48a",
+        "c2d2504d-47e3-4fea-a302-1d45ee20af22@f9941",
+        "c50dabe1-43a2-496b-890c-8741f9c224b3",
+        "c50dabe1-43a2-496b-890c-8741f9c224b3@6c48a",
+        "c50dabe1-43a2-496b-890c-8741f9c224b3@f9941",
+        "c9873e6e-58ef-4a7e-b93f-50c8aea8d50a",
+        "c9873e6e-58ef-4a7e-b93f-50c8aea8d50a@6c48a",
+        "c9873e6e-58ef-4a7e-b93f-50c8aea8d50a@f9941",
+        "cbe2ab9c-d4d3-403f-b861-26bbfefde054",
+        "cbe2ab9c-d4d3-403f-b861-26bbfefde054@6c48a",
+        "cbe2ab9c-d4d3-403f-b861-26bbfefde054@f9941",
+        "d2c00598-a568-47a8-8ab0-21153d6d1b14",
+        "d2c00598-a568-47a8-8ab0-21153d6d1b14@6c48a",
+        "d2c00598-a568-47a8-8ab0-21153d6d1b14@f9941",
+        "d2dd008d-e13f-4ea5-ac19-5c0c3bace5bb",
+        "d2dd008d-e13f-4ea5-ac19-5c0c3bace5bb@6c48a",
+        "d2dd008d-e13f-4ea5-ac19-5c0c3bace5bb@f9941",
+        "d856fd78-9435-488a-9f97-f4104b45a01e",
+        "dd01feb3-7e96-4633-b496-58604ea5f18f",
+        "dd01feb3-7e96-4633-b496-58604ea5f18f@6c48a",
+        "dd01feb3-7e96-4633-b496-58604ea5f18f@f9941",
+        "ddc2762a-8ae2-4d9e-a86b-5802ad28e1c1",
+        "ddc2762a-8ae2-4d9e-a86b-5802ad28e1c1@6c48a",
+        "ddc2762a-8ae2-4d9e-a86b-5802ad28e1c1@f9941",
+        "dfa31948-26ac-485f-899f-3d944e8dd8f0",
+        "dfa31948-26ac-485f-899f-3d944e8dd8f0@6c48a",
+        "dfa31948-26ac-485f-899f-3d944e8dd8f0@f9941",
+        "e107f414-a6a7-4889-831a-151a729abafc",
+        "e107f414-a6a7-4889-831a-151a729abafc@6c48a",
+        "e107f414-a6a7-4889-831a-151a729abafc@f9941",
+        "e15c3986-7283-45f1-b972-98373591804c",
+        "e15c3986-7283-45f1-b972-98373591804c@6c48a",
+        "e15c3986-7283-45f1-b972-98373591804c@f9941",
+        "e290f2ad-ef31-4bc4-b5dd-c43297d54467",
+        "e290f2ad-ef31-4bc4-b5dd-c43297d54467@6c48a",
+        "e290f2ad-ef31-4bc4-b5dd-c43297d54467@f9941",
+        "e54e2e43-8220-4924-94e4-a91b8876f7a7",
+        "e54e2e43-8220-4924-94e4-a91b8876f7a7@6c48a",
+        "e54e2e43-8220-4924-94e4-a91b8876f7a7@f9941",
+        "e67995f2-96d5-433e-9255-303883d1624a",
+        "e67995f2-96d5-433e-9255-303883d1624a@6c48a",
+        "e67995f2-96d5-433e-9255-303883d1624a@f9941",
+        "e7529d5d-0e81-4c06-b07e-17ccc33b4114",
+        "e7edea95-de06-49d4-852b-1064a560cc53",
+        "eca55672-375b-4e4d-8d49-9a890aeb44dd",
+        "eca55672-375b-4e4d-8d49-9a890aeb44dd@6c48a",
+        "eca55672-375b-4e4d-8d49-9a890aeb44dd@f9941",
+        "edaf18cd-fe1d-40f5-8ce3-7af344324db4",
+        "edaf18cd-fe1d-40f5-8ce3-7af344324db4@6c48a",
+        "edaf18cd-fe1d-40f5-8ce3-7af344324db4@f9941",
+        "edec712f-9b46-4689-b882-7a4b9d3e5ce0",
+        "edec712f-9b46-4689-b882-7a4b9d3e5ce0@6c48a",
+        "edec712f-9b46-4689-b882-7a4b9d3e5ce0@f9941",
+        "fbe27e0f-fe43-402f-8ece-3ea7c8b6831c",
+        "fd1fc2c1-aefe-40f1-958c-f92e6fdb46ca",
+        "fd1fc2c1-aefe-40f1-958c-f92e6fdb46ca@6c48a",
+        "fd1fc2c1-aefe-40f1-958c-f92e6fdb46ca@f9941"
+    ],
+    "paths": {
+        "769ac4ef-513e-415d-a5e9-1763f9039d3d": [
+            "audio/arrive",
+            "cc.AudioClip",
+            1
+        ],
+        "6c920cab-68f2-4928-a711-b59ba937653d": [
+            "audio/bgm_night",
+            "cc.AudioClip",
+            1
+        ],
+        "e7529d5d-0e81-4c06-b07e-17ccc33b4114": [
+            "audio/boost",
+            "cc.AudioClip",
+            1
+        ],
+        "3f57b1b7-abc7-457e-8e04-df98c6ee83a1": [
+            "audio/buy",
+            "cc.AudioClip",
+            1
+        ],
+        "3f4e5357-90da-4e7f-9623-6c44c709b7b2": [
+            "audio/click",
+            "cc.AudioClip",
+            1
+        ],
+        "fbe27e0f-fe43-402f-8ece-3ea7c8b6831c": [
+            "audio/coin",
+            "cc.AudioClip",
+            1
+        ],
+        "e7edea95-de06-49d4-852b-1064a560cc53": [
+            "audio/discover",
+            "cc.AudioClip",
+            1
+        ],
+        "36f2c02a-ba38-4fb8-bc20-aac9ff95cacb": [
+            "audio/expired",
+            "cc.AudioClip",
+            1
+        ],
+        "28662e0f-0eaa-482e-9ed8-747dd7f4a7d6": [
+            "audio/expose",
+            "cc.AudioClip",
+            1
+        ],
+        "5b60c9a2-17dd-4de2-becf-770bc27189fa": [
+            "audio/levelup",
+            "cc.AudioClip",
+            1
+        ],
+        "18a361f3-c137-4bf8-914e-2682dbe2c4ea": [
+            "audio/serve",
+            "cc.AudioClip",
+            1
+        ],
+        "b885010b-c6e4-4f96-a525-66366b06b699": [
+            "chibi/azukiarai",
+            "cc.ImageAsset",
+            1
+        ],
+        "b885010b-c6e4-4f96-a525-66366b06b699@6c48a": [
+            "chibi/azukiarai/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "b885010b-c6e4-4f96-a525-66366b06b699@f9941": [
+            "chibi/azukiarai/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "5ffd7873-c33b-4e94-bf5b-4c433bc3fbb5": [
+            "chibi/azukiarai@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "5ffd7873-c33b-4e94-bf5b-4c433bc3fbb5@6c48a": [
+            "chibi/azukiarai@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "5ffd7873-c33b-4e94-bf5b-4c433bc3fbb5@f9941": [
+            "chibi/azukiarai@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "7a57f675-351b-45f3-8745-a8baf3f2cddc": [
+            "chibi/chochin",
+            "cc.ImageAsset",
+            1
+        ],
+        "7a57f675-351b-45f3-8745-a8baf3f2cddc@6c48a": [
+            "chibi/chochin/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "7a57f675-351b-45f3-8745-a8baf3f2cddc@f9941": [
+            "chibi/chochin/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "e54e2e43-8220-4924-94e4-a91b8876f7a7": [
+            "chibi/chochin@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "e54e2e43-8220-4924-94e4-a91b8876f7a7@6c48a": [
+            "chibi/chochin@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "e54e2e43-8220-4924-94e4-a91b8876f7a7@f9941": [
+            "chibi/chochin@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "8707b068-2b41-44c5-a47b-32e2c0afa997": [
+            "chibi/ittan_momen",
+            "cc.ImageAsset",
+            1
+        ],
+        "8707b068-2b41-44c5-a47b-32e2c0afa997@6c48a": [
+            "chibi/ittan_momen/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "8707b068-2b41-44c5-a47b-32e2c0afa997@f9941": [
+            "chibi/ittan_momen/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "c9873e6e-58ef-4a7e-b93f-50c8aea8d50a": [
+            "chibi/ittan_momen@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "c9873e6e-58ef-4a7e-b93f-50c8aea8d50a@6c48a": [
+            "chibi/ittan_momen@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "c9873e6e-58ef-4a7e-b93f-50c8aea8d50a@f9941": [
+            "chibi/ittan_momen@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "6c3afc97-ae2b-4104-8564-112297bbae85": [
+            "chibi/kappa",
+            "cc.ImageAsset",
+            1
+        ],
+        "6c3afc97-ae2b-4104-8564-112297bbae85@6c48a": [
+            "chibi/kappa/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "6c3afc97-ae2b-4104-8564-112297bbae85@f9941": [
+            "chibi/kappa/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "aaf873d4-91f9-49e2-8487-dcb06f3041de": [
+            "chibi/kappa@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "aaf873d4-91f9-49e2-8487-dcb06f3041de@6c48a": [
+            "chibi/kappa@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "aaf873d4-91f9-49e2-8487-dcb06f3041de@f9941": [
+            "chibi/kappa@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "b4d558e8-10c1-463f-a2b3-57cdfd9c4fee": [
+            "chibi/karakasa",
+            "cc.ImageAsset",
+            1
+        ],
+        "b4d558e8-10c1-463f-a2b3-57cdfd9c4fee@6c48a": [
+            "chibi/karakasa/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "b4d558e8-10c1-463f-a2b3-57cdfd9c4fee@f9941": [
+            "chibi/karakasa/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "4355ff93-df55-49af-aed0-0d0d09ddee25": [
+            "chibi/karakasa@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "4355ff93-df55-49af-aed0-0d0d09ddee25@6c48a": [
+            "chibi/karakasa@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "4355ff93-df55-49af-aed0-0d0d09ddee25@f9941": [
+            "chibi/karakasa@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "a280a99c-e521-4c8c-b568-5f0d4dcbd939": [
+            "chibi/keeper",
+            "cc.ImageAsset",
+            1
+        ],
+        "a280a99c-e521-4c8c-b568-5f0d4dcbd939@6c48a": [
+            "chibi/keeper/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "a280a99c-e521-4c8c-b568-5f0d4dcbd939@f9941": [
+            "chibi/keeper/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "d2dd008d-e13f-4ea5-ac19-5c0c3bace5bb": [
+            "chibi/keeper@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "d2dd008d-e13f-4ea5-ac19-5c0c3bace5bb@6c48a": [
+            "chibi/keeper@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "d2dd008d-e13f-4ea5-ac19-5c0c3bace5bb@f9941": [
+            "chibi/keeper@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "301ef772-1a62-48eb-8b96-ded082a70f64": [
+            "chibi/kitsunebi",
+            "cc.ImageAsset",
+            1
+        ],
+        "301ef772-1a62-48eb-8b96-ded082a70f64@6c48a": [
+            "chibi/kitsunebi/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "301ef772-1a62-48eb-8b96-ded082a70f64@f9941": [
+            "chibi/kitsunebi/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "ddc2762a-8ae2-4d9e-a86b-5802ad28e1c1": [
+            "chibi/kitsunebi@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "ddc2762a-8ae2-4d9e-a86b-5802ad28e1c1@6c48a": [
+            "chibi/kitsunebi@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "ddc2762a-8ae2-4d9e-a86b-5802ad28e1c1@f9941": [
+            "chibi/kitsunebi@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "a52df7cb-d611-4586-82be-aae007407cd0": [
+            "chibi/kyubi",
+            "cc.ImageAsset",
+            1
+        ],
+        "a52df7cb-d611-4586-82be-aae007407cd0@6c48a": [
+            "chibi/kyubi/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "a52df7cb-d611-4586-82be-aae007407cd0@f9941": [
+            "chibi/kyubi/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "4eba10f9-1584-4cb6-90d5-c913edbaa304": [
+            "chibi/kyubi@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "4eba10f9-1584-4cb6-90d5-c913edbaa304@6c48a": [
+            "chibi/kyubi@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "4eba10f9-1584-4cb6-90d5-c913edbaa304@f9941": [
+            "chibi/kyubi@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "05773631-3eb5-4c28-8cb2-d3d1b6d38172": [
+            "chibi/makuragaeshi",
+            "cc.ImageAsset",
+            1
+        ],
+        "05773631-3eb5-4c28-8cb2-d3d1b6d38172@6c48a": [
+            "chibi/makuragaeshi/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "05773631-3eb5-4c28-8cb2-d3d1b6d38172@f9941": [
+            "chibi/makuragaeshi/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "025b6d75-c271-4a58-8209-ac822867c2b8": [
+            "chibi/makuragaeshi@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "025b6d75-c271-4a58-8209-ac822867c2b8@6c48a": [
+            "chibi/makuragaeshi@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "025b6d75-c271-4a58-8209-ac822867c2b8@f9941": [
+            "chibi/makuragaeshi@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "5cbaca86-1f15-4482-b911-538b7a931887": [
+            "chibi/nekomata",
+            "cc.ImageAsset",
+            1
+        ],
+        "5cbaca86-1f15-4482-b911-538b7a931887@6c48a": [
+            "chibi/nekomata/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "5cbaca86-1f15-4482-b911-538b7a931887@f9941": [
+            "chibi/nekomata/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "e15c3986-7283-45f1-b972-98373591804c": [
+            "chibi/nekomata@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "e15c3986-7283-45f1-b972-98373591804c@6c48a": [
+            "chibi/nekomata@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "e15c3986-7283-45f1-b972-98373591804c@f9941": [
+            "chibi/nekomata@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "990643e2-8322-4cd3-a0b4-1d16bc8774fe": [
+            "chibi/nue",
+            "cc.ImageAsset",
+            1
+        ],
+        "990643e2-8322-4cd3-a0b4-1d16bc8774fe@6c48a": [
+            "chibi/nue/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "990643e2-8322-4cd3-a0b4-1d16bc8774fe@f9941": [
+            "chibi/nue/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "3a80bf8f-c4a4-4371-84f5-0d505d97797a": [
+            "chibi/nue@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "3a80bf8f-c4a4-4371-84f5-0d505d97797a@6c48a": [
+            "chibi/nue@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "3a80bf8f-c4a4-4371-84f5-0d505d97797a@f9941": [
+            "chibi/nue@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "a20528b0-5cad-4ffa-ab82-0767ee6434d9": [
+            "chibi/okuri_inu",
+            "cc.ImageAsset",
+            1
+        ],
+        "a20528b0-5cad-4ffa-ab82-0767ee6434d9@6c48a": [
+            "chibi/okuri_inu/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "a20528b0-5cad-4ffa-ab82-0767ee6434d9@f9941": [
+            "chibi/okuri_inu/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "2ea829df-7ba0-4b01-9dcd-6aac9961221c": [
+            "chibi/okuri_inu@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "2ea829df-7ba0-4b01-9dcd-6aac9961221c@6c48a": [
+            "chibi/okuri_inu@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "2ea829df-7ba0-4b01-9dcd-6aac9961221c@f9941": [
+            "chibi/okuri_inu@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "564dc5c5-cd2b-4981-afe8-73d7beb268e2": [
+            "chibi/rokurokubi",
+            "cc.ImageAsset",
+            1
+        ],
+        "564dc5c5-cd2b-4981-afe8-73d7beb268e2@6c48a": [
+            "chibi/rokurokubi/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "564dc5c5-cd2b-4981-afe8-73d7beb268e2@f9941": [
+            "chibi/rokurokubi/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "745be039-87dc-44a3-b666-ded20044674b": [
+            "chibi/rokurokubi@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "745be039-87dc-44a3-b666-ded20044674b@6c48a": [
+            "chibi/rokurokubi@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "745be039-87dc-44a3-b666-ded20044674b@f9941": [
+            "chibi/rokurokubi@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "edec712f-9b46-4689-b882-7a4b9d3e5ce0": [
+            "chibi/ryujin",
+            "cc.ImageAsset",
+            1
+        ],
+        "edec712f-9b46-4689-b882-7a4b9d3e5ce0@6c48a": [
+            "chibi/ryujin/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "edec712f-9b46-4689-b882-7a4b9d3e5ce0@f9941": [
+            "chibi/ryujin/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "bab2ad7a-1123-483b-8028-b43d93dece5b": [
+            "chibi/ryujin@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "bab2ad7a-1123-483b-8028-b43d93dece5b@6c48a": [
+            "chibi/ryujin@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "bab2ad7a-1123-483b-8028-b43d93dece5b@f9941": [
+            "chibi/ryujin@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "0e536c39-e242-4fc0-8176-07a04e85b79a": [
+            "chibi/sake_tanuki",
+            "cc.ImageAsset",
+            1
+        ],
+        "0e536c39-e242-4fc0-8176-07a04e85b79a@6c48a": [
+            "chibi/sake_tanuki/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "0e536c39-e242-4fc0-8176-07a04e85b79a@f9941": [
+            "chibi/sake_tanuki/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "9e96349c-798e-448c-aa40-4c802a576a72": [
+            "chibi/sake_tanuki@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "9e96349c-798e-448c-aa40-4c802a576a72@6c48a": [
+            "chibi/sake_tanuki@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "9e96349c-798e-448c-aa40-4c802a576a72@f9941": [
+            "chibi/sake_tanuki@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "37052786-f9a3-4cdc-9178-f8b6c965d546": [
+            "chibi/tengu",
+            "cc.ImageAsset",
+            1
+        ],
+        "37052786-f9a3-4cdc-9178-f8b6c965d546@6c48a": [
+            "chibi/tengu/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "37052786-f9a3-4cdc-9178-f8b6c965d546@f9941": [
+            "chibi/tengu/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "6c8e3a51-f682-4b23-866b-1628675001cf": [
+            "chibi/tengu@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "6c8e3a51-f682-4b23-866b-1628675001cf@6c48a": [
+            "chibi/tengu@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "6c8e3a51-f682-4b23-866b-1628675001cf@f9941": [
+            "chibi/tengu@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "00d09a7d-556e-4c9f-b888-b281d4bf29bc": [
+            "chibi/tofu_kozo",
+            "cc.ImageAsset",
+            1
+        ],
+        "00d09a7d-556e-4c9f-b888-b281d4bf29bc@6c48a": [
+            "chibi/tofu_kozo/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "00d09a7d-556e-4c9f-b888-b281d4bf29bc@f9941": [
+            "chibi/tofu_kozo/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "31095620-8df4-4b54-99f7-e774289850f4": [
+            "chibi/tofu_kozo@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "31095620-8df4-4b54-99f7-e774289850f4@6c48a": [
+            "chibi/tofu_kozo@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "31095620-8df4-4b54-99f7-e774289850f4@f9941": [
+            "chibi/tofu_kozo@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "1421c9c4-eeb9-4f84-9f45-3fa0dda29db3": [
+            "chibi/umibozu",
+            "cc.ImageAsset",
+            1
+        ],
+        "1421c9c4-eeb9-4f84-9f45-3fa0dda29db3@6c48a": [
+            "chibi/umibozu/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "1421c9c4-eeb9-4f84-9f45-3fa0dda29db3@f9941": [
+            "chibi/umibozu/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "c2d2504d-47e3-4fea-a302-1d45ee20af22": [
+            "chibi/umibozu@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "c2d2504d-47e3-4fea-a302-1d45ee20af22@6c48a": [
+            "chibi/umibozu@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "c2d2504d-47e3-4fea-a302-1d45ee20af22@f9941": [
+            "chibi/umibozu@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "e107f414-a6a7-4889-831a-151a729abafc": [
+            "chibi/yamabiko",
+            "cc.ImageAsset",
+            1
+        ],
+        "e107f414-a6a7-4889-831a-151a729abafc@6c48a": [
+            "chibi/yamabiko/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "e107f414-a6a7-4889-831a-151a729abafc@f9941": [
+            "chibi/yamabiko/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "10dfe749-15ea-4506-b622-7578de1388fd": [
+            "chibi/yamabiko@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "10dfe749-15ea-4506-b622-7578de1388fd@6c48a": [
+            "chibi/yamabiko@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "10dfe749-15ea-4506-b622-7578de1388fd@f9941": [
+            "chibi/yamabiko@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "2d88bdac-c07a-498f-999d-b6a0f2d44da8": [
+            "chibi/yuki_onna",
+            "cc.ImageAsset",
+            1
+        ],
+        "2d88bdac-c07a-498f-999d-b6a0f2d44da8@6c48a": [
+            "chibi/yuki_onna/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "2d88bdac-c07a-498f-999d-b6a0f2d44da8@f9941": [
+            "chibi/yuki_onna/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "cbe2ab9c-d4d3-403f-b861-26bbfefde054": [
+            "chibi/yuki_onna@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "cbe2ab9c-d4d3-403f-b861-26bbfefde054@6c48a": [
+            "chibi/yuki_onna@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "cbe2ab9c-d4d3-403f-b861-26bbfefde054@f9941": [
+            "chibi/yuki_onna@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "7895cb49-f8da-4167-91f4-6d2147a32df9": [
+            "chibi/zashiki_warashi",
+            "cc.ImageAsset",
+            1
+        ],
+        "7895cb49-f8da-4167-91f4-6d2147a32df9@6c48a": [
+            "chibi/zashiki_warashi/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "7895cb49-f8da-4167-91f4-6d2147a32df9@f9941": [
+            "chibi/zashiki_warashi/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "8dfe2731-2e24-4bb2-86b3-9be1bf64fff1": [
+            "chibi/zashiki_warashi@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "8dfe2731-2e24-4bb2-86b3-9be1bf64fff1@6c48a": [
+            "chibi/zashiki_warashi@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "8dfe2731-2e24-4bb2-86b3-9be1bf64fff1@f9941": [
+            "chibi/zashiki_warashi@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "42b33e08-372a-48d1-80aa-a5ce656f8c22": [
+            "fonts/OFL",
+            "cc.TextAsset",
+            1
+        ],
+        "d856fd78-9435-488a-9f97-f4104b45a01e": [
+            "fonts/fusion-pixel-12px-proportional-zh_hans",
+            "cc.TTFFont",
+            1
+        ],
+        "707d672f-86fe-4c11-9077-64cffe67c80d": [
+            "fonts/fusion-wx",
+            "cc.BitmapFont",
+            1
+        ],
+        "2eaa15d2-811f-4ee4-a767-2849828a8cbe": [
+            "fonts/fusion-wx",
+            "cc.ImageAsset",
+            1
+        ],
+        "2eaa15d2-811f-4ee4-a767-2849828a8cbe@6c48a": [
+            "fonts/fusion-wx/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "2eaa15d2-811f-4ee4-a767-2849828a8cbe@f9941": [
+            "fonts/fusion-wx/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "77496c6d-837a-42a1-a4cf-93593887dfb4": [
+            "keepsake/azukiarai",
+            "cc.ImageAsset",
+            1
+        ],
+        "77496c6d-837a-42a1-a4cf-93593887dfb4@6c48a": [
+            "keepsake/azukiarai/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "77496c6d-837a-42a1-a4cf-93593887dfb4@f9941": [
+            "keepsake/azukiarai/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "45d1d7c5-e6a0-4619-8544-f19e25b1c7da": [
+            "keepsake/azukiarai@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "45d1d7c5-e6a0-4619-8544-f19e25b1c7da@6c48a": [
+            "keepsake/azukiarai@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "45d1d7c5-e6a0-4619-8544-f19e25b1c7da@f9941": [
+            "keepsake/azukiarai@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "bb9a10f6-3ea1-4758-8c46-a829893c39f7": [
+            "keepsake/chochin",
+            "cc.ImageAsset",
+            1
+        ],
+        "bb9a10f6-3ea1-4758-8c46-a829893c39f7@6c48a": [
+            "keepsake/chochin/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "bb9a10f6-3ea1-4758-8c46-a829893c39f7@f9941": [
+            "keepsake/chochin/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "81c1680f-985d-4cb1-a55f-dbaaa6ca01cc": [
+            "keepsake/chochin@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "81c1680f-985d-4cb1-a55f-dbaaa6ca01cc@6c48a": [
+            "keepsake/chochin@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "81c1680f-985d-4cb1-a55f-dbaaa6ca01cc@f9941": [
+            "keepsake/chochin@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "5ae14a19-0929-4600-a1b1-72701483cf41": [
+            "keepsake/ittan_momen",
+            "cc.ImageAsset",
+            1
+        ],
+        "5ae14a19-0929-4600-a1b1-72701483cf41@6c48a": [
+            "keepsake/ittan_momen/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "5ae14a19-0929-4600-a1b1-72701483cf41@f9941": [
+            "keepsake/ittan_momen/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "659beee8-53f5-45bb-88b3-e9a457eaeaf9": [
+            "keepsake/ittan_momen@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "659beee8-53f5-45bb-88b3-e9a457eaeaf9@6c48a": [
+            "keepsake/ittan_momen@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "659beee8-53f5-45bb-88b3-e9a457eaeaf9@f9941": [
+            "keepsake/ittan_momen@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "bddfb444-7c5c-462d-8ea9-907f7e786bc5": [
+            "keepsake/kappa",
+            "cc.ImageAsset",
+            1
+        ],
+        "bddfb444-7c5c-462d-8ea9-907f7e786bc5@6c48a": [
+            "keepsake/kappa/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "bddfb444-7c5c-462d-8ea9-907f7e786bc5@f9941": [
+            "keepsake/kappa/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "b708273c-0d60-4bf0-9b8b-e81fa34c6962": [
+            "keepsake/kappa@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "b708273c-0d60-4bf0-9b8b-e81fa34c6962@6c48a": [
+            "keepsake/kappa@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "b708273c-0d60-4bf0-9b8b-e81fa34c6962@f9941": [
+            "keepsake/kappa@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "9c4e7365-cc37-45cc-85f5-c68d3729175a": [
+            "keepsake/karakasa",
+            "cc.ImageAsset",
+            1
+        ],
+        "9c4e7365-cc37-45cc-85f5-c68d3729175a@6c48a": [
+            "keepsake/karakasa/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "9c4e7365-cc37-45cc-85f5-c68d3729175a@f9941": [
+            "keepsake/karakasa/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "b92ddca5-d82d-4178-9f0c-5f283edad264": [
+            "keepsake/karakasa@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "b92ddca5-d82d-4178-9f0c-5f283edad264@6c48a": [
+            "keepsake/karakasa@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "b92ddca5-d82d-4178-9f0c-5f283edad264@f9941": [
+            "keepsake/karakasa@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "07fcec6b-34d6-473c-bbde-809d243e7396": [
+            "keepsake/kitsunebi",
+            "cc.ImageAsset",
+            1
+        ],
+        "07fcec6b-34d6-473c-bbde-809d243e7396@6c48a": [
+            "keepsake/kitsunebi/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "07fcec6b-34d6-473c-bbde-809d243e7396@f9941": [
+            "keepsake/kitsunebi/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "3a152e48-830f-4186-888e-bbcc10923628": [
+            "keepsake/kitsunebi@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "3a152e48-830f-4186-888e-bbcc10923628@6c48a": [
+            "keepsake/kitsunebi@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "3a152e48-830f-4186-888e-bbcc10923628@f9941": [
+            "keepsake/kitsunebi@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "4baafc07-a8c1-480c-ad8b-e948986bd01e": [
+            "keepsake/kyubi",
+            "cc.ImageAsset",
+            1
+        ],
+        "4baafc07-a8c1-480c-ad8b-e948986bd01e@6c48a": [
+            "keepsake/kyubi/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "4baafc07-a8c1-480c-ad8b-e948986bd01e@f9941": [
+            "keepsake/kyubi/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "d2c00598-a568-47a8-8ab0-21153d6d1b14": [
+            "keepsake/kyubi@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "d2c00598-a568-47a8-8ab0-21153d6d1b14@6c48a": [
+            "keepsake/kyubi@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "d2c00598-a568-47a8-8ab0-21153d6d1b14@f9941": [
+            "keepsake/kyubi@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "39a817ad-707c-4865-a7a5-47c27fdc6a58": [
+            "keepsake/makuragaeshi",
+            "cc.ImageAsset",
+            1
+        ],
+        "39a817ad-707c-4865-a7a5-47c27fdc6a58@6c48a": [
+            "keepsake/makuragaeshi/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "39a817ad-707c-4865-a7a5-47c27fdc6a58@f9941": [
+            "keepsake/makuragaeshi/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "7fd81b4b-6978-42e6-a2be-a17f9c1f4338": [
+            "keepsake/makuragaeshi@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "7fd81b4b-6978-42e6-a2be-a17f9c1f4338@6c48a": [
+            "keepsake/makuragaeshi@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "7fd81b4b-6978-42e6-a2be-a17f9c1f4338@f9941": [
+            "keepsake/makuragaeshi@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "09972905-b02b-412b-9b51-490dc4eaee4d": [
+            "keepsake/nekomata",
+            "cc.ImageAsset",
+            1
+        ],
+        "09972905-b02b-412b-9b51-490dc4eaee4d@6c48a": [
+            "keepsake/nekomata/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "09972905-b02b-412b-9b51-490dc4eaee4d@f9941": [
+            "keepsake/nekomata/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "2d8fff18-483f-46b8-bdf7-e0afa3b4d597": [
+            "keepsake/nekomata@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "2d8fff18-483f-46b8-bdf7-e0afa3b4d597@6c48a": [
+            "keepsake/nekomata@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "2d8fff18-483f-46b8-bdf7-e0afa3b4d597@f9941": [
+            "keepsake/nekomata@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "14dd06e4-4940-4414-8c5a-2a739e373faa": [
+            "keepsake/nue",
+            "cc.ImageAsset",
+            1
+        ],
+        "14dd06e4-4940-4414-8c5a-2a739e373faa@6c48a": [
+            "keepsake/nue/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "14dd06e4-4940-4414-8c5a-2a739e373faa@f9941": [
+            "keepsake/nue/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "5aa4abfe-a940-4297-8285-567d547f762e": [
+            "keepsake/nue@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "5aa4abfe-a940-4297-8285-567d547f762e@6c48a": [
+            "keepsake/nue@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "5aa4abfe-a940-4297-8285-567d547f762e@f9941": [
+            "keepsake/nue@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "0dd96d25-d80e-4c87-83c9-02dcf6c14ad6": [
+            "keepsake/okuri_inu",
+            "cc.ImageAsset",
+            1
+        ],
+        "0dd96d25-d80e-4c87-83c9-02dcf6c14ad6@6c48a": [
+            "keepsake/okuri_inu/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "0dd96d25-d80e-4c87-83c9-02dcf6c14ad6@f9941": [
+            "keepsake/okuri_inu/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "9e294613-0838-41b0-af7e-da1ed3602c06": [
+            "keepsake/okuri_inu@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "9e294613-0838-41b0-af7e-da1ed3602c06@6c48a": [
+            "keepsake/okuri_inu@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "9e294613-0838-41b0-af7e-da1ed3602c06@f9941": [
+            "keepsake/okuri_inu@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "889b840c-8505-4029-9321-709f4a68a19c": [
+            "keepsake/rokurokubi",
+            "cc.ImageAsset",
+            1
+        ],
+        "889b840c-8505-4029-9321-709f4a68a19c@6c48a": [
+            "keepsake/rokurokubi/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "889b840c-8505-4029-9321-709f4a68a19c@f9941": [
+            "keepsake/rokurokubi/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "ac51c2eb-b136-4eec-8630-0858d2fe219d": [
+            "keepsake/rokurokubi@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "ac51c2eb-b136-4eec-8630-0858d2fe219d@6c48a": [
+            "keepsake/rokurokubi@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "ac51c2eb-b136-4eec-8630-0858d2fe219d@f9941": [
+            "keepsake/rokurokubi@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "60626b63-2794-40ca-9fd1-6acd92b55088": [
+            "keepsake/ryujin",
+            "cc.ImageAsset",
+            1
+        ],
+        "60626b63-2794-40ca-9fd1-6acd92b55088@6c48a": [
+            "keepsake/ryujin/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "60626b63-2794-40ca-9fd1-6acd92b55088@f9941": [
+            "keepsake/ryujin/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "0c0fd6d8-7eaf-4818-bf31-097cc4322575": [
+            "keepsake/ryujin@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "0c0fd6d8-7eaf-4818-bf31-097cc4322575@6c48a": [
+            "keepsake/ryujin@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "0c0fd6d8-7eaf-4818-bf31-097cc4322575@f9941": [
+            "keepsake/ryujin@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "2dfd0b74-ecad-4cdd-a019-a0f6ecd802b0": [
+            "keepsake/sake_tanuki",
+            "cc.ImageAsset",
+            1
+        ],
+        "2dfd0b74-ecad-4cdd-a019-a0f6ecd802b0@6c48a": [
+            "keepsake/sake_tanuki/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "2dfd0b74-ecad-4cdd-a019-a0f6ecd802b0@f9941": [
+            "keepsake/sake_tanuki/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "6b714e03-e3ef-4e67-a1e7-8cbd2b24bcfa": [
+            "keepsake/sake_tanuki@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "6b714e03-e3ef-4e67-a1e7-8cbd2b24bcfa@6c48a": [
+            "keepsake/sake_tanuki@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "6b714e03-e3ef-4e67-a1e7-8cbd2b24bcfa@f9941": [
+            "keepsake/sake_tanuki@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "dd01feb3-7e96-4633-b496-58604ea5f18f": [
+            "keepsake/tengu",
+            "cc.ImageAsset",
+            1
+        ],
+        "dd01feb3-7e96-4633-b496-58604ea5f18f@6c48a": [
+            "keepsake/tengu/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "dd01feb3-7e96-4633-b496-58604ea5f18f@f9941": [
+            "keepsake/tengu/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "7f4a7bb0-c55b-44be-9e8e-805660644b08": [
+            "keepsake/tengu@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "7f4a7bb0-c55b-44be-9e8e-805660644b08@6c48a": [
+            "keepsake/tengu@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "7f4a7bb0-c55b-44be-9e8e-805660644b08@f9941": [
+            "keepsake/tengu@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "49a477e3-f744-4cbb-af7a-9d01ad3b7dbd": [
+            "keepsake/tofu_kozo",
+            "cc.ImageAsset",
+            1
+        ],
+        "49a477e3-f744-4cbb-af7a-9d01ad3b7dbd@6c48a": [
+            "keepsake/tofu_kozo/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "49a477e3-f744-4cbb-af7a-9d01ad3b7dbd@f9941": [
+            "keepsake/tofu_kozo/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "8904c6e4-d150-4eec-8e1f-a6b9bf062472": [
+            "keepsake/tofu_kozo@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "8904c6e4-d150-4eec-8e1f-a6b9bf062472@6c48a": [
+            "keepsake/tofu_kozo@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "8904c6e4-d150-4eec-8e1f-a6b9bf062472@f9941": [
+            "keepsake/tofu_kozo@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "8205e357-0548-4caa-a1c2-397bf3950783": [
+            "keepsake/umibozu",
+            "cc.ImageAsset",
+            1
+        ],
+        "8205e357-0548-4caa-a1c2-397bf3950783@6c48a": [
+            "keepsake/umibozu/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "8205e357-0548-4caa-a1c2-397bf3950783@f9941": [
+            "keepsake/umibozu/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "c50dabe1-43a2-496b-890c-8741f9c224b3": [
+            "keepsake/umibozu@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "c50dabe1-43a2-496b-890c-8741f9c224b3@6c48a": [
+            "keepsake/umibozu@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "c50dabe1-43a2-496b-890c-8741f9c224b3@f9941": [
+            "keepsake/umibozu@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "01e0eb13-f48a-4006-8f41-4b27e2a0c183": [
+            "keepsake/yamabiko",
+            "cc.ImageAsset",
+            1
+        ],
+        "01e0eb13-f48a-4006-8f41-4b27e2a0c183@6c48a": [
+            "keepsake/yamabiko/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "01e0eb13-f48a-4006-8f41-4b27e2a0c183@f9941": [
+            "keepsake/yamabiko/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "e290f2ad-ef31-4bc4-b5dd-c43297d54467": [
+            "keepsake/yamabiko@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "e290f2ad-ef31-4bc4-b5dd-c43297d54467@6c48a": [
+            "keepsake/yamabiko@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "e290f2ad-ef31-4bc4-b5dd-c43297d54467@f9941": [
+            "keepsake/yamabiko@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "fd1fc2c1-aefe-40f1-958c-f92e6fdb46ca": [
+            "keepsake/yuki_onna",
+            "cc.ImageAsset",
+            1
+        ],
+        "fd1fc2c1-aefe-40f1-958c-f92e6fdb46ca@6c48a": [
+            "keepsake/yuki_onna/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "fd1fc2c1-aefe-40f1-958c-f92e6fdb46ca@f9941": [
+            "keepsake/yuki_onna/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "98f25917-db30-4075-a373-5fdaf94e6adf": [
+            "keepsake/yuki_onna@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "98f25917-db30-4075-a373-5fdaf94e6adf@6c48a": [
+            "keepsake/yuki_onna@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "98f25917-db30-4075-a373-5fdaf94e6adf@f9941": [
+            "keepsake/yuki_onna@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "463cccf4-ef68-498c-982c-24ec0e1a3ffd": [
+            "keepsake/zashiki_warashi",
+            "cc.ImageAsset",
+            1
+        ],
+        "463cccf4-ef68-498c-982c-24ec0e1a3ffd@6c48a": [
+            "keepsake/zashiki_warashi/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "463cccf4-ef68-498c-982c-24ec0e1a3ffd@f9941": [
+            "keepsake/zashiki_warashi/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "edaf18cd-fe1d-40f5-8ce3-7af344324db4": [
+            "keepsake/zashiki_warashi@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "edaf18cd-fe1d-40f5-8ce3-7af344324db4@6c48a": [
+            "keepsake/zashiki_warashi@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "edaf18cd-fe1d-40f5-8ce3-7af344324db4@f9941": [
+            "keepsake/zashiki_warashi@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "eca55672-375b-4e4d-8d49-9a890aeb44dd": [
+            "landmark/1",
+            "cc.ImageAsset",
+            1
+        ],
+        "eca55672-375b-4e4d-8d49-9a890aeb44dd@6c48a": [
+            "landmark/1/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "eca55672-375b-4e4d-8d49-9a890aeb44dd@f9941": [
+            "landmark/1/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "71105126-a813-4eb7-8bbd-6b251eb7249b": [
+            "landmark/1@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "71105126-a813-4eb7-8bbd-6b251eb7249b@6c48a": [
+            "landmark/1@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "71105126-a813-4eb7-8bbd-6b251eb7249b@f9941": [
+            "landmark/1@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "ae74b701-df88-41c1-b11c-f57fe7562931": [
+            "landmark/2",
+            "cc.ImageAsset",
+            1
+        ],
+        "ae74b701-df88-41c1-b11c-f57fe7562931@6c48a": [
+            "landmark/2/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "ae74b701-df88-41c1-b11c-f57fe7562931@f9941": [
+            "landmark/2/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "7b899004-d091-4412-9764-22656b3a4ddf": [
+            "landmark/2@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "7b899004-d091-4412-9764-22656b3a4ddf@6c48a": [
+            "landmark/2@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "7b899004-d091-4412-9764-22656b3a4ddf@f9941": [
+            "landmark/2@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "dfa31948-26ac-485f-899f-3d944e8dd8f0": [
+            "landmark/3",
+            "cc.ImageAsset",
+            1
+        ],
+        "dfa31948-26ac-485f-899f-3d944e8dd8f0@6c48a": [
+            "landmark/3/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "dfa31948-26ac-485f-899f-3d944e8dd8f0@f9941": [
+            "landmark/3/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "e67995f2-96d5-433e-9255-303883d1624a": [
+            "landmark/3@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "e67995f2-96d5-433e-9255-303883d1624a@6c48a": [
+            "landmark/3@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "e67995f2-96d5-433e-9255-303883d1624a@f9941": [
+            "landmark/3@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "02a8eac4-8ad9-4c42-84e7-ea6688e8f49f": [
+            "landmark/4",
+            "cc.ImageAsset",
+            1
+        ],
+        "02a8eac4-8ad9-4c42-84e7-ea6688e8f49f@6c48a": [
+            "landmark/4/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "02a8eac4-8ad9-4c42-84e7-ea6688e8f49f@f9941": [
+            "landmark/4/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "118676d8-2359-4f3e-8332-91173a0f609b": [
+            "landmark/4@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "118676d8-2359-4f3e-8332-91173a0f609b@6c48a": [
+            "landmark/4@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "118676d8-2359-4f3e-8332-91173a0f609b@f9941": [
+            "landmark/4@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "5322ded4-5ba8-48b9-92e9-f4ad443c198e": [
+            "landmark/5",
+            "cc.ImageAsset",
+            1
+        ],
+        "5322ded4-5ba8-48b9-92e9-f4ad443c198e@6c48a": [
+            "landmark/5/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "5322ded4-5ba8-48b9-92e9-f4ad443c198e@f9941": [
+            "landmark/5/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "688ca2b2-78cb-4c94-8f41-cf3aabbe5c0e": [
+            "landmark/5@2x",
+            "cc.ImageAsset",
+            1
+        ],
+        "688ca2b2-78cb-4c94-8f41-cf3aabbe5c0e@6c48a": [
+            "landmark/5@2x/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "688ca2b2-78cb-4c94-8f41-cf3aabbe5c0e@f9941": [
+            "landmark/5@2x/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ],
+        "adfbffad-c939-40a0-abee-25451d6be9b5": [
+            "pixel/lobby",
+            "cc.ImageAsset",
+            1
+        ],
+        "adfbffad-c939-40a0-abee-25451d6be9b5@6c48a": [
+            "pixel/lobby/texture",
+            "cc.Texture2D",
+            1
+        ],
+        "adfbffad-c939-40a0-abee-25451d6be9b5@f9941": [
+            "pixel/lobby/spriteFrame",
+            "cc.SpriteFrame",
+            1
+        ]
+    },
+    "scenes": {},
+    "packs": {
+        "0f0ef82ea": [
+            "0c0fd6d8-7eaf-4818-bf31-097cc4322575@6c48a",
+            "00d09a7d-556e-4c9f-b888-b281d4bf29bc@6c48a",
+            "0dd96d25-d80e-4c87-83c9-02dcf6c14ad6@6c48a",
+            "0e536c39-e242-4fc0-8176-07a04e85b79a@6c48a",
+            "01e0eb13-f48a-4006-8f41-4b27e2a0c183@6c48a",
+            "02a8eac4-8ad9-4c42-84e7-ea6688e8f49f@6c48a",
+            "2d8fff18-483f-46b8-bdf7-e0afa3b4d597@6c48a",
+            "2d88bdac-c07a-498f-999d-b6a0f2d44da8@6c48a",
+            "2dfd0b74-ecad-4cdd-a019-a0f6ecd802b0@6c48a",
+            "2ea829df-7ba0-4b01-9dcd-6aac9961221c@6c48a",
+            "2eaa15d2-811f-4ee4-a767-2849828a8cbe@6c48a",
+            "3a80bf8f-c4a4-4371-84f5-0d505d97797a@6c48a",
+            "3a152e48-830f-4186-888e-bbcc10923628@6c48a",
+            "4baafc07-a8c1-480c-ad8b-e948986bd01e@6c48a",
+            "4eba10f9-1584-4cb6-90d5-c913edbaa304@6c48a",
+            "5aa4abfe-a940-4297-8285-567d547f762e@6c48a",
+            "5ae14a19-0929-4600-a1b1-72701483cf41@6c48a",
+            "5cbaca86-1f15-4482-b911-538b7a931887@6c48a",
+            "5ffd7873-c33b-4e94-bf5b-4c433bc3fbb5@6c48a",
+            "6b714e03-e3ef-4e67-a1e7-8cbd2b24bcfa@6c48a",
+            "6c3afc97-ae2b-4104-8564-112297bbae85@6c48a",
+            "6c8e3a51-f682-4b23-866b-1628675001cf@6c48a",
+            "7a57f675-351b-45f3-8745-a8baf3f2cddc@6c48a",
+            "7b899004-d091-4412-9764-22656b3a4ddf@6c48a",
+            "7f4a7bb0-c55b-44be-9e8e-805660644b08@6c48a",
+            "07fcec6b-34d6-473c-bbde-809d243e7396@6c48a",
+            "7fd81b4b-6978-42e6-a2be-a17f9c1f4338@6c48a",
+            "8dfe2731-2e24-4bb2-86b3-9be1bf64fff1@6c48a",
+            "9c4e7365-cc37-45cc-85f5-c68d3729175a@6c48a",
+            "9e96349c-798e-448c-aa40-4c802a576a72@6c48a",
+            "9e294613-0838-41b0-af7e-da1ed3602c06@6c48a",
+            "10dfe749-15ea-4506-b622-7578de1388fd@6c48a",
+            "14dd06e4-4940-4414-8c5a-2a739e373faa@6c48a",
+            "025b6d75-c271-4a58-8209-ac822867c2b8@6c48a",
+            "39a817ad-707c-4865-a7a5-47c27fdc6a58@6c48a",
+            "45d1d7c5-e6a0-4619-8544-f19e25b1c7da@6c48a",
+            "49a477e3-f744-4cbb-af7a-9d01ad3b7dbd@6c48a",
+            "81c1680f-985d-4cb1-a55f-dbaaa6ca01cc@6c48a",
+            "98f25917-db30-4075-a373-5fdaf94e6adf@6c48a",
+            "301ef772-1a62-48eb-8b96-ded082a70f64@6c48a",
+            "463cccf4-ef68-498c-982c-24ec0e1a3ffd@6c48a",
+            "564dc5c5-cd2b-4981-afe8-73d7beb268e2@6c48a",
+            "659beee8-53f5-45bb-88b3-e9a457eaeaf9@6c48a",
+            "688ca2b2-78cb-4c94-8f41-cf3aabbe5c0e@6c48a",
+            "745be039-87dc-44a3-b666-ded20044674b@6c48a",
+            "889b840c-8505-4029-9321-709f4a68a19c@6c48a",
+            "1421c9c4-eeb9-4f84-9f45-3fa0dda29db3@6c48a",
+            "4355ff93-df55-49af-aed0-0d0d09ddee25@6c48a",
+            "5322ded4-5ba8-48b9-92e9-f4ad443c198e@6c48a",
+            "7895cb49-f8da-4167-91f4-6d2147a32df9@6c48a",
+            "8205e357-0548-4caa-a1c2-397bf3950783@6c48a",
+            "8707b068-2b41-44c5-a47b-32e2c0afa997@6c48a",
+            "8904c6e4-d150-4eec-8e1f-a6b9bf062472@6c48a",
+            "60626b63-2794-40ca-9fd1-6acd92b55088@6c48a",
+            "77496c6d-837a-42a1-a4cf-93593887dfb4@6c48a",
+            "118676d8-2359-4f3e-8332-91173a0f609b@6c48a",
+            "990643e2-8322-4cd3-a0b4-1d16bc8774fe@6c48a",
+            "05773631-3eb5-4c28-8cb2-d3d1b6d38172@6c48a",
+            "09972905-b02b-412b-9b51-490dc4eaee4d@6c48a",
+            "31095620-8df4-4b54-99f7-e774289850f4@6c48a",
+            "37052786-f9a3-4cdc-9178-f8b6c965d546@6c48a",
+            "71105126-a813-4eb7-8bbd-6b251eb7249b@6c48a",
+            "a52df7cb-d611-4586-82be-aae007407cd0@6c48a",
+            "a280a99c-e521-4c8c-b568-5f0d4dcbd939@6c48a",
+            "a20528b0-5cad-4ffa-ab82-0767ee6434d9@6c48a",
+            "aaf873d4-91f9-49e2-8487-dcb06f3041de@6c48a",
+            "ac51c2eb-b136-4eec-8630-0858d2fe219d@6c48a",
+            "adfbffad-c939-40a0-abee-25451d6be9b5@6c48a",
+            "ae74b701-df88-41c1-b11c-f57fe7562931@6c48a",
+            "b4d558e8-10c1-463f-a2b3-57cdfd9c4fee@6c48a",
+            "b92ddca5-d82d-4178-9f0c-5f283edad264@6c48a",
+            "b708273c-0d60-4bf0-9b8b-e81fa34c6962@6c48a",
+            "b885010b-c6e4-4f96-a525-66366b06b699@6c48a",
+            "bab2ad7a-1123-483b-8028-b43d93dece5b@6c48a",
+            "bb9a10f6-3ea1-4758-8c46-a829893c39f7@6c48a",
+            "bddfb444-7c5c-462d-8ea9-907f7e786bc5@6c48a",
+            "c2d2504d-47e3-4fea-a302-1d45ee20af22@6c48a",
+            "c50dabe1-43a2-496b-890c-8741f9c224b3@6c48a",
+            "c9873e6e-58ef-4a7e-b93f-50c8aea8d50a@6c48a",
+            "cbe2ab9c-d4d3-403f-b861-26bbfefde054@6c48a",
+            "d2c00598-a568-47a8-8ab0-21153d6d1b14@6c48a",
+            "d2dd008d-e13f-4ea5-ac19-5c0c3bace5bb@6c48a",
+            "dd01feb3-7e96-4633-b496-58604ea5f18f@6c48a",
+            "ddc2762a-8ae2-4d9e-a86b-5802ad28e1c1@6c48a",
+            "dfa31948-26ac-485f-899f-3d944e8dd8f0@6c48a",
+            "e15c3986-7283-45f1-b972-98373591804c@6c48a",
+            "e54e2e43-8220-4924-94e4-a91b8876f7a7@6c48a",
+            "e107f414-a6a7-4889-831a-151a729abafc@6c48a",
+            "e290f2ad-ef31-4bc4-b5dd-c43297d54467@6c48a",
+            "e67995f2-96d5-433e-9255-303883d1624a@6c48a",
+            "eca55672-375b-4e4d-8d49-9a890aeb44dd@6c48a",
+            "edaf18cd-fe1d-40f5-8ce3-7af344324db4@6c48a",
+            "edec712f-9b46-4689-b882-7a4b9d3e5ce0@6c48a",
+            "fd1fc2c1-aefe-40f1-958c-f92e6fdb46ca@6c48a"
+        ],
+        "0988bf4e9": [
+            "2eaa15d2-811f-4ee4-a767-2849828a8cbe@f9941",
+            "707d672f-86fe-4c11-9077-64cffe67c80d"
+        ]
+    },
+    "versions": {
+        "import": [],
+        "native": []
+    },
+    "redirect": [],
+    "debug": true,
+    "extensionMap": {},
+    "hasPreloadScript": true,
+    "dependencyRelationships": {}
+}
