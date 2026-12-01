@@ -639,6 +639,12 @@ System.register("chunks:///_virtual/audio.ts", ['./rollupPluginModLoBabelHelpers
         buy: 0.7,
         boost: 0.7
       };
+
+      // 背景音乐文件 = 循环段 + 循环段之后再多录的一拍（尾巴）。播到循环段末尾时，另一个音源从头开始，
+      // 两边在尾巴这段时间里等功率交叉淡化。这样不受 MP3 编码补静音、平台计时误差影响，循环点听不出接缝。
+      // 换曲子时用 scripts/music/make_game_bgm.py 生成文件，并把这里改成那首的尾巴长度（通常是一拍）。
+      var MUSIC_VOLUME = 0.35;
+      var MUSIC_TAIL_SEC = 0.79;
       var SOUNDS = Object.keys(VOLUME);
       var AUDIO_NAMES = exports('AUDIO_NAMES', ['bgm_night'].concat(SOUNDS));
       function loadSettings() {
@@ -661,7 +667,9 @@ System.register("chunks:///_virtual/audio.ts", ['./rollupPluginModLoBabelHelpers
           var _this = this,
             _this$canvas,
             _this$canvas2;
-          this.music = void 0;
+          this.musics = void 0;
+          this.current = 0;
+          this.fadeStart = null;
           this.effects = void 0;
           this.canvas = sys.isBrowser ? game.canvas : null;
           this.clips = new Map();
@@ -676,10 +684,14 @@ System.register("chunks:///_virtual/audio.ts", ['./rollupPluginModLoBabelHelpers
             _this.removeGestureListeners();
             _this.syncMusic();
           };
-          this.music = layer(parent, '背景音乐').addComponent(AudioSource);
-          this.music.playOnAwake = false;
-          this.music.loop = true;
-          this.music.volume = 0.35;
+          var musicNode = layer(parent, '背景音乐');
+          this.musics = [musicNode.addComponent(AudioSource), musicNode.addComponent(AudioSource)];
+          for (var _iterator = _createForOfIteratorHelperLoose(this.musics), _step; !(_step = _iterator()).done;) {
+            var music = _step.value;
+            music.playOnAwake = false;
+            music.loop = true; // 后备：读不到播放进度的平台上退回整首循环
+            music.volume = MUSIC_VOLUME;
+          }
           this.effects = layer(parent, '短音效').addComponent(AudioSource);
           this.effects.playOnAwake = false;
           (_this$canvas = this.canvas) == null || _this$canvas.addEventListener('touchend', this.unlock, true);
@@ -688,8 +700,11 @@ System.register("chunks:///_virtual/audio.ts", ['./rollupPluginModLoBabelHelpers
         }
         var _proto = InnAudio.prototype;
         _proto.setClips = function setClips(clips) {
-          var _clips$get;
-          this.music.clip = (_clips$get = clips.get('bgm_night')) != null ? _clips$get : null;
+          for (var _iterator2 = _createForOfIteratorHelperLoose(this.musics), _step2; !(_step2 = _iterator2()).done;) {
+            var _clips$get;
+            var music = _step2.value;
+            music.clip = (_clips$get = clips.get('bgm_night')) != null ? _clips$get : null;
+          }
           for (var _i = 0, _SOUNDS = SOUNDS; _i < _SOUNDS.length; _i++) {
             var sound = _SOUNDS[_i];
             var clip = clips.get(sound);
@@ -718,7 +733,60 @@ System.register("chunks:///_virtual/audio.ts", ['./rollupPluginModLoBabelHelpers
         _proto.dispose = function dispose() {
           this.removeGestureListeners();
           director.off(Director.EVENT_END_FRAME, this.flush, this);
-          this.music.stop();
+          for (var _iterator3 = _createForOfIteratorHelperLoose(this.musics), _step3; !(_step3 = _iterator3()).done;) {
+            var music = _step3.value;
+            music.stop();
+          }
+        }
+
+        /** 调试：背景音乐两个音源的状态（自动化测试检查交叉淡化循环用） */;
+        _proto.debugMusic = function debugMusic() {
+          return {
+            current: this.current,
+            fading: this.fadeStart !== null,
+            loopSec: this.loopSec(),
+            sources: this.musics.map(function (music) {
+              return {
+                time: music.currentTime,
+                playing: music.playing,
+                volume: music.volume
+              };
+            })
+          };
+        }
+
+        /** 调试：把当前音源跳到指定秒数 */;
+        _proto.seekMusic = function seekMusic(seconds) {
+          this.musics[this.current].currentTime = seconds;
+        };
+        _proto.loopSec = function loopSec() {
+          var clip = this.musics[0].clip;
+          return clip ? clip.getDuration() - MUSIC_TAIL_SEC : 0;
+        };
+        _proto.tickMusic = function tickMusic() {
+          if (!this.musicActive) return;
+          var active = this.musics[this.current];
+          var next = this.musics[1 - this.current];
+          var loop = this.loopSec();
+          var now = Date.now() / 1000;
+          if (this.fadeStart === null) {
+            if (loop <= MUSIC_TAIL_SEC || active.currentTime < loop) return;
+            next.stop();
+            next.volume = 0;
+            next.play();
+            this.fadeStart = now;
+          }
+          var k = Math.min(1, (now - this.fadeStart) / MUSIC_TAIL_SEC);
+          active.volume = MUSIC_VOLUME * Math.cos(k * Math.PI / 2);
+          next.volume = MUSIC_VOLUME * Math.sin(k * Math.PI / 2);
+          if (k >= 1) this.finishFade();
+        };
+        _proto.finishFade = function finishFade() {
+          if (this.fadeStart === null) return;
+          this.musics[this.current].stop();
+          this.current = 1 - this.current;
+          this.musics[this.current].volume = MUSIC_VOLUME;
+          this.fadeStart = null;
         };
         _proto.removeGestureListeners = function removeGestureListeners() {
           var _this$canvas3, _this$canvas4;
@@ -726,17 +794,24 @@ System.register("chunks:///_virtual/audio.ts", ['./rollupPluginModLoBabelHelpers
           (_this$canvas4 = this.canvas) == null || _this$canvas4.removeEventListener('mouseup', this.unlock, true);
         };
         _proto.syncMusic = function syncMusic() {
-          var play = this.unlocked && !this.hidden && this.options.music && this.music.clip !== null;
+          var play = this.unlocked && !this.hidden && this.options.music && this.musics[0].clip !== null;
           if (play === this.musicActive) return;
           this.musicActive = play;
-          if (play) this.music.play();else this.music.pause();
+          if (play) this.musics[this.current].play();else {
+            this.finishFade(); // 暂停时如果正在交叉淡化，直接切到新的音源
+            for (var _iterator4 = _createForOfIteratorHelperLoose(this.musics), _step4; !(_step4 = _iterator4()).done;) {
+              var music = _step4.value;
+              music.pause();
+            }
+          }
         };
         _proto.flush = function flush() {
+          this.tickMusic();
           if (!this.pending.size) return;
           var now = Date.now() / 1000;
-          for (var _iterator = _createForOfIteratorHelperLoose(this.pending), _step; !(_step = _iterator()).done;) {
+          for (var _iterator5 = _createForOfIteratorHelperLoose(this.pending), _step5; !(_step5 = _iterator5()).done;) {
             var _this$lastPlayed$get;
-            var sound = _step.value;
+            var sound = _step5.value;
             var cooldown = sound === 'arrive' ? 1.5 : 0.12;
             if (now - ((_this$lastPlayed$get = this.lastPlayed.get(sound)) != null ? _this$lastPlayed$get : -Infinity) < cooldown) continue;
             this.effects.playOneShot(this.clips.get(sound), VOLUME[sound]);
@@ -1692,7 +1767,7 @@ System.register("chunks:///_virtual/clock.ts", ['./rollupPluginModLoBabelHelpers
         realTimeAt: realTimeAt,
         updateOrderDeadlines: updateOrderDeadlines
       });
-      cclegacy._RF.push({}, "0b9d5BT+CJMmrCxWwllY3Gl", "clock", undefined);
+      cclegacy._RF.push({}, "775d2g+diRKW4EUQlwtkNF8", "clock", undefined);
       function businessAfter(elapsedSec, nowSec, boostUntil) {
         var boostedSec = Math.min(elapsedSec, Math.max(0, boostUntil - nowSec));
         return elapsedSec + boostedSec * (RULES.boostSpeed - 1);
@@ -1734,7 +1809,7 @@ System.register("chunks:///_virtual/config.ts", ['cc'], function (exports) {
       var TOP_BAR_HEIGHT = exports('TOP_BAR_HEIGHT', 26);
       var SAVE_INTERVAL = exports('SAVE_INTERVAL', 10);
       var MOCK_AD_MS = exports('MOCK_AD_MS', 1500);
-      var VERSION = exports('VERSION', '0.4.0');
+      var VERSION = exports('VERSION', '0.4.1');
       var WX_APP_ID = exports('WX_APP_ID', 'touristappid');
       var WX_REWARDED_AD_UNITS = exports('WX_REWARDED_AD_UNITS', {
         offline_double: '',
@@ -3250,7 +3325,7 @@ System.register("chunks:///_virtual/flavors.ts", ['cc'], function (exports) {
       cclegacy = module.cclegacy;
     }],
     execute: function () {
-      cclegacy._RF.push({}, "616b8r4jF9Iy7ZOZecMM9Vv", "flavors", undefined); // 自动同步自 core/src，请改 core/src 后运行 node scripts/sync_core.mjs
+      cclegacy._RF.push({}, "1c59fMlm25OLrrc8DTJliSS", "flavors", undefined); // 自动同步自 core/src，请改 core/src 后运行 node scripts/sync_core.mjs
       var FLAVORS = exports('FLAVORS', {
         hot: '热乎',
         fresh: '清爽',
@@ -5616,6 +5691,12 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
               }).map(function (label) {
                 return label.string;
               });
+            },
+            music: function music() {
+              return _this12.audio.debugMusic();
+            },
+            seekMusic: function seekMusic(seconds) {
+              return _this12.audio.seekMusic(seconds);
             },
             tutorial: function tutorial() {
               return _this12.tutorial ? {
@@ -10573,7 +10654,7 @@ System.register("chunks:///_virtual/service.ts", ['./rollupPluginModLoBabelHelpe
         serviceView: serviceView,
         startService: startService
       });
-      cclegacy._RF.push({}, "f4409hDqIVAC7EsPWgp91AQ", "service", undefined);
+      cclegacy._RF.push({}, "206bbnHOadFhJp3yGF2jJ92", "service", undefined);
       function advanceServiceTickets(service, at, firstTicketAt) {
         if (!service.firstTicketClaimed && firstTicketAt !== undefined) {
           service.firstTicketClaimed = true;
