@@ -1,6 +1,6 @@
-System.register("chunks:///_virtual/main", ['./Boot.ts', './GameRoot.ts', './art.ts', 'cc', './Portrait.ts', './OrdersView.ts', './BuildPanel.ts'], function () {
+System.register("chunks:///_virtual/main", ['./Boot.ts', './GameRoot.ts', './art.ts', 'cc', './goals.ts', './Portrait.ts', './OrdersView.ts', './BuildPanel.ts'], function () {
   return {
-    setters: [null, null, null, null, null, null, null],
+    setters: [null, null, null, null, null, null, null, null],
     execute: function () {}
   };
 });
