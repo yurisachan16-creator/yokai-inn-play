@@ -1,5 +1,5 @@
 System.register([], function(_export, _context) { return { execute: function () {
-System.register("chunks:///_virtual/ad-usage.ts", ['./ads2.ts', './goals.ts'], function (exports) {
+System.register("chunks:///_virtual/ad-usage.ts", ['./ads2.ts', './goals2.ts'], function (exports) {
   var ADS, unlocked;
   return {
     setters: [function (module) {
@@ -189,7 +189,7 @@ System.register("chunks:///_virtual/ads2.ts", [], function (exports) {
   };
 });
 
-System.register("chunks:///_virtual/art.ts", ['./yokai.ts', './goals.ts'], function (exports) {
+System.register("chunks:///_virtual/art.ts", ['./yokai.ts', './goals2.ts'], function (exports) {
   var YOKAI;
   return {
     setters: [function (module) {
@@ -300,7 +300,7 @@ System.register("chunks:///_virtual/art.ts", ['./yokai.ts', './goals.ts'], funct
   };
 });
 
-System.register("chunks:///_virtual/assets.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './art.ts', './audio.ts', './config.ts', './yokai.ts', './goals.ts', './flavors.ts'], function (exports) {
+System.register("chunks:///_virtual/assets.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './art.ts', './audio.ts', './config.ts', './yokai.ts', './goals2.ts', './flavors.ts'], function (exports) {
   var _asyncToGenerator, _regeneratorRuntime, _createForOfIteratorHelperLoose, Rect, SpriteFrame, Size, assetManager, sys, Font, ImageAsset, Texture2D, AudioClip, ROOM_FACE, ART, PORTRAIT, KEEPSAKE_ART, LANDMARK_ART, AUDIO_NAMES, WIDTH, YOKAI, TOPPINGS, FLAVORS;
   return {
     setters: [function (module) {
@@ -727,6 +727,10 @@ System.register("chunks:///_virtual/audio.ts", ['./rollupPluginModLoBabelHelpers
         _proto.play = function play(sound) {
           if (this.unlocked && !this.hidden && this.options.effects && this.clips.has(sound)) this.pending.add(sound);
         };
+        _proto.clearEffects = function clearEffects() {
+          this.pending.clear();
+          this.lastPlayed.clear();
+        };
         _proto.setHidden = function setHidden(hidden) {
           this.hidden = hidden;
           if (hidden) this.pending.clear();
@@ -859,7 +863,7 @@ System.register("chunks:///_virtual/bags.ts", [], function (exports) {
   };
 });
 
-System.register("chunks:///_virtual/bags2.ts", ['./bonds.ts', './board.ts', './daily.ts', './bags.ts', './economy.ts', './goals.ts', './game.ts', './modifiers.ts', './rng.ts'], function (exports) {
+System.register("chunks:///_virtual/bags2.ts", ['./bonds.ts', './board.ts', './daily.ts', './bags.ts', './economy.ts', './goals2.ts', './game.ts', './modifiers.ts', './rng.ts'], function (exports) {
   var closestBond, recordBondProgress, settleBoard, recordDailyEvents, BAGS, steadyRate, credit, unlocked, recordGoalEvent, tick, modifiers, random;
   return {
     setters: [function (module) {
@@ -1090,8 +1094,8 @@ System.register("chunks:///_virtual/balance.ts", [], function (exports) {
   };
 });
 
-System.register("chunks:///_virtual/board.ts", ['./rollupPluginModLoBabelHelpers.js', './rivals.ts', './yokai.ts', './economy.ts'], function (exports) {
-  var _objectWithoutPropertiesLoose, _createForOfIteratorHelperLoose, RIVALS, YOKAI, steadyRoomRate, credit;
+System.register("chunks:///_virtual/board.ts", ['./rollupPluginModLoBabelHelpers.js', './rivals.ts', './yokai.ts', './economy.ts', './state.ts'], function (exports) {
+  var _objectWithoutPropertiesLoose, _createForOfIteratorHelperLoose, RIVALS, YOKAI, steadyRoomRate, credit, innName;
   return {
     setters: [function (module) {
       _objectWithoutPropertiesLoose = module.objectWithoutPropertiesLoose;
@@ -1103,6 +1107,8 @@ System.register("chunks:///_virtual/board.ts", ['./rollupPluginModLoBabelHelpers
     }, function (module) {
       steadyRoomRate = module.steadyRoomRate;
       credit = module.credit;
+    }, function (module) {
+      innName = module.innName;
     }],
     execute: function () {
       exports({
@@ -1251,7 +1257,7 @@ System.register("chunks:///_virtual/board.ts", ['./rollupPluginModLoBabelHelpers
         var playerLandmarks = landmarks(state);
         var rows = [{
           rank: 0,
-          name: '我的客栈',
+          name: innName(state),
           title: innTitle(state),
           value: playerScore.value,
           sub: playerScore.sub,
@@ -1372,11 +1378,12 @@ System.register("chunks:///_virtual/board.ts", ['./rollupPluginModLoBabelHelpers
 });
 
 System.register("chunks:///_virtual/BoardPanel.ts", ['cc', './config.ts', './layout.ts'], function (exports) {
-  var UITransform, SubContextView, PX, layer, RED, WOOD, panel, scrollArea, C, place, coins;
+  var UITransform, SubContextView, Label, PX, layer, RED, WOOD, panel, scrollArea, C, place, coins;
   return {
     setters: [function (module) {
       UITransform = module.UITransform;
       SubContextView = module.SubContextView;
+      Label = module.Label;
     }, function (module) {
       PX = module.PX;
     }, function (module) {
@@ -1454,13 +1461,19 @@ System.register("chunks:///_virtual/BoardPanel.ts", ['cc', './config.ts', './lay
           });
           var player = view.entries[view.playerRank - 1];
           drawRow(root, layout, kind, player, 305, '名宿榜固定玩家行', 13);
-          layout.label(root, (_view$next$text = (_view$next = view.next) == null ? void 0 : _view$next.text) != null ? _view$next$text : '你已是同行榜第一！', 108, 340, {
+          layout.button(root, '名宿榜改名', {
+            x: 158,
+            y: 334,
+            w: 44,
+            h: 18
+          }, '改名', actions.rename, WOOD, undefined, 10);
+          layout.label(root, (_view$next$text = (_view$next = view.next) == null ? void 0 : _view$next.text) != null ? _view$next$text : '你已是同行榜第一！', 84, 337, {
             size: 9,
             align: 'center',
             ink: C.gold,
             wrap: {
-              width: 184,
-              height: 21
+              width: 139,
+              height: 32
             }
           });
           if (notice) layout.label(root, notice, 108, 370, {
@@ -1513,18 +1526,27 @@ System.register("chunks:///_virtual/BoardPanel.ts", ['cc', './config.ts', './lay
           size: 10,
           ink: ink
         });
-        layout.localLabel(row, entry.name, 25, 9, {
+        if (entry.player) {
+          var label = layout.localLabel(row, '', 25, 9, {
+            size: 10,
+            ink: ink
+          });
+          layout.setUserText(label, entry.name, 73);
+        } else layout.localLabel(row, entry.name, 25, 9, {
           size: 10,
           ink: ink
         });
         layout.localLabel(row, entry.title, 25, 20, {
           size: 8
         });
-        layout.localLabel(row, coins(entry.value) + UNITS[kind], 183, 9, {
+        var score = layout.localLabel(row, coins(entry.value) + UNITS[kind], 183, 9, {
           size: 10,
           align: 'right',
           ink: ink
         });
+        score.overflow = Label.Overflow.SHRINK;
+        score.enableWrapText = false;
+        score.node.getComponent(UITransform).setContentSize(82 * PX, 14 * PX);
         layout.localLabel(row, entry.sub, 183, 20, {
           size: 8,
           align: 'right'
@@ -1673,7 +1695,7 @@ System.register("chunks:///_virtual/Boot.ts", ['cc', './GameRoot.ts'], function 
   };
 });
 
-System.register("chunks:///_virtual/BootViews.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './goals.ts', './goals2.ts', './assets.ts', './config.ts', './layout.ts'], function (exports) {
+System.register("chunks:///_virtual/BootViews.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './goals2.ts', './goals.ts', './assets.ts', './config.ts', './layout.ts'], function (exports) {
   var _inheritsLoose, UITransform, Graphics, OPENING_LINES, entranceFrame, PX, HEIGHT, WIDTH, VERSION, place, sprite, resizeShield, panel, WOOD, C, Progress, color, RED, layer, shield, Layout;
   return {
     setters: [function (module) {
@@ -1772,7 +1794,7 @@ System.register("chunks:///_virtual/BootViews.ts", ['./rollupPluginModLoBabelHel
       }(Entrance));
       var TitleView = exports('TitleView', /*#__PURE__*/function (_Entrance2) {
         _inheritsLoose(TitleView, _Entrance2);
-        function TitleView(parent, layout, texture, hasSave, start, settings) {
+        function TitleView(parent, layout, texture, savedInn, start, settings) {
           var _this2;
           _this2 = _Entrance2.call(this, parent, '客栈标题页', '#140c1254') || this;
           _this2.footer = void 0;
@@ -1795,16 +1817,20 @@ System.register("chunks:///_virtual/BootViews.ts", ['./rollupPluginModLoBabelHel
           layout.label(_this2.root, '夜里开门，客人全是妖怪', 108, 134, {
             align: 'center'
           });
-          var startText = hasSave ? '继续营业' : '开始营业';
+          var startText = savedInn ? '继续营业' : '开始营业';
           layout.button(_this2.root, startText, {
             x: 40,
             y: 207,
             w: 136,
             h: 35
           }, startText, start, RED);
+          if (savedInn) layout.userLabel(_this2.root, savedInn, 108, 250, 178, {
+            size: 10,
+            align: 'center'
+          });
           layout.button(_this2.root, '设置', {
             x: 67,
-            y: 247,
+            y: savedInn ? 259 : 247,
             w: 82,
             h: 27
           }, '设置', settings);
@@ -1905,7 +1931,7 @@ System.register("chunks:///_virtual/BootViews.ts", ['./rollupPluginModLoBabelHel
   };
 });
 
-System.register("chunks:///_virtual/BottomBar.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './state.ts', './ad-usage.ts', './goals.ts', './layout.ts'], function (exports) {
+System.register("chunks:///_virtual/BottomBar.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './state.ts', './ad-usage.ts', './goals2.ts', './layout.ts'], function (exports) {
   var _createClass, _createForOfIteratorHelperLoose, Tween, tween, BELL, inn, adStatus, unlocked, clock, rect, color, C, place, panel, drawAt, Progress, slab, RED, WOOD;
   return {
     setters: [function (module) {
@@ -2105,7 +2131,7 @@ System.register("chunks:///_virtual/BottomBar.ts", ['./rollupPluginModLoBabelHel
   };
 });
 
-System.register("chunks:///_virtual/BuildPanel.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './modifiers.ts', './state.ts', './goals.ts', './landmarks.ts', './config.ts', './layout.ts'], function (exports) {
+System.register("chunks:///_virtual/BuildPanel.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './modifiers.ts', './state.ts', './goals2.ts', './landmarks.ts', './config.ts', './layout.ts'], function (exports) {
   var _createForOfIteratorHelperLoose, UITransform, LEVELS, formatMul, inn, unlocked, goalView, LANDMARKS, PX, C, panel, PANEL, coins, RED;
   return {
     setters: [function (module) {
@@ -2314,7 +2340,9 @@ System.register("chunks:///_virtual/config.ts", [], function (exports) {
       var TOP_BAR_HEIGHT = exports('TOP_BAR_HEIGHT', 26);
       var SAVE_INTERVAL = exports('SAVE_INTERVAL', 10);
       var MOCK_AD_MS = exports('MOCK_AD_MS', 1500);
-      var VERSION = exports('VERSION', '0.5.2');
+      var VERSION = exports('VERSION', '0.5.3');
+      // 公众平台能声明「微信朋友关系」后再改成 true。
+      var WX_SOCIAL_BOARD = exports('WX_SOCIAL_BOARD', false);
       var WX_APP_ID = exports('WX_APP_ID', 'touristappid');
       var WX_REWARDED_AD_UNITS = exports('WX_REWARDED_AD_UNITS', {
         offline_double: '',
@@ -2458,7 +2486,7 @@ System.register("chunks:///_virtual/counter-text.ts", [], function (exports) {
   };
 });
 
-System.register("chunks:///_virtual/CounterView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './modifiers.ts', './goals.ts', './service.ts', './flavors.ts', './config.ts', './layout.ts', './Portrait.ts'], function (exports) {
+System.register("chunks:///_virtual/CounterView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './modifiers.ts', './goals2.ts', './service.ts', './flavors.ts', './config.ts', './layout.ts', './Portrait.ts'], function (exports) {
   var _createForOfIteratorHelperLoose, _createClass, _extends, Button, UIOpacity, SERVICE, formatMul, serviceView, FLAVORS, WIDTH, HEIGHT, coins, rect, C, place, WOOD, panel, RED, layer, sprite, color, slab, drawAt, resizeShield, shield, portrait;
   return {
     setters: [function (module) {
@@ -3265,8 +3293,8 @@ System.register("chunks:///_virtual/daily2.ts", [], function (exports) {
   };
 });
 
-System.register("chunks:///_virtual/DexPanel.ts", ['cc', './yokai.ts', './economy.ts', './goals.ts', './bonds2.ts', './state.ts', './keepsakes.ts', './dishes.ts', './art.ts', './config.ts', './layout.ts', './Keepsake.ts', './Portrait.ts'], function (exports) {
-  var UITransform, Label, YOKAI, eligible, dexHint, BOND_STORIES, BOND_LEVELS, inn, KEEPSAKES, DISHES, YOKAI_BY_ID, RARITY, PX, panel, WOOD, RED, LOCKED, C, place, slab, adCaption, coins, Progress, scrollArea, keepsakeIcon, keepsakeEffect, portrait;
+System.register("chunks:///_virtual/DexPanel.ts", ['cc', './yokai.ts', './economy.ts', './state.ts', './goals2.ts', './bonds2.ts', './keepsakes.ts', './dishes.ts', './art.ts', './config.ts', './layout.ts', './Keepsake.ts', './Portrait.ts'], function (exports) {
+  var UITransform, Label, YOKAI, eligible, inn, dexHint, BOND_STORIES, BOND_LEVELS, KEEPSAKES, DISHES, YOKAI_BY_ID, RARITY, PX, panel, WOOD, RED, LOCKED, C, place, slab, adCaption, coins, Progress, scrollArea, keepsakeIcon, keepsakeEffect, portrait;
   return {
     setters: [function (module) {
       UITransform = module.UITransform;
@@ -3276,12 +3304,12 @@ System.register("chunks:///_virtual/DexPanel.ts", ['cc', './yokai.ts', './econom
     }, function (module) {
       eligible = module.eligible;
     }, function (module) {
+      inn = module.inn;
+    }, function (module) {
       dexHint = module.dexHint;
     }, function (module) {
       BOND_STORIES = module.BOND_STORIES;
       BOND_LEVELS = module.BOND_LEVELS;
-    }, function (module) {
-      inn = module.inn;
     }, function (module) {
       KEEPSAKES = module.KEEPSAKES;
     }, function (module) {
@@ -3629,7 +3657,7 @@ System.register("chunks:///_virtual/DexPanel.ts", ['cc', './yokai.ts', './econom
   };
 });
 
-System.register("chunks:///_virtual/Dialogs.ts", ['cc', './balance.ts', './modifiers.ts', './state.ts', './goals.ts', './staff2.ts', './landmarks.ts', './art.ts', './layout.ts', './Portrait.ts'], function (exports) {
+System.register("chunks:///_virtual/Dialogs.ts", ['cc', './balance.ts', './modifiers.ts', './state.ts', './goals2.ts', './staff2.ts', './landmarks.ts', './art.ts', './layout.ts', './Portrait.ts'], function (exports) {
   var tween, isValid, roomMultiplier, arrivalInterval, formatMul, inn, STAFF, LANDMARKS, YOKAI_BY_ID, panel, WOOD, C, coins, RED, slab, scrollArea, place, adCaption, portrait;
   return {
     setters: [function (module) {
@@ -3951,58 +3979,77 @@ System.register("chunks:///_virtual/Dialogs.ts", ['cc', './balance.ts', './modif
           return claim(true);
         }, RED).setEnabled(!busy && ad.available);
       }
-      function settingsDialog(parent, layout, settings, feedbackUnavailable, weatherEffects, actions) {
+      function settingsDialog(parent, layout, settings, feedbackUnavailable, weatherEffects, name, actions) {
         panel(parent, '设置框', {
-          x: 20,
-          y: 69,
-          w: 176,
-          h: 222
+          x: 18,
+          y: 66,
+          w: 180,
+          h: name ? 238 : 177
         }, WOOD);
-        layout.label(parent, '设置', 108, 86, {
+        layout.label(parent, '设置', 108, 82, {
           ink: C.gold,
           align: 'center'
         });
         layout.button(parent, '关闭面板', {
-          x: 167,
-          y: 75,
-          w: 21,
-          h: 21
+          x: 168,
+          y: 71,
+          w: 22,
+          h: 22
         }, '×', actions.close);
+        var y = name ? 170 : 109;
+        if (name) {
+          layout.userLabel(parent, name, 108, 107, 150, {
+            align: 'center',
+            ink: C.gold
+          });
+          layout.button(parent, '客栈改名', {
+            x: 30,
+            y: 123,
+            w: 75,
+            h: 28
+          }, '客栈改名', actions.rename);
+          layout.button(parent, '存档', {
+            x: 111,
+            y: 123,
+            w: 75,
+            h: 28
+          }, '存档', actions.slots);
+        }
         layout.button(parent, '音乐开关', {
-          x: 35,
-          y: 103,
-          w: 146,
+          x: 30,
+          y: y,
+          w: 75,
           h: 26
         }, '音乐 ' + (settings.music ? '开' : '关'), function () {
           return actions.toggle('music');
         });
         layout.button(parent, '音效开关', {
-          x: 35,
-          y: 135,
-          w: 146,
+          x: 111,
+          y: y,
+          w: 75,
           h: 26
         }, '音效 ' + (settings.effects ? '开' : '关'), function () {
           return actions.toggle('effects');
         });
         layout.button(parent, '天气特效', {
-          x: 35,
-          y: 167,
-          w: 146,
+          x: 30,
+          y: y + 33,
+          w: 156,
           h: 26
         }, '天气特效 ' + (weatherEffects ? '开' : '关'), actions.toggleWeather);
         layout.button(parent, '隐私政策', {
-          x: 35,
-          y: 199,
-          w: 146,
+          x: 30,
+          y: y + 66,
+          w: 75,
           h: 26
         }, '隐私政策', actions.policy);
         layout.button(parent, '反馈', {
-          x: 35,
-          y: 231,
-          w: 146,
+          x: 111,
+          y: y + 66,
+          w: 75,
           h: 26
         }, '反馈', actions.feedback);
-        if (feedbackUnavailable) layout.label(parent, '反馈入口暂不可用', 108, 273, {
+        if (feedbackUnavailable) layout.label(parent, '反馈入口暂不可用', 108, y + 112, {
           size: 10,
           align: 'center',
           ink: C.gold
@@ -4476,7 +4523,7 @@ System.register("chunks:///_virtual/flavors.ts", [], function (exports) {
   };
 });
 
-System.register("chunks:///_virtual/Fx.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './config.ts', './state.ts', './goals.ts', './layout.ts', './RoomsView.ts'], function (exports) {
+System.register("chunks:///_virtual/Fx.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './config.ts', './state.ts', './goals2.ts', './layout.ts', './RoomsView.ts'], function (exports) {
   var _createForOfIteratorHelperLoose, _extends, UITransform, UIOpacity, Tween, Button, PX, WIDTH, HEIGHT, inn, coins, place, layer, C, color, bevel, WOOD, RED, panel, drawAt, drawIcon, roomBox;
   return {
     setters: [function (module) {
@@ -4871,7 +4918,7 @@ System.register("chunks:///_virtual/Fx.ts", ['./rollupPluginModLoBabelHelpers.js
   };
 });
 
-System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.js', './ad-usage.ts', './balance.ts', './board.ts', './clock.ts', './bonds.ts', './daily.ts', './bags.ts', './daily2.ts', './economy.ts', './goals.ts', './guests.ts', './modifiers.ts', './offline.ts', './peddler.ts', './popularity.ts', './rng.ts', './service.ts', './staff.ts', './state.ts'], function (exports) {
+System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.js', './ad-usage.ts', './balance.ts', './board.ts', './clock.ts', './bonds.ts', './daily.ts', './bags.ts', './daily2.ts', './economy.ts', './goals2.ts', './guests.ts', './modifiers.ts', './offline.ts', './peddler.ts', './popularity.ts', './rng.ts', './service.ts', './staff.ts', './state.ts'], function (exports) {
   var _extends, _createForOfIteratorHelperLoose, adStatus, recordAd, BELL, RULES, settleBoard, updateOrderDeadlines, realTimeAt, businessAfter, recordBondProgress, recordDailyEvents, BAGS, DAILY, estimateOffline, credit, steadyRate, species, menuFee, claimGoal, unlocked, recordGoalEvent, fillRooms, drawGuest, modifiers, emptyOfflineReport, offlineReport, pausePeddler, nextPeddlerEvent, advancePeddler, addPopularity, random, serveCounter, startService, repairService, scheduleStaff, inn;
   return {
     setters: [function (module) {
@@ -5450,8 +5497,8 @@ System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.
   };
 });
 
-System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './board.ts', './ads.ts', './daily.ts', './landmarks.ts', './staff2.ts', './weather.ts', './yokai.ts', './economy.ts', './game.ts', './service.ts', './bags2.ts', './keepsakes2.ts', './modifiers.ts', './shop.ts', './goals.ts', './state.ts', './art.ts', './assets.ts', './audio.ts', './config.ts', './layout.ts', './platform.ts', './BottomBar.ts', './BootViews.ts', './CounterView.ts', './Fx.ts', './GoalsView.ts', './LobbyExtras.ts', './LobbyView.ts', './NightView.ts', './OrdersView.ts', './RoomsView.ts', './ServiceEntrance.ts', './TopBar.ts', './BoardPanel.ts', './DexPanel.ts', './NightPanels.ts', './PanelHost.ts', './ad-usage.ts'], function (exports) {
-  var _inheritsLoose, _extends, _createForOfIteratorHelperLoose, _createClass, _asyncToGenerator, _regeneratorRuntime, _decorator, Canvas, input, Input, isValid, view, profiler, game, Game, KeyCode, Tween, tween, Vec3, Label, UITransform, Button, Component, boardScores, innTitle, board, settleBoard, sendInvitation, acceptPeddler, useWeatherCharm, setDay, LANDMARKS, STAFF_IDS, STAFF, currentWeather, YOKAI, offlineIncome, tick, bellView, performAction, claimOffline, startBoost, serveOrder, exposeLeaf, claimDaily, lastServiceReport, openBag, equipKeepsake, formatMul, modifiers, listOffers, buy, setFeatured, unlocked, goalView, unlockAllFeatures, inn, YOKAI_BY_ID, loadAssets, InnAudio, SAVE_INTERVAL, PX, color, C, layer, fitStage, coins, worldToPage, Layout, Platform, BottomBar, LoadingView, TitleView, OpeningView, CounterView, Fx, GoalBar, FEATURE_NAMES, goalRewardText, GoalGuide, LobbyExtras, LobbyView, WeatherView, LandmarkView, PeddlerView, OrdersView, RoomsView, ServiceEntrance, TopBar, boardPanel, invitationCandidates, dailyReady, PanelManager, registerInnPanels, adStatus;
+System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './board.ts', './ads.ts', './daily.ts', './landmarks.ts', './staff2.ts', './weather.ts', './yokai.ts', './economy.ts', './game.ts', './service.ts', './bags2.ts', './keepsakes2.ts', './modifiers.ts', './shop.ts', './goals2.ts', './state.ts', './art.ts', './assets.ts', './audio.ts', './config.ts', './layout.ts', './platform.ts', './BottomBar.ts', './BootViews.ts', './CounterView.ts', './Fx.ts', './GoalsView.ts', './LobbyExtras.ts', './LobbyView.ts', './NightView.ts', './OrdersView.ts', './RoomsView.ts', './ServiceEntrance.ts', './TopBar.ts', './BoardPanel.ts', './DexPanel.ts', './NightPanels.ts', './InnPanels.ts', './PanelHost.ts', './ad-usage.ts'], function (exports) {
+  var _inheritsLoose, _extends, _createForOfIteratorHelperLoose, _createClass, _asyncToGenerator, _regeneratorRuntime, _decorator, Canvas, input, Input, isValid, view, profiler, game, Game, KeyCode, Tween, tween, Vec3, Label, EditBox, UITransform, Button, Component, boardScores, innTitle, board, settleBoard, sendInvitation, acceptPeddler, useWeatherCharm, setDay, LANDMARKS, STAFF_IDS, STAFF, currentWeather, YOKAI, offlineIncome, tick, bellView, performAction, claimOffline, startBoost, serveOrder, exposeLeaf, claimDaily, lastServiceReport, openBag, equipKeepsake, formatMul, modifiers, listOffers, buy, setFeatured, unlocked, goalView, unlockAllFeatures, innName, inn, setInnName, YOKAI_BY_ID, loadAssets, InnAudio, SAVE_INTERVAL, PX, color, C, layer, fitStage, coins, worldToPage, Layout, Platform, BottomBar, LoadingView, TitleView, OpeningView, CounterView, Fx, GoalBar, FEATURE_NAMES, goalRewardText, GoalGuide, LobbyExtras, LobbyView, WeatherView, LandmarkView, PeddlerView, OrdersView, RoomsView, ServiceEntrance, TopBar, boardPanel, invitationCandidates, dailyReady, renameDialog, slotPanel, slotConfirmation, PanelManager, registerInnPanels, adStatus;
   return {
     setters: [function (module) {
       _inheritsLoose = module.inheritsLoose;
@@ -5475,6 +5522,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
       tween = module.tween;
       Vec3 = module.Vec3;
       Label = module.Label;
+      EditBox = module.EditBox;
       UITransform = module.UITransform;
       Button = module.Button;
       Component = module.Component;
@@ -5527,7 +5575,9 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
       goalView = module.goalView;
       unlockAllFeatures = module.unlockAllFeatures;
     }, function (module) {
+      innName = module.innName;
       inn = module.inn;
+      setInnName = module.setInnName;
     }, function (module) {
       YOKAI_BY_ID = module.YOKAI_BY_ID;
     }, function (module) {
@@ -5585,6 +5635,10 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
     }, function (module) {
       dailyReady = module.dailyReady;
     }, function (module) {
+      renameDialog = module.renameDialog;
+      slotPanel = module.slotPanel;
+      slotConfirmation = module.slotConfirmation;
+    }, function (module) {
       PanelManager = module.PanelManager;
       registerInnPanels = module.registerInnPanels;
     }, function (module) {
@@ -5595,6 +5649,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
       function hasFeatureUi(feature) {
         return Object.prototype.hasOwnProperty.call(FEATURE_NAMES, feature);
       }
+      var RENAME_HINT_KEY = 'yokai-inn.rename-hint';
       var OPENING_KEY = 'yokai-inn.opening-seen';
       var AROMA_NOTICE_KEY = 'yokai-inn.aroma-notice-seen';
       var WAITER_NOTICE_KEY = 'yokai-inn.waiter-notice-seen';
@@ -5612,6 +5667,10 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           _this = _Component.call.apply(_Component, [this].concat(args)) || this;
           _this.platform = void 0;
           _this.camera = void 0;
+          _this.layout = void 0;
+          _this.assets = void 0;
+          _this.pendingName = void 0;
+          _this.pendingRenameHint = false;
           _this.stage = void 0;
           _this.loading = void 0;
           _this.title = void 0;
@@ -5737,12 +5796,13 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
             this.openServiceReport();
           }
           panels.updateNotices(dt, !this.counterOpen && !this.rewardBusy);
+          this.showPendingName();
           this.openLaunchedGroupBoard();
         };
         _proto.initialize = /*#__PURE__*/function () {
           var _initialize = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee(loading) {
             var _this3 = this;
-            var assets, layout, loaded;
+            var assets, layout;
             return _regeneratorRuntime().wrap(function _callee$(_context) {
               while (1) switch (_context.prev = _context.next) {
                 case 0:
@@ -5768,22 +5828,12 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                   return _context.abrupt("return");
                 case 6:
                   this.audio.setClips(assets.audio);
-                  layout = new Layout(assets.font, function () {
+                  this.assets = assets;
+                  layout = this.layout = new Layout(assets.font, function () {
                     return _this3.audio.play('click');
                   });
-                  loaded = this.platform.load(this.platform.now());
-                  this.state = loaded.state;
-                  this.hasSave = loaded.hasSave;
-                  this.damagedSave = loaded.damaged;
-                  this.loadEvents = loaded.events;
-                  this.repairedOnLoad = loaded.repaired;
-                  this.viewedDiscoveries = loaded.viewedDiscoveries;
-                  this.viewedKeepsakes = loaded.viewedKeepsakes;
-                  this.title = new TitleView(this.stage, layout, assets.lobbyTexture, this.hasSave, function () {
-                    return _this3.startFromTitle();
-                  }, function () {
-                    return _this3.openSettings();
-                  });
+                  this.loadSlot();
+                  this.createTitle();
                   this.opening = new OpeningView(this.stage, layout, assets, function () {
                     return _this3.finishOpening();
                   });
@@ -5815,6 +5865,12 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                     },
                     claim: function claim(doubled) {
                       return _this3.requestOffline(doubled);
+                    },
+                    rename: function rename() {
+                      return _this3.requestName();
+                    },
+                    slots: function slots() {
+                      return _this3.openSlots();
                     },
                     toggleAudio: function toggleAudio(key) {
                       _this3.audio.toggle(key);
@@ -5848,8 +5904,9 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                       return _this3.answerPrivacy(agree);
                     },
                     feedback: function feedback() {
-                      return _this3.platform.feedback(function () {
-                        if (!isValid(_this3, true)) return;
+                      var session = _this3.session;
+                      _this3.platform.feedback(function () {
+                        if (!isValid(_this3, true) || session !== _this3.session) return;
                         _this3.feedbackUnavailable = true;
                         _this3.render();
                       });
@@ -5858,9 +5915,57 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                       return _this3.platform.cancelRewardedAd();
                     }
                   });
-                  this.panels.register('board', function (entry, _ref) {
+                  this.panels.register('rename', function (_ref) {
+                    var fresh = _ref.fresh;
+                    return {
+                      draw: function draw(root) {
+                        var _this3$state$innName;
+                        return renameDialog(root, layout, (_this3$state$innName = _this3.state.innName) != null ? _this3$state$innName : '', fresh, function (name) {
+                          return _this3.renameInn(name);
+                        }, function () {
+                          return _this3.closePanel();
+                        });
+                      }
+                    };
+                  });
+                  this.panels.register('slots', function (_ref2) {
+                    var slots = _ref2.slots;
+                    return {
+                      sheet: {
+                        title: '存档',
+                        height: 335
+                      },
+                      draw: function draw(root) {
+                        return slotPanel(root, layout, slots, _this3.platform.activeSlot, function (action, target) {
+                          if (action === 'switch' && !_this3.save()) {
+                            _this3.panels.announceText('进度没存好，请再试一次');
+                            return;
+                          }
+                          _this3.openPanel({
+                            name: 'slotConfirm',
+                            action: action,
+                            target: target
+                          });
+                        });
+                      }
+                    };
+                  });
+                  this.panels.register('slotConfirm', function (entry) {
+                    return {
+                      draw: function draw(root) {
+                        return slotConfirmation(root, layout, entry.action, entry.target, function () {
+                          return _this3.closePanel();
+                        }, function () {
+                          if (_this3.panels.current !== entry) return;
+                          var done = entry.action === 'delete' ? _this3.deleteSlot(entry.target.slot) : _this3.changeSlot(entry.target.slot, entry.action);
+                          if (!done) _this3.panels.announceText('存档操作未完成，请重试');
+                        });
+                      }
+                    };
+                  });
+                  this.panels.register('board', function (entry, _ref3) {
                     var _entry$title;
-                    var state = _ref.state;
+                    var state = _ref3.state;
                     var ranking = entry.source === 'npc' ? board(state, entry.kind) : null;
                     var title = (_entry$title = entry.title) != null ? _entry$title : innTitle(state);
                     var social = _this3.platform.hasSocialBoard;
@@ -5885,6 +5990,9 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                           },
                           share: function share() {
                             return _this3.platform.shareGroupBoard();
+                          },
+                          rename: function rename() {
+                            return _this3.requestName();
                           }
                         });
                       }
@@ -5899,29 +6007,56 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                   this.loading = undefined;
                   this.resize();
                   if (this.resetOnBoot) this.reset();else this.checkPrivacy();
-                  _context.next = 35;
+                  _context.next = 32;
                   break;
-                case 31:
-                  _context.prev = 31;
+                case 28:
+                  _context.prev = 28;
                   _context.t0 = _context["catch"](0);
                   if (isValid(this, true) && isValid(loading.root, true)) {
                     loading.root.setSiblingIndex(this.stage.children.length - 1);
                     loading.fail();
                   }
                   console.error('客栈启动失败', _context.t0);
-                case 35:
+                case 32:
                 case "end":
                   return _context.stop();
               }
-            }, _callee, this, [[0, 31]]);
+            }, _callee, this, [[0, 28]]);
           }));
           function initialize(_x) {
             return _initialize.apply(this, arguments);
           }
           return initialize;
         }();
+        _proto.createTitle = function createTitle() {
+          var _this$title,
+            _this4 = this;
+          var previous = (_this$title = this.title) == null ? void 0 : _this$title.root;
+          var caption = this.hasSave ? '存档 ' + this.platform.activeSlot + ' · ' + innName(this.state) : null;
+          this.title = new TitleView(this.stage, this.layout, this.assets.lobbyTexture, caption, function () {
+            return _this4.startFromTitle();
+          }, function () {
+            return _this4.openSettings();
+          });
+          if (previous) {
+            this.title.root.setSiblingIndex(previous.getSiblingIndex());
+            previous.active = false;
+            previous.destroy();
+            this.resize();
+          }
+        };
+        _proto.loadSlot = function loadSlot() {
+          var loaded = this.platform.load();
+          this.state = loaded.state;
+          this.hasSave = loaded.hasSave;
+          this.damagedSave = loaded.damaged;
+          this.loadEvents = loaded.events;
+          this.repairedOnLoad = loaded.repaired;
+          this.viewedDiscoveries = loaded.viewedDiscoveries;
+          this.viewedKeepsakes = loaded.viewedKeepsakes;
+        };
         _proto.buildMain = function buildMain(layout, assets) {
-          var _this4 = this;
+          var _this5 = this;
           this.main = layer(this.stage, '客栈主界面');
           this.main.active = false;
           this.floor = layer(this.main, '大堂与客房');
@@ -5932,35 +6067,35 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           this.weather = new WeatherView(this.lobby.backdropDetails);
           this.landmarks = new LandmarkView(this.lobby.backdropDetails, assets);
           this.rooms = new RoomsView(roomLayer, layout, assets, function (index) {
-            return _this4.selectRoom(index);
+            return _this5.selectRoom(index);
           });
           this.bottom = new BottomBar(layer(this.floor, '操作栏'), layout, function (button) {
-            return _this4.mainAction(button);
+            return _this5.mainAction(button);
           }, this.platform.adFree('boost'), function () {
-            return _this4.playAction({
+            return _this5.playAction({
               type: 'ringBell'
             });
           });
           this.orders = new OrdersView(layer(this.floor, '点菜气泡'), layout, function (id) {
-            return _this4.tapOrder(id);
+            return _this5.tapOrder(id);
           });
           var roomFx = layer(this.floor, '客房飘字');
           this.bagLayer = layer(this.main, '礼袋演出');
           this.lobbyExtras = new LobbyExtras(background, this.bagLayer, layout, assets, {
             openBag: function openBag() {
-              return _this4.tapBag();
+              return _this5.tapBag();
             },
             openSlot: function openSlot(slot) {
-              if (!_this4.panels.current && !_this4.counterOpen && _this4.canPlay()) _this4.openPanel({
+              if (!_this5.panels.current && !_this5.counterOpen && _this5.canPlay()) _this5.openPanel({
                 name: 'keepsakes',
                 slot: slot
               });
             },
             openKitchen: function openKitchen() {
-              return _this4.mainAction('kitchen');
+              return _this5.mainAction('kitchen');
             },
             openRanking: function openRanking() {
-              if (unlocked(_this4.state, 'board')) _this4.openFromMain({
+              if (unlocked(_this5.state, 'board')) _this5.openFromMain({
                 name: 'board',
                 kind: 'dex',
                 source: 'npc'
@@ -5968,69 +6103,69 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
             }
           });
           this.peddler = new PeddlerView(background, layout, assets, function () {
-            var until = _this4.state.peddler.until;
-            if (until !== null && _this4.currentTime() < until) _this4.openFromMain({
+            var until = _this5.state.peddler.until;
+            if (until !== null && _this5.currentTime() < until) _this5.openFromMain({
               name: 'peddler',
               until: until
             });
           });
           this.serviceEntrance = new ServiceEntrance(layer(this.floor, '大堂快捷操作'), layout, {
             open: function open() {
-              return _this4.openCounter();
+              return _this5.openCounter();
             },
             serveAll: function serveAll() {
-              return _this4.playAction({
+              return _this5.playAction({
                 type: 'serveAll'
               });
             },
             report: function report() {
-              return _this4.openFromLobbyReport();
+              return _this5.openFromLobbyReport();
             }
           });
           this.counter = new CounterView(layer(this.floor, '开席吧台'), layout, assets, {
             close: function close() {
-              return _this4.closeCounter();
+              return _this5.closeCounter();
             },
             select: function select() {
-              return _this4.render();
+              return _this5.render();
             },
             serve: function serve(action) {
-              return _this4.playAction(_extends({
+              return _this5.playAction(_extends({
                 type: 'serveCounter'
               }, action));
             },
             settling: function settling(startedAt) {
-              return _this4.retryCounterClose(startedAt);
+              return _this5.retryCounterClose(startedAt);
             }
           });
           this.status = layer(this.main, '状态栏');
           this.top = new TopBar(this.status, layout, {
             settings: function settings() {
-              return _this4.openSettings();
+              return _this5.openSettings();
             },
             level: function level() {
-              return _this4.openFromMain({
+              return _this5.openFromMain({
                 name: 'level'
               });
             },
             weather: function weather() {
-              return _this4.openFromMain({
+              return _this5.openFromMain({
                 name: 'weather'
               });
             },
             daily: function daily() {
-              return _this4.openFromMain({
+              return _this5.openFromMain({
                 name: 'daily'
               });
             }
           });
           this.goals = new GoalBar(this.status, layout, function () {
-            return _this4.tapGoal();
+            return _this5.tapGoal();
           });
           this.leafLayer = layer(this.main, '树叶钱');
           this.bagLayer.setSiblingIndex(this.main.children.length - 1);
           this.fx = new Fx(roomFx, this.leafLayer, this.top.income, layout, function (id) {
-            return _this4.tapLeaf(id);
+            return _this5.tapLeaf(id);
           });
         };
         _proto.startFromTitle = function startFromTitle() {
@@ -6048,24 +6183,24 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           }
         };
         _proto.checkPrivacy = function checkPrivacy() {
-          var _this5 = this;
+          var _this6 = this;
           this.platform.privacy.check({
             prompt: function prompt() {
-              _this5.openPanel({
+              _this6.openPanel({
                 name: 'privacy',
-                forBoard: !!_this5.boardRequest
+                forBoard: !!_this6.boardRequest
               });
             },
             changed: function changed() {
-              var _this5$title;
-              if (_this5.platform.privacy.accepted) (_this5$title = _this5.title) == null || _this5$title.message('');
+              var _this6$title;
+              if (_this6.platform.privacy.accepted) (_this6$title = _this6.title) == null || _this6$title.message('');
             }
           });
         };
         _proto.answerPrivacy = function answerPrivacy(agree) {
-          var _this$title;
+          var _this$title2;
           if (this.panels.name !== 'privacy') return;
-          if (!agree && this.screen === 'title') (_this$title = this.title) == null || _this$title.message('需要同意隐私政策才能开始营业');
+          if (!agree && this.screen === 'title') (_this$title2 = this.title) == null || _this$title2.message('需要同意隐私政策才能开始营业');
           this.panels.close();
           this.platform.privacy.answer(agree);
           this.render();
@@ -6075,16 +6210,28 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           this.platform.storage.set(OPENING_KEY, 'true');
           this.enterMain();
         };
-        _proto.enterMain = function enterMain() {
-          if (this.screen !== 'title' && this.screen !== 'opening') return;
+        _proto.enterMain = function enterMain(promptForName) {
+          if (promptForName === void 0) {
+            promptForName = true;
+          }
           this.opening.root.active = false;
           this.panels.reset();
-          this.title.root.active = false;
-          this.title.root.destroy();
-          this.title = undefined;
+          if (this.title) {
+            this.title.root.active = false;
+            this.title.root.destroy();
+            this.title = undefined;
+          }
           this.screen = 'main';
           this.main.active = true;
-          if (!this.hasSave) this.state = this.platform.fresh();
+          if (!this.hasSave) {
+            this.state = this.platform.fresh();
+            if (promptForName) this.pendingName = {
+              fresh: true
+            };
+          } else {
+            this.pendingRenameHint = !this.state.innName && this.platform.storage.get(RENAME_HINT_KEY) !== 'true';
+          }
+          this.onlineSince = this.state.nowSec;
           var newDay = this.setCurrentDay();
           this.trackActivity();
           this.lastSave = this.currentTime();
@@ -6093,12 +6240,13 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           if (this.loadEvents.length) this.play(this.loadEvents.splice(0));
           if (this.damagedSave) this.panels.announce('存档损坏，已开始新游戏');
           if (this.hidden) this.render();else this.resume();
+          this.showPendingName();
         };
         _proto.resize = function resize() {
-          var _this$loading, _this$title2, _this$opening;
+          var _this$loading, _this$title3, _this$opening;
           var bounds = fitStage(this.stage);
           (_this$loading = this.loading) == null || _this$loading.resize(bounds);
-          (_this$title2 = this.title) == null || _this$title2.resize(bounds);
+          (_this$title3 = this.title) == null || _this$title3.resize(bounds);
           (_this$opening = this.opening) == null || _this$opening.resize(bounds);
           if (!this.panels) return;
           var offset = bounds.extra * PX;
@@ -6158,7 +6306,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           })) this.save();
         };
         _proto.play = function play(events, exposedId, tray) {
-          var _this6 = this;
+          var _this7 = this;
           if (tray === void 0) {
             tray = false;
           }
@@ -6175,13 +6323,13 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
               var event = _step.value;
               switch (event.type) {
                 case 'guestArrived':
-                  _this6.audio.play('arrive');
+                  _this7.audio.play('arrive');
                   break;
                 case 'guestPaid':
                   {
                     var leaf = event.auto ? 'autoExpose' : event.leafId === undefined ? undefined : event.leafId === exposedId ? 'exposed' : 'expired';
-                    _this6.fx.pay(event.roomIndex, event.amount, leaf);
-                    _this6.audio.play(leaf === 'exposed' || leaf === 'autoExpose' ? 'expose' : leaf != null ? leaf : 'coin');
+                    _this7.fx.pay(event.roomIndex, event.amount, leaf);
+                    _this7.audio.play(leaf === 'exposed' || leaf === 'autoExpose' ? 'expose' : leaf != null ? leaf : 'coin');
                     break;
                   }
                 case 'orderServed':
@@ -6189,67 +6337,67 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                     trayCount++;
                     trayTips += event.amount;
                   } else {
-                    _this6.fx.serve(event.roomIndex, event.amount, event.favorite, event.auto);
-                    _this6.audio.play('serve');
+                    _this7.fx.serve(event.roomIndex, event.amount, event.favorite, event.auto);
+                    _this7.audio.play('serve');
                   }
                   if (event.auto) {
                     var roomIndex = event.roomIndex;
-                    _this6.queueNotice(WAITER_NOTICE_KEY, '猫又帮你上菜了！', function () {
-                      return _this6.rooms.target(roomIndex);
+                    _this7.queueNotice(WAITER_NOTICE_KEY, '猫又帮你上菜了！', function () {
+                      return _this7.rooms.target(roomIndex);
                     });
                   }
                   break;
                 case 'bellRung':
-                  _this6.bottom.shakeBell();
+                  _this7.bottom.shakeBell();
                   break;
                 case 'counterServed':
-                  _this6.counter.showServing(event, _this6.animationTime);
-                  _this6.audio.play('serve');
+                  _this7.counter.showServing(event, _this7.animationTime);
+                  _this7.audio.play('serve');
                   break;
                 case 'gratitude':
-                  _this6.counter.showGratitude(event.reward);
-                  _this6.audio.play('discover');
+                  _this7.counter.showGratitude(event.reward);
+                  _this7.audio.play('discover');
                   break;
                 case 'serviceClosed':
-                  _this6.reportAt = _this6.animationTime + (event.report.gratitude ? 2.6 : 2.15);
+                  _this7.reportAt = _this7.animationTime + (event.report.gratitude ? 2.6 : 2.15);
                   break;
                 case 'orderExpired':
-                  _this6.orders.expire(event.id, _this6.animationTime);
-                  _this6.audio.play('expired');
+                  _this7.orders.expire(event.id, _this7.animationTime);
+                  _this7.audio.play('expired');
                   break;
                 case 'discovered':
-                  _this6.panels.announce('图鉴新收录 ' + YOKAI_BY_ID.get(event.yokaiId).name + (event.bonus ? ' · 登门红包 +' + coins(event.bonus) : ''));
-                  _this6.audio.play('discover');
+                  _this7.panels.announce('图鉴新收录 ' + YOKAI_BY_ID.get(event.yokaiId).name + (event.bonus ? ' · 登门红包 +' + coins(event.bonus) : ''));
+                  _this7.audio.play('discover');
                   break;
                 case 'innLevelUp':
-                  _this6.panels.announce('客栈升到 Lv.' + event.level);
-                  _this6.audio.play('levelup');
+                  _this7.panels.announce('客栈升到 Lv.' + event.level);
+                  _this7.audio.play('levelup');
                   break;
                 case 'staffHired':
-                  _this6.panels.announceStaff(STAFF[event.staffId].name + ' 来帮忙了！');
+                  _this7.panels.announceStaff(STAFF[event.staffId].name + ' 来帮忙了！');
                   break;
                 case 'staffUpgraded':
-                  _this6.panels.announceStaff(STAFF[event.staffId].name + ' 升到 Lv.' + event.level);
+                  _this7.panels.announceStaff(STAFF[event.staffId].name + ' 升到 Lv.' + event.level);
                   break;
                 case 'bondLevelUp':
                 case 'keepsakeUnlocked':
-                  _this6.panels.announceProgress(event);
+                  _this7.panels.announceProgress(event);
                   break;
                 case 'bagOpened':
-                  _this6.lobbyExtras.open(event.loot, _this6.animationTime);
-                  _this6.audio.play(event.loot.type === 'coins' ? 'coin' : 'discover');
+                  _this7.lobbyExtras.open(event.loot, _this7.animationTime);
+                  _this7.audio.play(event.loot.type === 'coins' ? 'coin' : 'discover');
                   break;
                 case 'goalClaimed':
-                  _this6.focus = undefined;
-                  _this6.goals.showReward(goalRewardText(event.reward) || '目标完成！', _this6.animationTime);
-                  _this6.audio.play('coin');
+                  _this7.focus = undefined;
+                  _this7.goals.showReward(goalRewardText(event.reward) || '目标完成！', _this7.animationTime);
+                  _this7.audio.play('coin');
                   break;
                 case 'featureUnlocked':
                   if (event.feature === 'board') boardUnlocked = true;
                   if (hasFeatureUi(event.feature)) {
-                    _this6.pendingReveals.push(event.feature);
-                    _this6.panels.announceMilestone('新功能：' + FEATURE_NAMES[event.feature] + '！');
-                    _this6.audio.play('discover');
+                    _this7.pendingReveals.push(event.feature);
+                    _this7.panels.announceMilestone('新功能：' + FEATURE_NAMES[event.feature] + '！');
+                    _this7.audio.play('discover');
                   }
                   break;
                 case 'rivalPassed':
@@ -6257,29 +6405,29 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                   rivalReward += event.reward;
                   break;
                 case 'noteUnlocked':
-                  _this6.panels.announceMilestone('收到【' + YOKAI_BY_ID.get(event.yokaiId).name + '】的留言', function () {
-                    if (_this6.canPlay() && !_this6.counterOpen && (_this6.panels.name === 'none' || _this6.panels.name === 'serviceReport')) {
-                      _this6.openPanel({
+                  _this7.panels.announceMilestone('收到【' + YOKAI_BY_ID.get(event.yokaiId).name + '】的留言', function () {
+                    if (_this7.canPlay() && !_this7.counterOpen && (_this7.panels.name === 'none' || _this7.panels.name === 'serviceReport')) {
+                      _this7.openPanel({
                         name: 'dex',
                         selection: event.yokaiId
                       });
                     }
                   });
-                  _this6.audio.play('discover');
+                  _this7.audio.play('discover');
                   break;
                 case 'dailyClaimed':
-                  _this6.fx.reward((event.bonus ? '印章集满！' : '福签箱 ') + _this6.rewardText(event.amount, event.bags));
-                  _this6.audio.play('coin');
+                  _this7.fx.reward((event.bonus ? '印章集满！' : '福签箱 ') + _this7.rewardText(event.amount, event.bags));
+                  _this7.audio.play('coin');
                   break;
                 case 'landmarkBuilt':
                   {
                     var landmark = LANDMARKS[event.index];
-                    _this6.panels.announceLandmark('建成 ' + landmark.name + '！全店房费 ×' + formatMul(landmark.feeMul));
+                    _this7.panels.announceLandmark('建成 ' + landmark.name + '！全店房费 ×' + formatMul(landmark.feeMul));
                     break;
                   }
                 case 'peddlerRewarded':
-                  _this6.fx.reward('货郎赠礼 ' + (event.loot.type === 'coins' ? _this6.rewardText(event.loot.amount, 0) : event.loot.count ? _this6.rewardText(0, event.loot.count) : '礼袋已满'));
-                  _this6.audio.play(event.loot.type === 'coins' ? 'coin' : 'discover');
+                  _this7.fx.reward('货郎赠礼 ' + (event.loot.type === 'coins' ? _this7.rewardText(event.loot.amount, 0) : event.loot.count ? _this7.rewardText(0, event.loot.count) : '礼袋已满'));
+                  _this7.audio.play(event.loot.type === 'coins' ? 'coin' : 'discover');
                   break;
               }
             };
@@ -6311,7 +6459,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
         _proto.render = function render(events) {
           var _offline$openedAt,
             _tuning$sources,
-            _this7 = this;
+            _this8 = this;
           if (events === void 0) {
             events = [];
           }
@@ -6328,6 +6476,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           var currentPanel = panels.current;
           if (this.activeSocialBoard && this.activeSocialBoard !== currentPanel) this.closeSocialBoard();
           panels.sync({
+            inMain: inMain,
             state: this.state,
             offers: offers,
             sources: (_tuning$sources = tuning == null ? void 0 : tuning.sources) != null ? _tuning$sources : [],
@@ -6355,7 +6504,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           this.landmarks.sync(shop.landmarks);
           this.peddler.sync(this.state.peddler.until, now);
           this.rooms.sync(this.state, add, visibleRooms, function (index, guest) {
-            return _this7.lobby.isMoving(index, guest);
+            return _this8.lobby.isMoving(index, guest);
           });
           this.bottom.sync(this.state, now, tuning, bell, this.state.discovered.length > this.viewedDiscoveries || this.state.keepsakes.length > this.viewedKeepsakes, suspended);
           this.leafLayer.active = panels.name === 'none' && !suspended && !this.counterOpen;
@@ -6437,7 +6586,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           return result;
         };
         _proto.goalTarget = function goalTarget(goal) {
-          var _ref2, _panel$target;
+          var _ref4, _panel$target;
           var panel = this.panels;
           if (this.counterOpen) {
             if (panel.current) return;
@@ -6456,7 +6605,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
               return goal.focus === '图鉴' || goal.focus === '展示位' ? panel.target('图鉴详情') : undefined;
             case 'build':
               if (goal.focus !== '地标') return;
-              return (_ref2 = (_panel$target = panel.target('建造地标')) != null ? _panel$target : panel.target('加盖客房价格')) != null ? _ref2 : panel.target('客栈地标说明');
+              return (_ref4 = (_panel$target = panel.target('建造地标')) != null ? _panel$target : panel.target('加盖客房价格')) != null ? _ref4 : panel.target('客栈地标说明');
             case 'none':
               break;
             default:
@@ -6473,12 +6622,12 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
             case '客房':
               {
                 if (goal.id === 'collect_fee') {
-                  var _ref3;
+                  var _ref5;
                   var leaf = shop.leaves[0];
                   var guestRoom = shop.rooms.findIndex(function (room) {
                     return room.guest;
                   });
-                  return (_ref3 = leaf && this.fx.leafTarget(leaf.id)) != null ? _ref3 : guestRoom >= 0 ? this.rooms.target(guestRoom) : this.bottom.bellTarget;
+                  return (_ref5 = leaf && this.fx.leafTarget(leaf.id)) != null ? _ref5 : guestRoom >= 0 ? this.rooms.target(guestRoom) : this.bottom.bellTarget;
                 }
                 var best = shop.rooms.reduce(function (index, room, i) {
                   return room.level > shop.rooms[index].level ? i : index;
@@ -6494,8 +6643,8 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
             case '展示位':
               {
                 var _goal$route;
-                var slot = this.state.shelf.indexOf(null);
-                return ((_goal$route = goal.route) == null ? void 0 : _goal$route.kind) === 'keepsakeSlot' && slot >= 0 ? this.lobbyExtras.slotTarget(slot) : undefined;
+                var _slot = this.state.shelf.indexOf(null);
+                return ((_goal$route = goal.route) == null ? void 0 : _goal$route.kind) === 'keepsakeSlot' && _slot >= 0 ? this.lobbyExtras.slotTarget(_slot) : undefined;
               }
           }
         };
@@ -6525,7 +6674,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
         };
         _proto.syncGoals = function syncGoals(suspended) {
           var _this$focus,
-            _this8 = this;
+            _this9 = this;
           var view = goalView(this.state);
           var current = view.current;
           var time = this.animationTime;
@@ -6569,7 +6718,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           } : undefined;
           if (this.top.aromaTarget.activeInHierarchy) {
             this.queueNotice(AROMA_NOTICE_KEY, '加成结束后，客栈继续营业', function () {
-              return _this8.top.aromaTarget;
+              return _this9.top.aromaTarget;
             });
           }
           // 一次性说明优先于闲置提示，真正在大堂显示出来才记为看过。
@@ -6602,9 +6751,10 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           };
         };
         _proto.save = function save() {
-          this.platform.save(this.state, this.viewedDiscoveries, this.viewedKeepsakes);
+          if (!this.platform.save(this.state, this.viewedDiscoveries, this.viewedKeepsakes)) return false;
           this.lastSave = this.currentTime();
           this.uploadBoardScores();
+          return true;
         };
         _proto.uploadBoardScores = function uploadBoardScores(flush) {
           if (flush === void 0) {
@@ -6739,23 +6889,23 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           }, fallback);
         };
         _proto.requestSocialBoard = function requestSocialBoard(entry, previous) {
-          var _this9 = this;
+          var _this10 = this;
           var source = entry.source,
             kind = entry.kind;
           if (source === 'npc') return;
           this.boardRequest = entry;
           this.uploadBoardScores();
           void this.platform.openBoard(kind, source, source === 'group' ? this.groupTicket : undefined, function () {
-            if (!isValid(_this9, true) || _this9.boardRequest !== entry || _this9.panels.current !== previous) return false;
-            _this9.activeSocialBoard = entry;
-            _this9.openPanel(entry);
+            if (!isValid(_this10, true) || _this10.boardRequest !== entry || _this10.panels.current !== previous) return false;
+            _this10.activeSocialBoard = entry;
+            _this10.openPanel(entry);
             return true;
           }).then(function (opened) {
-            if (!isValid(_this9, true) || _this9.boardRequest !== entry) return;
-            _this9.boardRequest = undefined;
-            var current = _this9.panels.current;
+            if (!isValid(_this10, true) || _this10.boardRequest !== entry) return;
+            _this10.boardRequest = undefined;
+            var current = _this10.panels.current;
             if (!opened && (current === previous || current === entry)) {
-              _this9.openPanel({
+              _this10.openPanel({
                 name: 'board',
                 kind: kind,
                 source: 'npc',
@@ -6770,13 +6920,13 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           this.platform.closeBoard();
         };
         _proto.mainAction = function mainAction(action) {
-          var _this10 = this;
+          var _this11 = this;
           if (this.panels.current || this.counterOpen || !this.canPlay()) return;
           if ((action === 'staff' || action === 'boost') && !unlocked(this.state, action)) return;
           if (action === 'boost') {
             this.requestOnlineReward('boost', function (now) {
-              var events = startBoost(_this10.state, now);
-              _this10.audio.play('boost');
+              var events = startBoost(_this11.state, now);
+              _this11.audio.play('boost');
               return events;
             });
           } else this.openPanel({
@@ -7030,7 +7180,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           this.render();
         };
         _proto.requestOffline = function requestOffline(doubled) {
-          var _this11 = this;
+          var _this12 = this;
           var quote = this.offline;
           if (!quote || this.panels.name !== 'offline' || this.rewardBusy) return;
           this.refreshOfflineDay();
@@ -7041,7 +7191,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
             }
             this.offlineAdUnavailable = false;
             void this.reward('offline_double', function () {
-              return _this11.collectOffline(quote, true);
+              return _this12.collectOffline(quote, true);
             });
           } else this.collectOffline(quote, false);
         };
@@ -7069,41 +7219,41 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           this.save();
         };
         _proto.inviteGuest = function inviteGuest(id) {
-          var _this12 = this;
+          var _this13 = this;
           var eligible = function eligible() {
-            return _this12.state.invitation === null && invitationCandidates(_this12.state).includes(id);
+            return _this13.state.invitation === null && invitationCandidates(_this13.state).includes(id);
           };
           if (!eligible()) return;
           this.requestOnlineReward('invitation', function (now) {
-            return eligible() ? sendInvitation(_this12.state, id, now) : [];
+            return eligible() ? sendInvitation(_this13.state, id, now) : [];
           });
         };
         _proto.tradeWithPeddler = function tradeWithPeddler(until) {
-          var _this13 = this;
+          var _this14 = this;
           var present = function present(now) {
-            return _this13.state.peddler.until === until && now < until;
+            return _this14.state.peddler.until === until && now < until;
           };
           if (!present(this.currentTime())) return;
           this.requestOnlineReward('peddler', function (now) {
             if (!present(now)) return [];
-            var events = acceptPeddler(_this13.state, now);
+            var events = acceptPeddler(_this14.state, now);
             if (events.some(function (event) {
               return event.type === 'peddlerRewarded';
-            }) && _this13.panels.name === 'peddler') _this13.panels.close();
+            }) && _this14.panels.name === 'peddler') _this14.panels.close();
             return events;
           });
         };
         _proto.requestOnlineReward = function requestOnlineReward(placement, apply) {
-          var _this14 = this;
+          var _this15 = this;
           if (!this.canPlay()) return;
           this.step(this.currentTime());
           if (!adStatus(this.state, placement, this.state.nowSec).available) return;
           void this.reward(placement, function () {
             // 微信可能在恢复前返回播放结果。等恢复营业后再校验时点和广告配额。
-            _this14.pendingOnlineReward = function (now) {
-              return adStatus(_this14.state, placement, now).available ? apply(now) : [];
+            _this15.pendingOnlineReward = function (now) {
+              return adStatus(_this15.state, placement, now).available ? apply(now) : [];
             };
-            if (_this14.canPlay()) _this14.step(_this14.currentTime());
+            if (_this15.canPlay()) _this15.step(_this15.currentTime());
           });
         };
         _proto.reward = /*#__PURE__*/function () {
@@ -7158,19 +7308,19 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           return reward;
         }();
         _proto.installDebug = function installDebug() {
-          var _this15 = this;
+          var _this16 = this;
           var pageCenter = function pageCenter(box) {
-            return worldToPage(_this15.camera, box.convertToWorldSpaceAR(new Vec3((0.5 - box.anchorX) * box.width, (0.5 - box.anchorY) * box.height)));
+            return worldToPage(_this16.camera, box.convertToWorldSpaceAR(new Vec3((0.5 - box.anchorX) * box.width, (0.5 - box.anchorY) * box.height)));
           };
           var button = function button(key) {
-            var _this15$bottom;
-            var node = (_this15$bottom = _this15.bottom) == null ? void 0 : _this15$bottom.target(key);
+            var _this16$bottom;
+            var node = (_this16$bottom = _this16.bottom) == null ? void 0 : _this16$bottom.target(key);
             return node != null && node.activeInHierarchy ? pageCenter(node.getComponent(UITransform)) : [0, 0];
           };
           var pageTargets = function pageTargets(targets) {
-            return targets.map(function (_ref4) {
-              var id = _ref4.id,
-                node = _ref4.node;
+            return targets.map(function (_ref6) {
+              var id = _ref6.id,
+                node = _ref6.node;
               return {
                 id: id,
                 at: pageCenter(node.getComponent(UITransform))
@@ -7179,148 +7329,194 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
           };
           this.hooks = {
             state: function state() {
-              return JSON.parse(JSON.stringify(_this15.state));
+              return JSON.parse(JSON.stringify(_this16.state));
             },
             advance: function advance(seconds) {
               if (!Number.isFinite(seconds) || seconds < 0) return;
-              _this15.platform.advanceClock(seconds);
-              if (_this15.screen !== 'main' || _this15.hidden) return;
-              if (_this15.offline) {
-                _this15.refreshOfflineDay();
-                _this15.render();
-              } else _this15.step(_this15.currentTime());
+              _this16.platform.advanceClock(seconds);
+              if (_this16.screen !== 'main' || _this16.hidden) return;
+              if (_this16.offline) {
+                _this16.refreshOfflineDay();
+                _this16.render();
+              } else _this16.step(_this16.currentTime());
             },
             away: function away(seconds) {
-              if (_this15.screen !== 'main' || !Number.isFinite(seconds) || seconds < 0) return;
-              if (!_this15.offline && !_this15.hidden) _this15.step(_this15.currentTime());
-              _this15.save();
-              _this15.platform.advanceClock(seconds);
-              _this15.hidden = false;
-              _this15.resume();
+              if (_this16.screen !== 'main' || !Number.isFinite(seconds) || seconds < 0) return;
+              if (!_this16.offline && !_this16.hidden) _this16.step(_this16.currentTime());
+              _this16.save();
+              _this16.platform.advanceClock(seconds);
+              _this16.hidden = false;
+              _this16.resume();
             },
             addCoins: function addCoins(amount) {
-              if (_this15.screen !== 'main') return;
-              var balance = _this15.state.coins + amount;
+              if (_this16.screen !== 'main') return;
+              var balance = _this16.state.coins + amount;
               if (!Number.isSafeInteger(amount) || !Number.isSafeInteger(balance) || balance < 0) return;
-              _this15.state.coins = balance;
-              _this15.save();
-              _this15.render();
+              _this16.state.coins = balance;
+              _this16.save();
+              _this16.render();
             },
             buy: function buy(action) {
-              return _this15.purchase(action);
+              return _this16.purchase(action);
             },
             events: this.eventLog,
             reset: function reset() {
-              return _this15.reset();
+              return _this16.reset();
+            },
+            slots: function slots() {
+              return {
+                active: _this16.platform.activeSlot,
+                slots: _this16.platform.slots()
+              };
+            },
+            switchSlot: function switchSlot(slot) {
+              return _this16.changeSlot(slot, 'switch');
+            },
+            newSlot: function newSlot(slot) {
+              return _this16.changeSlot(slot, 'new');
+            },
+            deleteSlot: function deleteSlot(slot) {
+              return _this16.deleteSlot(slot);
+            },
+            renameInn: function renameInn(name) {
+              return _this16.renameInn(name);
             },
             start: function start() {
-              return _this15.startFromTitle();
+              return _this16.startFromTitle();
             },
             privacy: function privacy() {
-              return _this15.platform.privacy.accepted;
+              return _this16.platform.privacy.accepted;
             },
             labels: function labels() {
-              return _this15.node.getComponentsInChildren(Label).filter(function (label) {
+              return _this16.node.getComponentsInChildren(Label).filter(function (label) {
                 return label.enabledInHierarchy && label.string;
               }).map(function (label) {
                 return label.string;
               });
             },
             music: function music() {
-              return _this15.audio.debugMusic();
+              return _this16.audio.debugMusic();
             },
             seekMusic: function seekMusic(seconds) {
-              return _this15.audio.seekMusic(seconds);
+              return _this16.audio.seekMusic(seconds);
             },
             unlockAll: function unlockAll() {
-              if (_this15.screen !== 'main') return;
-              unlockAllFeatures(_this15.state);
-              _this15.save();
-              _this15.render();
+              if (_this16.screen !== 'main') return;
+              unlockAllFeatures(_this16.state);
+              _this16.save();
+              _this16.render();
             },
             goal: function goal() {
-              return goalView(_this15.state);
+              return goalView(_this16.state);
             },
             board: function board$1(kind) {
               if (kind === void 0) {
                 kind = 'dex';
               }
-              return board(_this15.state, kind);
+              return board(_this16.state, kind);
             },
             boardScores: function boardScores$1() {
-              return boardScores(_this15.state);
+              return boardScores(_this16.state);
             },
             discoverForTest: function discoverForTest(count) {
-              var _this15$state$discove;
-              if (_this15.screen !== 'main' || !Number.isSafeInteger(count) || count > YOKAI.length || count <= _this15.state.discovered.length) return;
+              var _this16$state$discove;
+              if (_this16.screen !== 'main' || !Number.isSafeInteger(count) || count > YOKAI.length || count <= _this16.state.discovered.length) return;
               var unseen = YOKAI.filter(function (guest) {
-                return !_this15.state.discovered.includes(guest.id);
+                return !_this16.state.discovered.includes(guest.id);
               });
-              (_this15$state$discove = _this15.state.discovered).push.apply(_this15$state$discove, unseen.slice(0, count - _this15.state.discovered.length).map(function (guest) {
+              (_this16$state$discove = _this16.state.discovered).push.apply(_this16$state$discove, unseen.slice(0, count - _this16.state.discovered.length).map(function (guest) {
                 return guest.id;
               }));
               var events = [];
-              settleBoard(_this15.state, events);
-              _this15.play(events);
-              _this15.save();
+              settleBoard(_this16.state, events);
+              _this16.play(events);
+              _this16.save();
             },
             claimGoal: function claimGoal() {
-              return _this15.claimCurrentGoal();
+              return _this16.claimCurrentGoal();
             },
-            nodes: function nodes() {
+            nodes: function nodes(withBounds) {
+              if (withBounds === void 0) {
+                withBounds = false;
+              }
               var found = [];
               var walk = function walk(node) {
                 var _node$parent$name, _node$parent;
                 if (!node.activeInHierarchy) return;
-                found.push({
+                var item = {
                   name: node.name,
                   parent: (_node$parent$name = (_node$parent = node.parent) == null ? void 0 : _node$parent.name) != null ? _node$parent$name : null
-                });
+                };
+                if (withBounds) {
+                  var label = node.getComponent(Label);
+                  if (label || node.getComponent(Button)) {
+                    var box = node.getComponent(UITransform);
+                    var x = -box.anchorX * box.width;
+                    var y = -box.anchorY * box.height;
+                    var _worldToPage = worldToPage(_this16.camera, box.convertToWorldSpaceAR(new Vec3(x, y))),
+                      left = _worldToPage[0],
+                      bottom = _worldToPage[1];
+                    var _worldToPage2 = worldToPage(_this16.camera, box.convertToWorldSpaceAR(new Vec3(x + box.width, y + box.height))),
+                      right = _worldToPage2[0],
+                      top = _worldToPage2[1];
+                    item.bounds = [left, top, right, bottom];
+                    item.text = label == null ? void 0 : label.string;
+                  }
+                }
+                found.push(item);
                 node.children.forEach(walk);
               };
-              walk(_this15.stage);
+              walk(_this16.stage);
               return found;
             },
             ui: function ui() {
-              var _this15$panels, _this15$counter$debug, _this15$counter, _this15$lobbyExtras, _this15$panels$name, _this15$panels2, _this15$offline$opene, _this15$offline, _this15$weather$visib, _this15$weather, _this15$landmarks$vis, _this15$landmarks, _this15$reportAt, _this15$lobby$lit, _this15$lobby;
-              var panel = (_this15$panels = _this15.panels) == null ? void 0 : _this15$panels.current;
-              var counter = (_this15$counter$debug = (_this15$counter = _this15.counter) == null ? void 0 : _this15$counter.debugState()) != null ? _this15$counter$debug : {
+              var _this16$panels, _this16$counter$debug, _this16$counter, _this16$layout$innNam, _this16$layout, _this16$panels$banner, _this16$panels2, _this16$lobbyExtras, _this16$panels$name, _this16$panels3, _this16$offline$opene, _this16$offline, _this16$weather$visib, _this16$weather, _this16$landmarks$vis, _this16$landmarks, _this16$reportAt, _this16$lobby$lit, _this16$lobby;
+              var panel = (_this16$panels = _this16.panels) == null ? void 0 : _this16$panels.current;
+              var field = (panel == null ? void 0 : panel.name) === 'rename' ? _this16.stage.getComponentsInChildren(EditBox).find(function (edit) {
+                return edit.enabledInHierarchy;
+              }) : undefined;
+              var counter = (_this16$counter$debug = (_this16$counter = _this16.counter) == null ? void 0 : _this16$counter.debugState()) != null ? _this16$counter$debug : {
                 currentSeat: 0,
                 dishId: null,
                 toppingId: null,
                 servingLocked: false
               };
               return _extends({
-                screen: _this15.screen,
+                screen: _this16.screen,
+                innName: innName(_this16.state),
+                slot: _this16.platform.activeSlot,
+                innNameInput: field ? pageCenter(field.node.getComponent(UITransform)) : null,
+                innNameSystemFont: (_this16$layout$innNam = (_this16$layout = _this16.layout) == null ? void 0 : _this16$layout.innNameSystemFont) != null ? _this16$layout$innNam : false,
+                bannerVisible: (_this16$panels$banner = (_this16$panels2 = _this16.panels) == null ? void 0 : _this16$panels2.bannerVisible) != null ? _this16$panels$banner : false,
                 build: button('build'),
                 staff: button('staff'),
                 kitchen: button('kitchen'),
                 dex: button('dex'),
                 boost: button('boost'),
-                bag: (_this15$lobbyExtras = _this15.lobbyExtras) != null && _this15$lobbyExtras.bag.activeInHierarchy ? pageCenter(_this15.lobbyExtras.bag.getComponent(UITransform)) : null,
-                panel: (_this15$panels$name = (_this15$panels2 = _this15.panels) == null ? void 0 : _this15$panels2.name) != null ? _this15$panels$name : 'none',
+                bag: (_this16$lobbyExtras = _this16.lobbyExtras) != null && _this16$lobbyExtras.bag.activeInHierarchy ? pageCenter(_this16.lobbyExtras.bag.getComponent(UITransform)) : null,
+                panel: (_this16$panels$name = (_this16$panels3 = _this16.panels) == null ? void 0 : _this16$panels3.name) != null ? _this16$panels$name : 'none',
                 board: (panel == null ? void 0 : panel.name) === 'board' ? {
                   kind: panel.kind,
                   source: panel.source
                 } : null,
-                leaves: _this15.screen === 'main' ? pageTargets(_this15.fx.leafTargets()) : [],
-                orders: _this15.screen === 'main' ? pageTargets(_this15.orders.targets()) : [],
-                weather: _this15.screen === 'main' ? currentWeather(_this15.state, (_this15$offline$opene = (_this15$offline = _this15.offline) == null ? void 0 : _this15$offline.openedAt) != null ? _this15$offline$opene : _this15.currentTime()) : null,
-                weatherEffects: (_this15$weather$visib = (_this15$weather = _this15.weather) == null ? void 0 : _this15$weather.visible) != null ? _this15$weather$visib : false,
-                landmarks: (_this15$landmarks$vis = (_this15$landmarks = _this15.landmarks) == null ? void 0 : _this15$landmarks.visible) != null ? _this15$landmarks$vis : [],
-                hidden: _this15.hidden,
-                rewardBusy: _this15.rewardBusy,
-                offline: !!_this15.offline,
-                reportAt: (_this15$reportAt = _this15.reportAt) != null ? _this15$reportAt : null,
-                counterOpen: _this15.counterOpen
+                leaves: _this16.screen === 'main' ? pageTargets(_this16.fx.leafTargets()) : [],
+                orders: _this16.screen === 'main' ? pageTargets(_this16.orders.targets()) : [],
+                weather: _this16.screen === 'main' ? currentWeather(_this16.state, (_this16$offline$opene = (_this16$offline = _this16.offline) == null ? void 0 : _this16$offline.openedAt) != null ? _this16$offline$opene : _this16.currentTime()) : null,
+                weatherEffects: (_this16$weather$visib = (_this16$weather = _this16.weather) == null ? void 0 : _this16$weather.visible) != null ? _this16$weather$visib : false,
+                landmarks: (_this16$landmarks$vis = (_this16$landmarks = _this16.landmarks) == null ? void 0 : _this16$landmarks.visible) != null ? _this16$landmarks$vis : [],
+                hidden: _this16.hidden,
+                rewardBusy: _this16.rewardBusy,
+                offline: !!_this16.offline,
+                reportAt: (_this16$reportAt = _this16.reportAt) != null ? _this16$reportAt : null,
+                counterOpen: _this16.counterOpen
               }, counter, {
-                actionBlocks: _this15.actionBlocks.map(function (entry) {
+                actionBlocks: _this16.actionBlocks.map(function (entry) {
                   return _extends({}, entry, {
                     guard: _extends({}, entry.guard)
                   });
                 }),
-                lanternsLit: (_this15$lobby$lit = (_this15$lobby = _this15.lobby) == null ? void 0 : _this15$lobby.lit) != null ? _this15$lobby$lit : false,
-                goalFocus: _this15.focusName
+                lanternsLit: (_this16$lobby$lit = (_this16$lobby = _this16.lobby) == null ? void 0 : _this16$lobby.lit) != null ? _this16$lobby$lit : false,
+                goalFocus: _this16.focusName
               });
             },
             buttons: function buttons() {
@@ -7330,11 +7526,13 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                 var button = node.getComponent(Button);
                 var box = node.getComponent(UITransform);
                 if (button && button.enabledInHierarchy && box) {
+                  var _node$parent$name2, _node$parent2;
                   var text = node.getComponentsInChildren(Label).map(function (label) {
                     return label.string;
                   }).filter(Boolean).join(' ');
                   found.push({
                     name: node.name,
+                    parent: (_node$parent$name2 = (_node$parent2 = node.parent) == null ? void 0 : _node$parent2.name) != null ? _node$parent$name2 : null,
                     text: text,
                     interactable: button.interactable,
                     at: pageCenter(box)
@@ -7342,7 +7540,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                 }
                 node.children.forEach(walk);
               };
-              walk(_this15.node);
+              walk(_this16.node);
               return found;
             }
           };
@@ -7353,59 +7551,124 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
             this.resetOnBoot = true;
             return;
           }
+          if (this.platform.clearSave()) this.replaceSession(false);
+        };
+        _proto.requestName = function requestName() {
+          var origin = this.panels.current;
+          if ((origin == null ? void 0 : origin.name) !== 'settings' && (origin == null ? void 0 : origin.name) !== 'board') return;
+          if (this.screen !== 'main') return;
+          this.pendingName = {
+            fresh: false,
+            origin: origin
+          };
+          if (this.state.service.active || this.reportAt !== undefined) this.closePanel();
+          this.showPendingName();
+        };
+        _proto.showPendingName = function showPendingName() {
+          if (!this.pendingName && !this.pendingRenameHint) return;
+          if (!this.canPlay() || this.counterOpen || this.state.service.active || this.reportAt !== undefined) return;
+          var current = this.panels.current;
+          var pending = this.pendingName;
+          if (pending && (!current || current === pending.origin)) {
+            this.pendingName = undefined;
+            if (!current && pending.origin) this.panels.open(pending.origin);
+            this.openPanel({
+              name: 'rename',
+              fresh: pending.fresh
+            });
+          } else if (this.pendingRenameHint && !current) {
+            this.pendingRenameHint = false;
+            this.panels.announceText('可以在名宿榜或设置里给客栈改名了');
+            this.platform.storage.set(RENAME_HINT_KEY, 'true');
+          }
+        };
+        _proto.renameInn = function renameInn(raw) {
+          if (this.screen === 'loading') throw new Error('客栈还在开门');
+          var previous = this.state.innName;
+          var result = setInnName(this.state, raw);
+          if (result.ok) {
+            var _this$panels6, _this$panels7, _this$panels8;
+            if (!this.save()) {
+              if (previous === undefined) delete this.state.innName;else this.state.innName = previous;
+              throw new Error('名字没存好，请再试一次');
+            }
+            this.pendingName = undefined;
+            this.pendingRenameHint = false;
+            this.hasSave = true;
+            if (this.screen === 'title') this.createTitle();
+            if (((_this$panels6 = this.panels) == null ? void 0 : _this$panels6.name) === 'slots') this.openSlots();else if (((_this$panels7 = this.panels) == null ? void 0 : _this$panels7.name) === 'rename') this.closePanel();else this.render();
+            (_this$panels8 = this.panels) == null || _this$panels8.announceName('客栈改名为【' + result.name + '】');
+          }
+          return result;
+        };
+        _proto.openSlots = function openSlots() {
+          if (!this.canPlay()) return;
+          this.openPanel({
+            name: 'slots',
+            slots: this.platform.slots()
+          });
+        };
+        _proto.deleteSlot = function deleteSlot(slot) {
+          var _this$panels9, _this$panels10;
+          if (!this.platform.deleteSlot(slot)) return false;
+          if (((_this$panels9 = this.panels) == null ? void 0 : _this$panels9.name) === 'slotConfirm') this.panels.close();
+          if (((_this$panels10 = this.panels) == null ? void 0 : _this$panels10.name) === 'slots') this.openSlots();
+          return true;
+        };
+        _proto.changeSlot = function changeSlot(slot, action) {
+          if (this.screen !== 'main' || this.platform.activeSlot === slot) return false;
+          var target = this.platform.slots().find(function (item) {
+            return item.slot === slot;
+          });
+          if (!target || (action === 'new' ? !!target.summary : !target.summary)) return false;
+          if (!this.save() || !this.platform.selectSlot(slot)) return false;
+          // 损坏位交给正常读档流程报损并新开，健康存档不可被「新开」覆盖。
+          this.replaceSession(true);
+          return true;
+        };
+        _proto.replaceSession = function replaceSession(promptForName) {
           this.session++;
-          this.closeSocialBoard();
-          this.groupTicket = undefined;
-          this.loadEvents.length = 0;
-          this.repairedOnLoad = false;
-          this.platform.clearSave();
-          this.platform.resetClock();
           this.platform.cancelRewardedAd();
+          this.platform.resetBoard();
+          this.boardRequest = undefined;
+          this.activeSocialBoard = undefined;
+          this.groupTicket = undefined;
           this.rewardBusy = false;
           this.offlineAdUnavailable = false;
-          this.viewedDiscoveries = 0;
-          this.viewedKeepsakes = 0;
-          this.actionBlocks.length = 0;
-          this.counterRecovery = undefined;
-          if (this.screen === 'title' || this.screen === 'opening') {
-            this.hasSave = false;
-            this.damagedSave = false;
-            this.enterMain();
-            return;
-          }
-          this.state = this.platform.fresh();
-          this.setCurrentDay();
-          this.goals.reset();
-          this.focus = undefined;
-          this.pendingReveals.length = 0;
-          for (var _iterator4 = _createForOfIteratorHelperLoose(this.reveals.keys()), _step4; !(_step4 = _iterator4()).done;) {
-            var feature = _step4.value;
-            var target = this.featureTarget(feature);
-            Tween.stopAllByTarget(target);
-            target.setScale(1, 1, 1);
-          }
-          this.reveals.clear();
-          this.trackActivity();
-          this.panels.reset();
-          this.onlineSince = this.state.nowSec;
-          this.lastSave = this.state.nowSec;
+          this.feedbackUnavailable = false;
           this.pendingOnlineReward = undefined;
-          this.eventLog.length = 0;
-          this.lobby.clear();
-          this.lobbyExtras.clear();
-          this.fx.clear();
-          this.orders.clear();
           this.counterOpen = false;
           this.reportAt = undefined;
-          this.counter.reset();
-          this.save();
-          this.render();
+          this.counterRecovery = undefined;
+          this.focus = undefined;
+          this.notice = undefined;
+          this.pendingName = undefined;
+          this.pendingRenameHint = false;
+          this.focusName = null;
+          this.pendingReveals.length = 0;
+          this.eventLog.length = 0;
+          this.actionBlocks.length = 0;
+          this.reveals.clear();
+          this.animationTime = 0;
+          this.audio.clearEffects();
+          // 整棵营业界面随档换代，吧台、飘字、客人和按钮动画都只持有旧节点。
+          var index = this.main.getSiblingIndex();
+          this.main.walk(function (node) {
+            return Tween.stopAllByTarget(node);
+          });
+          this.main.active = false;
+          this.main.destroy();
+          this.buildMain(this.layout, this.assets);
+          this.main.setSiblingIndex(index);
+          this.loadSlot();
+          this.resize();
+          this.enterMain(promptForName);
         };
         _createClass(GameRoot, [{
           key: "offline",
           get: function get() {
-            var _this$panels6;
-            var pending = (_this$panels6 = this.panels) == null ? void 0 : _this$panels6.pendingDialog;
+            var _this$panels11;
+            var pending = (_this$panels11 = this.panels) == null ? void 0 : _this$panels11.pendingDialog;
             return (pending == null ? void 0 : pending.name) === 'offline' ? pending.quote : undefined;
           }
         }]);
@@ -7415,7 +7678,183 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
   };
 });
 
-System.register("chunks:///_virtual/goals.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './bags.ts', './bonds2.ts', './dishes.ts', './goals2.ts', './staff2.ts', './economy.ts', './popularity.ts', './state.ts'], function (exports) {
+System.register("chunks:///_virtual/goals.ts", [], function (exports) {
+  return {
+    execute: function () {
+      // 自动同步自 core/src，请改 core/src 后运行 node scripts/sync_core.mjs
+      var FEATURES = exports('FEATURES', ['service', 'bags', 'staff', 'weather', 'daily', 'featured', 'boost', 'keepsakes', 'landmarks', 'board']);
+      var OPENING_LINES = exports('OPENING_LINES', ['荒废的妖怪客栈，今晚重新点灯。', '招待夜行的妖怪，点亮街上的地标。', '把这儿办成最热闹的妖怪名宿！']);
+      var GOALS = exports('GOALS', [{
+        id: 'ring_guest',
+        text: '摇铃招来一位客人',
+        target: 1,
+        reward: {
+          coins: 80
+        },
+        focus: '招客铃'
+      }, {
+        id: 'serve_order',
+        text: '给住客上一道菜',
+        target: 1,
+        reward: {
+          coins: 160
+        },
+        focus: '全部上菜'
+      }, {
+        id: 'collect_fee',
+        text: '收下第一笔房费',
+        target: 1,
+        reward: {
+          coins: 180
+        },
+        focus: '客房'
+      }, {
+        id: 'third_room',
+        text: '加盖第三间客房',
+        target: 3,
+        reward: {
+          coins: 180
+        },
+        focus: '加盖客房'
+      }, {
+        id: 'cucumber_roll',
+        text: '解锁黄瓜卷招来河童',
+        target: 1,
+        reward: {
+          tickets: 1
+        },
+        focus: '料理',
+        unlocks: ['service']
+      }, {
+        id: 'close_service',
+        text: '完成第一场深夜开席',
+        target: 1,
+        reward: {
+          coins: 400
+        },
+        focus: '开席',
+        unlocks: ['bags', 'staff']
+      }, {
+        id: 'open_bag',
+        text: '拆开一个礼袋',
+        target: 1,
+        reward: {
+          coins: 250
+        },
+        focus: '礼袋'
+      }, {
+        id: 'hire_waiter',
+        text: '雇佣跑堂猫又',
+        target: 1,
+        reward: {
+          popularity: 3
+        },
+        focus: '伙计'
+      }, {
+        id: 'dex_5',
+        text: '图鉴收录五只妖怪',
+        target: 5,
+        reward: {
+          coins: 600
+        },
+        focus: '图鉴'
+      }, {
+        id: 'inn_2',
+        text: '客栈升到二级',
+        target: 2,
+        reward: {
+          bags: 1
+        },
+        focus: '客栈等级',
+        unlocks: ['weather', 'daily', 'featured', 'boost']
+      }, {
+        id: 'room_3',
+        text: '把任意客房升到三级',
+        target: 3,
+        reward: {
+          coins: 1000
+        },
+        focus: '客房'
+      }, {
+        id: 'excellent_5',
+        text: '开席累计点亮五次绝赞',
+        target: 5,
+        reward: {
+          tickets: 1
+        },
+        focus: '开席'
+      }, {
+        id: 'dex_10',
+        text: '图鉴收录十只妖怪',
+        target: 10,
+        reward: {
+          bags: 1
+        },
+        focus: '图鉴'
+      }, {
+        id: 'bond_2',
+        text: '让一位熟客升到二级',
+        target: 2,
+        reward: {
+          coins: 3000
+        },
+        focus: '图鉴'
+      }, {
+        id: 'inn_4',
+        text: '客栈升到四级',
+        target: 4,
+        reward: {
+          bags: 1
+        },
+        focus: '客栈等级'
+      }, {
+        id: 'staff_2',
+        text: '雇齐两位伙计',
+        target: 2,
+        reward: {
+          coins: 10000
+        },
+        focus: '伙计'
+      }, {
+        id: 'display_keepsake',
+        text: '在展示位摆上一件信物',
+        target: 1,
+        reward: {
+          bags: 1
+        },
+        focus: '展示位',
+        unlocks: ['keepsakes']
+      }, {
+        id: 'dex_15',
+        text: '图鉴收录十五只妖怪',
+        target: 15,
+        reward: {
+          popularity: 6
+        },
+        focus: '图鉴'
+      }, {
+        id: 'build_landmark',
+        text: '盖满客房后建第一座地标',
+        target: 1,
+        reward: {
+          bags: 2
+        },
+        focus: '地标',
+        unlocks: ['landmarks']
+      }, {
+        id: 'dex_20',
+        text: '图鉴收齐二十只妖怪',
+        target: 20,
+        reward: {
+          tickets: 2
+        },
+        focus: '图鉴'
+      }]);
+    }
+  };
+});
+
+System.register("chunks:///_virtual/goals2.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './bags.ts', './bonds2.ts', './dishes.ts', './goals.ts', './staff2.ts', './economy.ts', './popularity.ts', './state.ts'], function (exports) {
   var _extends, _createForOfIteratorHelperLoose, LEVELS, BAGS, BOND_LEVELS, DISHES, GOALS, FEATURES, STAFF_IDS, credit, eligible, species, grantTickets, addPopularity, inn;
   return {
     setters: [function (module) {
@@ -7758,182 +8197,6 @@ System.register("chunks:///_virtual/goals.ts", ['./rollupPluginModLoBabelHelpers
         if (guest.rarity === 'legendary') return arrival + "\u3002\u4F20\u8BF4\u5996\u602A\uFF0C\u6781\u5C11\u6765\u8BBF\u3002";
         return guest.rarity === 'common' ? arrival : arrival + "\u3002\u7A00\u6709\uFF0C\u5076\u5C14\u624D\u6765\u3002";
       }
-    }
-  };
-});
-
-System.register("chunks:///_virtual/goals2.ts", [], function (exports) {
-  return {
-    execute: function () {
-      // 自动同步自 core/src，请改 core/src 后运行 node scripts/sync_core.mjs
-      var FEATURES = exports('FEATURES', ['service', 'bags', 'staff', 'weather', 'daily', 'featured', 'boost', 'keepsakes', 'landmarks', 'board']);
-      var OPENING_LINES = exports('OPENING_LINES', ['荒废的妖怪客栈，今晚重新点灯。', '招待夜行的妖怪，点亮街上的地标。', '把这儿办成最热闹的妖怪名宿！']);
-      var GOALS = exports('GOALS', [{
-        id: 'ring_guest',
-        text: '摇铃招来一位客人',
-        target: 1,
-        reward: {
-          coins: 80
-        },
-        focus: '招客铃'
-      }, {
-        id: 'serve_order',
-        text: '给住客上一道菜',
-        target: 1,
-        reward: {
-          coins: 160
-        },
-        focus: '全部上菜'
-      }, {
-        id: 'collect_fee',
-        text: '收下第一笔房费',
-        target: 1,
-        reward: {
-          coins: 180
-        },
-        focus: '客房'
-      }, {
-        id: 'third_room',
-        text: '加盖第三间客房',
-        target: 3,
-        reward: {
-          coins: 180
-        },
-        focus: '加盖客房'
-      }, {
-        id: 'cucumber_roll',
-        text: '解锁黄瓜卷招来河童',
-        target: 1,
-        reward: {
-          tickets: 1
-        },
-        focus: '料理',
-        unlocks: ['service']
-      }, {
-        id: 'close_service',
-        text: '完成第一场深夜开席',
-        target: 1,
-        reward: {
-          coins: 400
-        },
-        focus: '开席',
-        unlocks: ['bags', 'staff']
-      }, {
-        id: 'open_bag',
-        text: '拆开一个礼袋',
-        target: 1,
-        reward: {
-          coins: 250
-        },
-        focus: '礼袋'
-      }, {
-        id: 'hire_waiter',
-        text: '雇佣跑堂猫又',
-        target: 1,
-        reward: {
-          popularity: 3
-        },
-        focus: '伙计'
-      }, {
-        id: 'dex_5',
-        text: '图鉴收录五只妖怪',
-        target: 5,
-        reward: {
-          coins: 600
-        },
-        focus: '图鉴'
-      }, {
-        id: 'inn_2',
-        text: '客栈升到二级',
-        target: 2,
-        reward: {
-          bags: 1
-        },
-        focus: '客栈等级',
-        unlocks: ['weather', 'daily', 'featured', 'boost']
-      }, {
-        id: 'room_3',
-        text: '把任意客房升到三级',
-        target: 3,
-        reward: {
-          coins: 1000
-        },
-        focus: '客房'
-      }, {
-        id: 'excellent_5',
-        text: '开席累计点亮五次绝赞',
-        target: 5,
-        reward: {
-          tickets: 1
-        },
-        focus: '开席'
-      }, {
-        id: 'dex_10',
-        text: '图鉴收录十只妖怪',
-        target: 10,
-        reward: {
-          bags: 1
-        },
-        focus: '图鉴'
-      }, {
-        id: 'bond_2',
-        text: '让一位熟客升到二级',
-        target: 2,
-        reward: {
-          coins: 3000
-        },
-        focus: '图鉴'
-      }, {
-        id: 'inn_4',
-        text: '客栈升到四级',
-        target: 4,
-        reward: {
-          bags: 1
-        },
-        focus: '客栈等级'
-      }, {
-        id: 'staff_2',
-        text: '雇齐两位伙计',
-        target: 2,
-        reward: {
-          coins: 10000
-        },
-        focus: '伙计'
-      }, {
-        id: 'display_keepsake',
-        text: '在展示位摆上一件信物',
-        target: 1,
-        reward: {
-          bags: 1
-        },
-        focus: '展示位',
-        unlocks: ['keepsakes']
-      }, {
-        id: 'dex_15',
-        text: '图鉴收录十五只妖怪',
-        target: 15,
-        reward: {
-          popularity: 6
-        },
-        focus: '图鉴'
-      }, {
-        id: 'build_landmark',
-        text: '盖满客房后建第一座地标',
-        target: 1,
-        reward: {
-          bags: 2
-        },
-        focus: '地标',
-        unlocks: ['landmarks']
-      }, {
-        id: 'dex_20',
-        text: '图鉴收齐二十只妖怪',
-        target: 20,
-        reward: {
-          tickets: 2
-        },
-        focus: '图鉴'
-      }]);
     }
   };
 });
@@ -8295,7 +8558,7 @@ System.register("chunks:///_virtual/guests.ts", ['./rollupPluginModLoBabelHelper
   };
 });
 
-System.register("chunks:///_virtual/index.ts", ['./balance.ts', './board.ts', './rivals.ts', './ads2.ts', './ads.ts', './bags.ts', './bonds2.ts', './daily2.ts', './daily.ts', './dishes.ts', './flavors.ts', './keepsakes.ts', './landmarks.ts', './staff2.ts', './weather2.ts', './weather.ts', './yokai.ts', './economy.ts', './game.ts', './service.ts', './bags2.ts', './keepsakes2.ts', './modifiers.ts', './shop.ts', './save.ts', './state.ts', './goals2.ts', './goals.ts', './counter-text.ts', './ad-usage.ts'], function (exports) {
+System.register("chunks:///_virtual/index.ts", ['./balance.ts', './board.ts', './rivals.ts', './ads2.ts', './ads.ts', './bags.ts', './bonds2.ts', './daily2.ts', './daily.ts', './dishes.ts', './flavors.ts', './keepsakes.ts', './landmarks.ts', './staff2.ts', './weather2.ts', './weather.ts', './yokai.ts', './economy.ts', './game.ts', './service.ts', './bags2.ts', './keepsakes2.ts', './modifiers.ts', './shop.ts', './save.ts', './state.ts', './goals.ts', './goals2.ts', './counter-text.ts', './ad-usage.ts'], function (exports) {
   return {
     setters: [function (module) {
       var _setter = {};
@@ -8415,12 +8678,17 @@ System.register("chunks:///_virtual/index.ts", ['./balance.ts', './board.ts', '.
     }, function (module) {
       var _setter = {};
       _setter.deserialize = module.deserialize;
+      _setter.saveSummary = module.saveSummary;
       _setter.serialize = module.serialize;
       exports(_setter);
     }, function (module) {
       var _setter = {};
+      _setter.DEFAULT_INN_NAME = module.DEFAULT_INN_NAME;
       _setter.inn = module.inn;
+      _setter.innName = module.innName;
       _setter.newState = module.newState;
+      _setter.normalizeInnName = module.normalizeInnName;
+      _setter.setInnName = module.setInnName;
       exports(_setter);
     }, function (module) {
       var _setter = {};
@@ -8448,7 +8716,225 @@ System.register("chunks:///_virtual/index.ts", ['./balance.ts', './board.ts', '.
   };
 });
 
-System.register("chunks:///_virtual/Keepsake.ts", ['./modifiers.ts', './keepsakes.ts', './goals.ts', './art.ts', './layout.ts'], function (exports) {
+System.register("chunks:///_virtual/InnPanels.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './config.ts', './layout.ts'], function (exports) {
+  var _createForOfIteratorHelperLoose, UITransform, EditBox, Label, PX, layer, panel, WOOD, C, place, RED, color;
+  return {
+    setters: [function (module) {
+      _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
+    }, function (module) {
+      UITransform = module.UITransform;
+      EditBox = module.EditBox;
+      Label = module.Label;
+    }, function (module) {
+      PX = module.PX;
+    }, function (module) {
+      layer = module.layer;
+      panel = module.panel;
+      WOOD = module.WOOD;
+      C = module.C;
+      place = module.place;
+      RED = module.RED;
+      color = module.color;
+    }],
+    execute: function () {
+      exports({
+        renameDialog: renameDialog,
+        slotConfirmation: slotConfirmation,
+        slotPanel: slotPanel
+      });
+      function renameDialog(parent, layout, initial, fresh, submit, close) {
+        var root = layer(parent, '起名框');
+        panel(root, '起名底板', {
+          x: 12,
+          y: 115,
+          w: 192,
+          h: 139
+        }, WOOD);
+        layout.label(root, fresh ? '给客栈起个名字' : '客栈改名', 108, 132, {
+          align: 'center',
+          ink: C.gold
+        });
+        panel(root, '输入底板', {
+          x: 27,
+          y: 151,
+          w: 162,
+          h: 31
+        });
+        var field = layer(root, '客栈名输入框');
+        field.active = false;
+        place(field, 108, 166);
+        var box = field.addComponent(UITransform);
+        box.setContentSize(150 * PX, 25 * PX);
+        var edit = field.addComponent(EditBox);
+        edit.inputFlag = EditBox.InputFlag.DEFAULT;
+        edit.maxLength = 16;
+        var inputLabel = function inputLabel(name, ink) {
+          var label = layer(field, name).addComponent(Label);
+          label.useSystemFont = true;
+          label.fontFamily = 'sans-serif';
+          label.fontSize = 12 * PX;
+          label.lineHeight = 15 * PX;
+          label.color = color(ink);
+          label.overflow = Label.Overflow.CLAMP;
+          label.verticalAlign = Label.VerticalAlign.CENTER;
+          label.horizontalAlign = Label.HorizontalAlign.LEFT;
+          label.node.getComponent(UITransform).setAnchorPoint(0, 1);
+          return label;
+        };
+        edit.textLabel = inputLabel('输入文字', C.cream);
+        edit.placeholderLabel = inputLabel('占位文字', C.dim);
+        edit.inputMode = EditBox.InputMode.SINGLE_LINE;
+        edit.placeholder = '最多 8 个字';
+        edit.string = initial;
+        field.active = true;
+        var error = layout.label(root, '', 108, 198, {
+          size: 9,
+          align: 'center',
+          ink: C.gold
+        });
+        var cancel = fresh ? '先不起名' : '取消';
+        layout.button(root, cancel, {
+          x: 28,
+          y: 215,
+          w: 74,
+          h: 26
+        }, cancel, close);
+        layout.button(root, '确定', {
+          x: 114,
+          y: 215,
+          w: 74,
+          h: 26
+        }, '确定', function () {
+          try {
+            var result = submit(edit.string);
+            if (!result.ok) error.string = result.message;
+          } catch (failure) {
+            error.string = failure instanceof Error ? failure.message : '名字没存好，请再试一次';
+          }
+        }, RED);
+      }
+      function lastSeen(seconds) {
+        if (!seconds) return '暂无记录';
+        var at = new Date(seconds * 1000);
+        var pad = function pad(n) {
+          return String(n).padStart(2, '0');
+        };
+        return at.getMonth() + 1 + '月' + at.getDate() + '日 ' + pad(at.getHours()) + ':' + pad(at.getMinutes());
+      }
+      function slotPanel(parent, layout, slots, active, ask) {
+        var root = layer(parent, '存档面板');
+        var _loop = function _loop() {
+          var slot = _step.value;
+          var y = 36 + (slot.slot - 1) * 97;
+          var row = layer(root, '存档位' + slot.slot);
+          panel(row, '存档底板', {
+            x: 10,
+            y: y,
+            w: 196,
+            h: 92
+          }, WOOD);
+          layout.label(row, '存档 ' + slot.slot, 18, y + 13, {
+            size: 11,
+            ink: C.gold
+          });
+          if (slot.slot === active) layout.label(row, '当前', 197, y + 13, {
+            align: 'right',
+            size: 10,
+            ink: C.gold
+          });
+          if (slot.summary) {
+            var _slot$summary = slot.summary,
+              _name = _slot$summary.name,
+              title = _slot$summary.title,
+              level = _slot$summary.level,
+              discovered = _slot$summary.discovered,
+              at = _slot$summary.lastSeen;
+            layout.userLabel(row, _name, 18, y + 33, 113, {
+              size: 12
+            });
+            layout.label(row, title + '  Lv.' + level, 18, y + 49, {
+              size: 9
+            });
+            layout.label(row, '图鉴 ' + discovered + ' 只', 18, y + 63, {
+              size: 9
+            });
+            layout.label(row, '上次营业 ' + lastSeen(at), 18, y + 79, {
+              size: 9
+            });
+          } else {
+            layout.label(row, slot.empty ? '空存档' : '存档损坏', 18, y + 43, {
+              size: 11
+            });
+          }
+          if (slot.slot === active) return 1; // continue
+          var action = slot.summary ? 'switch' : 'new';
+          var caption = slot.summary ? '切换存档' : '新开存档';
+          layout.button(row, caption, {
+            x: 137,
+            y: y + 20,
+            w: 60,
+            h: 23
+          }, caption, function () {
+            return ask(action, slot);
+          }, WOOD, undefined, 10);
+          if (!slot.empty) layout.button(row, '删除存档', {
+            x: 137,
+            y: y + 47,
+            w: 60,
+            h: 23
+          }, '删除存档', function () {
+            return ask('delete', slot);
+          }, WOOD, undefined, 10);
+        };
+        for (var _iterator = _createForOfIteratorHelperLoose(slots), _step; !(_step = _iterator()).done;) {
+          if (_loop()) continue;
+        }
+      }
+      function slotConfirmation(parent, layout, action, slot, close, confirm) {
+        var deleting = action === 'delete';
+        var root = layer(parent, deleting ? '删除存档确认' : '切换存档确认');
+        panel(root, '确认底板', {
+          x: 10,
+          y: 127,
+          w: 196,
+          h: 111
+        }, WOOD);
+        var target = '存档 ' + slot.slot;
+        if (action === 'new') {
+          layout.label(root, '在' + target + '新开一家客栈？', 108, 161, {
+            align: 'center'
+          });
+        } else {
+          var _slot$summary$name, _slot$summary2;
+          var message = (deleting ? '删除' : '切换到') + target + '【' + ((_slot$summary$name = (_slot$summary2 = slot.summary) == null ? void 0 : _slot$summary2.name) != null ? _slot$summary$name : '存档损坏') + '】？';
+          layout.userLabel(root, message, 108, 151, 182, {
+            size: 11,
+            align: 'center'
+          });
+          layout.label(root, deleting ? '删除后无法恢复' : '当前进度已自动保存', 108, 177, {
+            align: 'center',
+            size: 11
+          });
+        }
+        var caption = deleting ? '确认删除' : action === 'new' ? '确认新开' : '确认切换';
+        layout.button(root, '取消', {
+          x: 26,
+          y: 198,
+          w: 76,
+          h: 26
+        }, '取消', close);
+        layout.button(root, caption, {
+          x: 114,
+          y: 198,
+          w: 76,
+          h: 26
+        }, caption, confirm, RED);
+      }
+    }
+  };
+});
+
+System.register("chunks:///_virtual/Keepsake.ts", ['./modifiers.ts', './keepsakes.ts', './goals2.ts', './art.ts', './layout.ts'], function (exports) {
   var formatMul, KEEPSAKES, RARITY, YOKAI_BY_ID, KEEPSAKE_ART, sprite, place, panel, C;
   return {
     setters: [function (module) {
@@ -8515,7 +9001,7 @@ System.register("chunks:///_virtual/Keepsake.ts", ['./modifiers.ts', './keepsake
   };
 });
 
-System.register("chunks:///_virtual/KeepsakePanel.ts", ['./keepsakes.ts', './goals.ts', './layout.ts', './Keepsake.ts'], function (exports) {
+System.register("chunks:///_virtual/KeepsakePanel.ts", ['./keepsakes.ts', './goals2.ts', './layout.ts', './Keepsake.ts'], function (exports) {
   var KEEPSAKES, C, scrollArea, RED, WOOD, keepsakeIcon, keepsakeEffect;
   return {
     setters: [function (module) {
@@ -8751,7 +9237,7 @@ System.register("chunks:///_virtual/keepsakes.ts", [], function (exports) {
   };
 });
 
-System.register("chunks:///_virtual/keepsakes2.ts", ['./keepsakes.ts', './goals.ts'], function (exports) {
+System.register("chunks:///_virtual/keepsakes2.ts", ['./keepsakes.ts', './goals2.ts'], function (exports) {
   var KEEPSAKE_SLOTS, unlocked, activeGoal;
   return {
     setters: [function (module) {
@@ -8795,7 +9281,7 @@ System.register("chunks:///_virtual/keepsakes2.ts", ['./keepsakes.ts', './goals.
   };
 });
 
-System.register("chunks:///_virtual/KitchenPanel.ts", ['./yokai.ts', './goals.ts', './dishes.ts', './layout.ts'], function (exports) {
+System.register("chunks:///_virtual/KitchenPanel.ts", ['./yokai.ts', './goals2.ts', './dishes.ts', './layout.ts'], function (exports) {
   var YOKAI, unlocked, DISHES, panel, PANEL, LOCKED, C, coins, RED, WOOD;
   return {
     setters: [function (module) {
@@ -8946,7 +9432,7 @@ System.register("chunks:///_virtual/landmarks.ts", [], function (exports) {
 });
 
 System.register("chunks:///_virtual/layout.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './config.ts'], function (exports) {
-  var _createForOfIteratorHelperLoose, Color, view, sys, Vec3, Node, UITransform, Mask, ScrollView, Graphics, BlockInputEvents, Sprite, Button, Label, screen, game, HEIGHT, WIDTH, PX;
+  var _createForOfIteratorHelperLoose, Color, view, sys, Vec3, Node, UITransform, Mask, ScrollView, Graphics, BlockInputEvents, Sprite, Button, Label, BitmapFont, screen, game, HEIGHT, WIDTH, PX;
   return {
     setters: [function (module) {
       _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
@@ -8964,6 +9450,7 @@ System.register("chunks:///_virtual/layout.ts", ['./rollupPluginModLoBabelHelper
       Sprite = module.Sprite;
       Button = module.Button;
       Label = module.Label;
+      BitmapFont = module.BitmapFont;
       screen = module.screen;
       game = module.game;
     }, function (module) {
@@ -9185,6 +9672,7 @@ System.register("chunks:///_virtual/layout.ts", ['./rollupPluginModLoBabelHelper
       }
       var Layout = exports('Layout', /*#__PURE__*/function () {
         function Layout(font, clickSound) {
+          this.innNameSystemFont = false;
           this.font = font;
           this.clickSound = clickSound;
         }
@@ -9234,6 +9722,28 @@ System.register("chunks:///_virtual/layout.ts", ['./rollupPluginModLoBabelHelper
           }
           label.string = text;
           return label;
+        };
+        _proto.userLabel = function userLabel(parent, text, x, y, width, style) {
+          if (style === void 0) {
+            style = {};
+          }
+          var label = this.label(parent, '', x, y, style);
+          this.setUserText(label, text, width);
+          return label;
+        };
+        _proto.setUserText = function setUserText(label, text, width) {
+          var _font$fntConfig;
+          var font = this.font;
+          var glyphs = font instanceof BitmapFont ? (_font$fntConfig = font.fntConfig) == null ? void 0 : _font$fntConfig.fontDefDictionary : undefined;
+          var missing = font instanceof BitmapFont && Array.from(text).some(function (_char) {
+            return !(glyphs != null && glyphs[_char.codePointAt(0)]);
+          });
+          if (missing || !font) label.useSystemFont = true;else label.font = font;
+          this.innNameSystemFont = label.useSystemFont;
+          label.overflow = Label.Overflow.SHRINK;
+          label.enableWrapText = false;
+          label.node.getComponent(UITransform).setContentSize(width * PX, Math.ceil(label.lineHeight * 1.5));
+          label.string = text;
         };
         _proto.button = function button(parent, name, box, text, action, theme, icon, captionSize) {
           if (theme === void 0) {
@@ -9387,7 +9897,7 @@ System.register("chunks:///_virtual/layout.ts", ['./rollupPluginModLoBabelHelper
   };
 });
 
-System.register("chunks:///_virtual/LobbyExtras.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './goals.ts', './dishes.ts', './art.ts', './config.ts', './layout.ts', './Keepsake.ts'], function (exports) {
+System.register("chunks:///_virtual/LobbyExtras.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './goals2.ts', './dishes.ts', './art.ts', './config.ts', './layout.ts', './Keepsake.ts'], function (exports) {
   var _createClass, Button, UIOpacity, Graphics, UITransform, unlocked, goalView, DISHES, YOKAI_BY_ID, PX, HEIGHT, WIDTH, rect, C, coins, layer, place, drawAt, panel, WOOD, keepsakeIcon;
   return {
     setters: [function (module) {
@@ -9620,8 +10130,8 @@ System.register("chunks:///_virtual/LobbyExtras.ts", ['./rollupPluginModLoBabelH
   };
 });
 
-System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './art.ts', './assets.ts', './config.ts', './staff2.ts', './state.ts', './goals.ts', './layout.ts', './Portrait.ts', './RoomsView.ts'], function (exports) {
-  var _createForOfIteratorHelperLoose, _createClass, Tween, tween, UITransform, Sprite, Graphics, YOKAI_BY_ID, STAFF_ART, lobbyFrame, PX, STAFF_IDS, STAFF, inn, color, place, point, layer, sprite, drawAt, rect, C, portrait, footSprite, roomBox;
+System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './art.ts', './assets.ts', './config.ts', './staff2.ts', './state.ts', './goals2.ts', './layout.ts', './Portrait.ts', './RoomsView.ts'], function (exports) {
+  var _createForOfIteratorHelperLoose, _createClass, Tween, tween, UITransform, Sprite, Node, Graphics, YOKAI_BY_ID, STAFF_ART, lobbyFrame, PX, STAFF_IDS, STAFF, inn, color, place, point, layer, sprite, drawAt, rect, C, portrait, footSprite, roomBox;
   return {
     setters: [function (module) {
       _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
@@ -9631,6 +10141,7 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
       tween = module.tween;
       UITransform = module.UITransform;
       Sprite = module.Sprite;
+      Node = module.Node;
       Graphics = module.Graphics;
     }, function (module) {
       YOKAI_BY_ID = module.YOKAI_BY_ID;
@@ -9674,6 +10185,7 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
       };
       var LobbyView = exports('LobbyView', /*#__PURE__*/function () {
         function LobbyView(background, motion, layout, assets) {
+          var _this = this;
           this.backdropDetails = void 0;
           this.scenery = void 0;
           this.lights = void 0;
@@ -9691,6 +10203,10 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
           scenery.getComponent(UITransform).setAnchorPoint(0.5, 0);
           place(scenery, 108, 196);
           this.scenery = scenery.getComponent(Sprite);
+          scenery.once(Node.EventType.NODE_DESTROYED, function () {
+            var _this$scenery$spriteF;
+            return (_this$scenery$spriteF = _this.scenery.spriteFrame) == null ? void 0 : _this$scenery$spriteF.destroy();
+          });
           this.backdropDetails = layer(background, '天象与客栈地标');
           var lights = drawAt(background, '灯火通明灯光', 0, 0);
           for (var _i = 0, _arr = [[67, 72, 7], [170, 72, 7], [29, 102, 4], [46, 102, 4], [63, 102, 4], [80, 102, 4], [97, 102, 4]]; _i < _arr.length; _i++) {
@@ -9753,7 +10269,7 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
           return ((_this$transfers$get = this.transfers.get(index)) == null ? void 0 : _this$transfers$get.guest) === guest;
         };
         _proto.sync = function sync(state, events, animationTime, visibleRooms) {
-          var _this = this;
+          var _this2 = this;
           var shop = inn(state);
           var previous = this.roomGuests;
           for (var _iterator2 = _createForOfIteratorHelperLoose(this.transfers), _step2; !(_step2 = _iterator2()).done;) {
@@ -9775,15 +10291,15 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
             if (age > RECENT_SECONDS * 2) return;
             // 核心按队列先后分房。用队首的现有立绘做转场，瞬间入住的客人从门口出现。
             var fromLobby = ((_waiting$ = waiting[0]) == null ? void 0 : _waiting$.id) === guest.yokaiId ? waiting.shift() : undefined;
-            _this.enterRoom(index, guest, fromLobby);
+            _this2.enterRoom(index, guest, fromLobby);
           });
           this.queued = shop.lobby.map(function (id, index) {
             var match = waiting.findIndex(function (actor) {
               return actor.id === id;
             });
-            var actor = match >= 0 ? waiting.splice(match, 1)[0] : _this.makeActor(id, previous ? DOOR_X : QUEUE_X[index]);
+            var actor = match >= 0 ? waiting.splice(match, 1)[0] : _this2.makeActor(id, previous ? DOOR_X : QUEUE_X[index]);
             var x = QUEUE_X[index];
-            if (x !== actor.destination) _this.slide(actor, x);
+            if (x !== actor.destination) _this2.slide(actor, x);
             return actor;
           });
           for (var _iterator3 = _createForOfIteratorHelperLoose(waiting), _step3; !(_step3 = _iterator3()).done;) {
@@ -9795,7 +10311,7 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
           });
           place(this.keeper, 66, 148 - this.bob(animationTime, 2.9));
           this.queued.forEach(function (actor, index) {
-            actor.art.setPosition(0, _this.bob(animationTime, 1.8 + index * 0.47) * PX);
+            actor.art.setPosition(0, _this2.bob(animationTime, 1.8 + index * 0.47) * PX);
           });
           var rejected = events.filter(function (event) {
             return event.type === 'guestLeftNoRoom' && event.at >= state.nowSec - RECENT_SECONDS;
@@ -9826,13 +10342,13 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
           this.abacus.angle = 0;
         };
         _proto.syncStaff = function syncStaff(state, events, time, visibleRooms) {
-          var _this2 = this;
+          var _this3 = this;
           STAFF_IDS.forEach(function (id, index) {
-            var _ref3 = _this2.staff.get(id),
+            var _ref3 = _this3.staff.get(id),
               node = _ref3.node,
               art = _ref3.art;
             node.active = state.staff[id] !== undefined;
-            if (node.active) art.setPosition(0, _this2.bob(time + index * 0.4, 2.3 + index * 0.25) * PX);
+            if (node.active) art.setPosition(0, _this3.bob(time + index * 0.4, 2.3 + index * 0.25) * PX);
           });
           var servedRoom;
           var countedLeaf = false;
@@ -9905,7 +10421,7 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
           }).start();
         };
         _proto.enterRoom = function enterRoom(index, guest, fromLobby) {
-          var _this3 = this;
+          var _this4 = this;
           // 保留大堂的起点，住客头像只显示在分配到的客房里。
           var actor = fromLobby != null ? fromLobby : this.makeActor(guest.yokaiId, DOOR_X);
           Tween.stopAllByTarget(actor.node);
@@ -9921,8 +10437,8 @@ System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHel
           });
           // 在大堂结束入住动线，由目标客房原位显示头像。
           motion.delay(0.12).call(function () {
-            var _this3$transfers$get;
-            if (((_this3$transfers$get = _this3.transfers.get(index)) == null ? void 0 : _this3$transfers$get.node) === actor.node) _this3.transfers["delete"](index);
+            var _this4$transfers$get;
+            if (((_this4$transfers$get = _this4.transfers.get(index)) == null ? void 0 : _this4$transfers$get.node) === actor.node) _this4.transfers["delete"](index);
             actor.node.destroy();
           }).start();
         };
@@ -10269,7 +10785,7 @@ System.register("chunks:///_virtual/modifiers.ts", ['./rollupPluginModLoBabelHel
   };
 });
 
-System.register("chunks:///_virtual/NightPanels.ts", ['./modifiers.ts', './ads2.ts', './goals.ts', './weather2.ts', './daily2.ts', './art.ts', './layout.ts', './NightView.ts', './Portrait.ts'], function (exports) {
+System.register("chunks:///_virtual/NightPanels.ts", ['./modifiers.ts', './ads2.ts', './goals2.ts', './weather2.ts', './daily2.ts', './art.ts', './layout.ts', './NightView.ts', './Portrait.ts'], function (exports) {
   var formatMul, WEATHER_CHARM_SEC, PEDDLER, WEATHER, DAILY, DAILY_TASKS, YOKAI_BY_ID, panel, C, Progress, slab, rect, RED, WOOD, drawAt, clock, place, adCaption, weatherIcon, portrait;
   return {
     setters: [function (module) {
@@ -10495,7 +11011,7 @@ System.register("chunks:///_virtual/NightPanels.ts", ['./modifiers.ts', './ads2.
   };
 });
 
-System.register("chunks:///_virtual/NightView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './landmarks.ts', './goals.ts', './art.ts', './config.ts', './layout.ts', './Portrait.ts'], function (exports) {
+System.register("chunks:///_virtual/NightView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './landmarks.ts', './goals2.ts', './art.ts', './config.ts', './layout.ts', './Portrait.ts'], function (exports) {
   var _createClass, Graphics, LANDMARKS, LANDMARK_ART, HEIGHT, WIDTH, PX, rect, C, clock, drawAt, layer, place, sprite, portrait;
   return {
     setters: [function (module) {
@@ -10865,7 +11381,7 @@ System.register("chunks:///_virtual/offline.ts", ['./rollupPluginModLoBabelHelpe
   };
 });
 
-System.register("chunks:///_virtual/OrdersView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './goals.ts', './dishes.ts', './config.ts', './layout.ts', './RoomsView.ts'], function (exports) {
+System.register("chunks:///_virtual/OrdersView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './goals2.ts', './dishes.ts', './config.ts', './layout.ts', './RoomsView.ts'], function (exports) {
   var _createForOfIteratorHelperLoose, Button, Graphics, UIOpacity, DISHES, HEIGHT, WIDTH, place, drawAt, rect, C, roomBox;
   return {
     setters: [function (module) {
@@ -11030,8 +11546,8 @@ System.register("chunks:///_virtual/OrdersView.ts", ['./rollupPluginModLoBabelHe
   };
 });
 
-System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './keepsakes.ts', './staff2.ts', './state.ts', './weather.ts', './ad-usage.ts', './goals.ts', './service.ts', './shop.ts', './art.ts', './config.ts', './layout.ts', './BuildPanel.ts', './DexPanel.ts', './Dialogs.ts', './KeepsakePanel.ts', './KitchenPanel.ts', './NightPanels.ts', './PrivacyPanels.ts', './ServiceReportPanel.ts', './StaffPanel.ts'], function (exports) {
-  var _createForOfIteratorHelperLoose, _createClass, ScrollView, Button, Node, KEEPSAKES, STAFF_IDS, inn, currentWeather, adStatus, unlocked, innProgress, notes, listOffers, YOKAI_BY_ID, PX, TOP_BAR_HEIGHT, HEIGHT, layer, panel, C, resizeShield, adCaption, shield, WOOD, showLandmarks, buildSheetHeight, buildPanel, invitationCandidates, dexPanel, levelDialog, offlineDialog, settingsDialog, adDialog, purchaseDetails, unavailablePurchaseDialog, purchaseDialog, keepsakeSheetHeight, keepsakePanel, kitchenPanel, weatherPanel, dailyPanel, peddlerDialog, privacyDialog, privacyPolicy, serviceReportPanel, STAFF_SHEET_HEIGHT, staffPanel, bonusPanel;
+System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './keepsakes.ts', './staff2.ts', './state.ts', './weather.ts', './ad-usage.ts', './goals2.ts', './service.ts', './shop.ts', './art.ts', './config.ts', './layout.ts', './BuildPanel.ts', './DexPanel.ts', './Dialogs.ts', './KeepsakePanel.ts', './KitchenPanel.ts', './NightPanels.ts', './PrivacyPanels.ts', './ServiceReportPanel.ts', './StaffPanel.ts'], function (exports) {
+  var _createForOfIteratorHelperLoose, _createClass, ScrollView, Button, Node, KEEPSAKES, STAFF_IDS, inn, innName, currentWeather, adStatus, unlocked, innProgress, notes, listOffers, YOKAI_BY_ID, PX, TOP_BAR_HEIGHT, HEIGHT, layer, panel, C, resizeShield, adCaption, shield, WOOD, showLandmarks, buildSheetHeight, buildPanel, invitationCandidates, dexPanel, levelDialog, offlineDialog, settingsDialog, adDialog, purchaseDetails, unavailablePurchaseDialog, purchaseDialog, keepsakeSheetHeight, keepsakePanel, kitchenPanel, weatherPanel, dailyPanel, peddlerDialog, privacyDialog, privacyPolicy, serviceReportPanel, STAFF_SHEET_HEIGHT, staffPanel, bonusPanel;
   return {
     setters: [function (module) {
       _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
@@ -11046,6 +11562,7 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
       STAFF_IDS = module.STAFF_IDS;
     }, function (module) {
       inn = module.inn;
+      innName = module.innName;
     }, function (module) {
       currentWeather = module.currentWeather;
     }, function (module) {
@@ -11147,6 +11664,9 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
           this.registry = new Map();
           this.backActions = new Map();
           this.overlay = void 0;
+          this.nameBanner = void 0;
+          this.nameBannerText = void 0;
+          this.nameBannerRemaining = 0;
           this.modal = void 0;
           this.shade = void 0;
           this.toast = void 0;
@@ -11204,6 +11724,19 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
           });
           this.noteButton.node.active = false;
           this.toast.active = false;
+          this.nameBanner = layer(parent, '客栈公告');
+          panel(this.nameBanner, '公告底板', {
+            x: 5,
+            y: 42,
+            w: 206,
+            h: 21
+          }, WOOD);
+          this.nameBannerText = layout.label(this.nameBanner, '', 108, 52, {
+            size: 10,
+            align: 'center',
+            ink: C.gold
+          });
+          this.nameBanner.active = false;
         }
         var _proto = PanelManager.prototype;
         _proto.register = function register(name, create, back) {
@@ -11235,6 +11768,8 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
         };
         _proto.reset = function reset() {
           this.overlay = undefined;
+          this.nameBannerRemaining = 0;
+          this.nameBanner.active = false;
           this.stack.length = 0;
           this.dialogs.length = 0;
           this.notices.length = 0;
@@ -11245,6 +11780,19 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
           this.shopNotice = undefined;
           this.toast.active = false;
           this.clearView();
+        };
+        _proto.announceName = function announceName(message) {
+          this.layout.setUserText(this.nameBannerText, message, 198);
+          this.showNameBanner();
+        };
+        _proto.announceText = function announceText(message) {
+          this.nameBannerText.font = this.layout.font;
+          this.nameBannerText.string = message;
+          this.showNameBanner();
+        };
+        _proto.showNameBanner = function showNameBanner() {
+          this.nameBannerRemaining = NOTICE_SECONDS;
+          this.nameBanner.active = true;
         };
         _proto.announce = function announce(message) {
           this.notices.push(message);
@@ -11292,6 +11840,10 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
         };
         _proto.updateNotices = function updateNotices(dt, unobstructed) {
           var _this$activeMilestone2;
+          if (this.nameBannerRemaining > 0) {
+            this.nameBannerRemaining -= dt;
+            this.nameBanner.active = unobstructed && this.nameBannerRemaining > 0;
+          }
           var overReport = this.name === 'serviceReport';
           if ((_this$activeMilestone2 = this.activeMilestone) != null && _this$activeMilestone2.rivals && (!unobstructed || this.current)) this.activeMilestone = undefined;
           if (unobstructed && (!this.current || overReport)) {
@@ -11487,6 +12039,11 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
           get: function get() {
             var _this$current$name, _this$current;
             return (_this$current$name = (_this$current = this.current) == null ? void 0 : _this$current.name) != null ? _this$current$name : 'none';
+          }
+        }, {
+          key: "bannerVisible",
+          get: function get() {
+            return this.toast.active || this.nameBanner.active;
           }
         }, {
           key: "pendingDialog",
@@ -11777,16 +12334,20 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
           return actions.claim(false);
         });
         manager.register('settings', function (_entry, _ref26) {
-          var settings = _ref26.settings,
+          var state = _ref26.state,
+            inMain = _ref26.inMain,
+            settings = _ref26.settings,
             feedbackUnavailable = _ref26.feedbackUnavailable,
             weatherEffects = _ref26.weatherEffects;
           return {
-            data: [settings, feedbackUnavailable, weatherEffects],
+            data: [settings, feedbackUnavailable, weatherEffects, inMain, state.innName],
             draw: function draw(root) {
-              return settingsDialog(root, layout, settings, feedbackUnavailable, weatherEffects, {
+              return settingsDialog(root, layout, settings, feedbackUnavailable, weatherEffects, inMain ? innName(state) : null, {
                 close: actions.close,
                 toggle: actions.toggleAudio,
                 toggleWeather: actions.toggleWeather,
+                rename: actions.rename,
+                slots: actions.slots,
                 policy: actions.privacyPolicy,
                 feedback: actions.feedback
               });
@@ -11881,13 +12442,14 @@ System.register("chunks:///_virtual/peddler.ts", ['./ads2.ts', './rng.ts'], func
   };
 });
 
-System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './state.ts', './goals.ts', './save.ts', './config.ts', './layout.ts'], function (exports) {
-  var _extends, _createClass, _inheritsLoose, _createForOfIteratorHelperLoose, _asyncToGenerator, _regeneratorRuntime, sys, RULES, newState, deserialize, serialize, MOCK_AD_MS, WX_REWARDED_AD_UNITS, C;
+System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './state.ts', './goals2.ts', './save.ts', './config.ts', './layout.ts'], function (exports) {
+  var _extends, _createClass, _inheritsLoose, _assertThisInitialized, _createForOfIteratorHelperLoose, _asyncToGenerator, _regeneratorRuntime, sys, RULES, newState, saveSummary, deserialize, serialize, MOCK_AD_MS, WX_SOCIAL_BOARD, WX_REWARDED_AD_UNITS, C;
   return {
     setters: [function (module) {
       _extends = module.extends;
       _createClass = module.createClass;
       _inheritsLoose = module.inheritsLoose;
+      _assertThisInitialized = module.assertThisInitialized;
       _createForOfIteratorHelperLoose = module.createForOfIteratorHelperLoose;
       _asyncToGenerator = module.asyncToGenerator;
       _regeneratorRuntime = module.regeneratorRuntime;
@@ -11898,16 +12460,23 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
     }, function (module) {
       newState = module.newState;
     }, null, function (module) {
+      saveSummary = module.saveSummary;
       deserialize = module.deserialize;
       serialize = module.serialize;
     }, function (module) {
       MOCK_AD_MS = module.MOCK_AD_MS;
+      WX_SOCIAL_BOARD = module.WX_SOCIAL_BOARD;
       WX_REWARDED_AD_UNITS = module.WX_REWARDED_AD_UNITS;
     }, function (module) {
       C = module.C;
     }],
     execute: function () {
       var SAVE_KEY = 'yokai-inn.save';
+      var SLOT_KEY = 'yokai-inn.slot';
+      var SLOT_IDS = [1, 2, 3];
+      var slotKey = function slotKey(slot) {
+        return slot === 1 ? SAVE_KEY : SAVE_KEY + '.' + slot;
+      };
       var PRIVACY_KEY = 'yokai-inn.privacy';
       var DAY_MS = 86400000;
       var DAY_ZERO = Date.UTC(2026, 0, 1);
@@ -11965,15 +12534,19 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
         _proto.set = function set(key, value) {
           try {
             sys.localStorage.setItem(key, value);
+            return true;
           } catch (error) {
             console.warn('保存客栈数据失败', error);
+            return false;
           }
         };
         _proto.remove = function remove(key) {
           try {
             sys.localStorage.removeItem(key);
+            return true;
           } catch (error) {
             console.warn('清空客栈数据失败', error);
+            return false;
           }
         };
         return LocalStorage;
@@ -12157,9 +12730,33 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
             }
           };
           this.offset = 0;
+          this.slot = void 0;
           this.callbacks = callbacks;
+          var saved = this.storage.get(SLOT_KEY);
+          this.slot = saved === '2' ? 2 : saved === '3' ? 3 : 1;
         }
         var _proto4 = Platform.prototype;
+        _proto4.slots = function slots() {
+          var _this5 = this;
+          return SLOT_IDS.map(function (slot) {
+            var raw = _this5.storage.get(slotKey(slot));
+            var summary = raw === null ? null : saveSummary(raw);
+            return {
+              slot: slot,
+              empty: raw === null,
+              damaged: raw !== null && !summary,
+              summary: summary
+            };
+          });
+        };
+        _proto4.selectSlot = function selectSlot(slot) {
+          if (!SLOT_IDS.includes(slot) || !this.storage.set(SLOT_KEY, String(slot))) return false;
+          this.slot = slot;
+          return true;
+        };
+        _proto4.deleteSlot = function deleteSlot(slot) {
+          return SLOT_IDS.includes(slot) && slot !== this.slot && this.storage.remove(slotKey(slot));
+        };
         _proto4.uploadScores = function uploadScores(_scores, _flush) {};
         _proto4.openBoard = function openBoard(_kind, _source, _ticket, _onReady) {
           return Promise.resolve(false);
@@ -12169,6 +12766,9 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
         _proto4.shareGroupBoard = function shareGroupBoard() {};
         _proto4.launchTicket = function launchTicket() {
           return undefined;
+        };
+        _proto4.resetBoard = function resetBoard() {
+          this.closeBoard();
         };
         _proto4.dispose = function dispose() {
           this.privacy.dispose();
@@ -12204,7 +12804,11 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
           return newState(seed(), at);
         };
         _proto4.load = function load(at) {
-          var raw = this.storage.get(SAVE_KEY);
+          if (at === void 0) {
+            at = Date.now() / 1000;
+          }
+          this.resetClock();
+          var raw = this.storage.get(slotKey(this.slot));
           if (raw === null) return {
             state: this.fresh(at),
             viewedDiscoveries: 0,
@@ -12259,15 +12863,21 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
               if (coins < state.coins) extras.debugExtraCoins = state.coins - coins;
               if (this.offset > 0) extras.debugClockOffset = this.offset;
             }
-            this.storage.set(SAVE_KEY, JSON.stringify(_extends({}, decoded, extras)));
+            return this.storage.set(slotKey(this.slot), JSON.stringify(_extends({}, decoded, extras)));
           } catch (error) {
             console.warn('保存客栈存档失败', error);
+            return false;
           }
         };
         _proto4.clearSave = function clearSave() {
-          this.storage.remove(SAVE_KEY);
+          return this.storage.remove(slotKey(this.slot));
         };
         _createClass(Platform, [{
+          key: "activeSlot",
+          get: function get() {
+            return this.slot;
+          }
+        }, {
           key: "hasSocialBoard",
           get: function get() {
             return false;
@@ -12279,16 +12889,16 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
         _inheritsLoose(BrowserPlatform, _Platform);
         function BrowserPlatform() {
           var _globalThis$location;
-          var _this5;
+          var _this6;
           for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
             args[_key] = arguments[_key];
           }
-          _this5 = _Platform.call.apply(_Platform, [this].concat(args)) || this;
-          _this5.privacy = new LocalPrivacy(_this5.storage);
-          _this5.isDebugBrowser = sys.isBrowser;
-          _this5.freeAds = sys.isBrowser && new URLSearchParams((_globalThis$location = globalThis.location) == null ? void 0 : _globalThis$location.search).get('freeAds') === '1';
-          _this5.finishAd = void 0;
-          return _this5;
+          _this6 = _Platform.call.apply(_Platform, [this].concat(args)) || this;
+          _this6.privacy = new LocalPrivacy(_this6.storage);
+          _this6.isDebugBrowser = sys.isBrowser;
+          _this6.freeAds = sys.isBrowser && new URLSearchParams((_globalThis$location = globalThis.location) == null ? void 0 : _globalThis$location.search).get('freeAds') === '1';
+          _this6.finishAd = void 0;
+          return _this6;
         }
         var _proto5 = BrowserPlatform.prototype;
         _proto5.share = function share(_options) {};
@@ -12304,20 +12914,20 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
           (_this$finishAd = this.finishAd) == null || _this$finishAd.call(this, false);
         };
         _proto5.showAd = function showAd(placement) {
-          var _this6 = this;
+          var _this7 = this;
           if (!this.isDebugBrowser || this.finishAd) return Promise.resolve(false);
           if (this.adFree(placement)) return Promise.resolve(true);
           return new Promise(function (resolve) {
             var timer = setTimeout(function () {
-              return _this6.finishAd == null ? void 0 : _this6.finishAd(true);
+              return _this7.finishAd == null ? void 0 : _this7.finishAd(true);
             }, MOCK_AD_MS);
-            _this6.finishAd = function (completed) {
+            _this7.finishAd = function (completed) {
               clearTimeout(timer);
-              _this6.finishAd = undefined;
-              _this6.callbacks.adOverlay(false);
+              _this7.finishAd = undefined;
+              _this7.callbacks.adOverlay(false);
               resolve(completed);
             };
-            _this6.callbacks.adOverlay(true);
+            _this7.callbacks.adOverlay(true);
           });
         };
         return BrowserPlatform;
@@ -12325,55 +12935,40 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
       var WechatPlatform = /*#__PURE__*/function (_Platform2) {
         _inheritsLoose(WechatPlatform, _Platform2);
         function WechatPlatform(callbacks, api) {
-          var _this7;
-          _this7 = _Platform2.call(this, callbacks) || this;
-          _this7.isDebugBrowser = false;
-          _this7.privacy = void 0;
-          _this7.videos = new Map();
-          _this7.finishAd = void 0;
-          _this7.scores = void 0;
-          _this7.uploadedScoreKey = void 0;
-          _this7.uploadInFlight = void 0;
-          _this7.uploading = false;
-          _this7.lastUploadAttempt = -Infinity;
-          _this7.boardRequest = 0;
-          _this7.boardVisible = false;
-          _this7.groupTicket = void 0;
-          _this7.disposed = false;
-          _this7.captureGroupTicket = function (options) {
+          var _this8;
+          _this8 = _Platform2.call(this, callbacks) || this;
+          _this8.isDebugBrowser = false;
+          _this8.privacy = void 0;
+          _this8.videos = new Map();
+          _this8.finishAd = void 0;
+          _this8.scores = void 0;
+          _this8.uploadedScoreKey = void 0;
+          _this8.uploadInFlight = void 0;
+          _this8.uploading = false;
+          _this8.lastUploadAttempt = -Infinity;
+          _this8.boardRequest = 0;
+          _this8.boardVisible = false;
+          _this8.groupTicket = void 0;
+          _this8.disposed = false;
+          _this8.captureGroupTicket = function (options) {
             var _options$query;
-            if (!_this7.disposed && (options == null || (_options$query = options.query) == null ? void 0 : _options$query.board) === 'group' && options.shareTicket) {
-              _this7.groupTicket = options.shareTicket;
+            if (!_this8.disposed && (options == null || (_options$query = options.query) == null ? void 0 : _options$query.board) === 'group' && options.shareTicket) {
+              _this8.groupTicket = options.shareTicket;
             }
           };
-          _this7.api = api;
-          _this7.privacy = new WechatPrivacy(_this7.storage, api, function () {
-            return _this7.uploading;
+          _this8.api = api;
+          _this8.privacy = new WechatPrivacy(_this8.storage, api, function () {
+            return _this8.uploading;
           });
-          try {
-            _this7.captureGroupTicket(api.getLaunchOptionsSync == null ? void 0 : api.getLaunchOptionsSync());
-          } catch (_unused7) {/* 普通启动照常。 */}
-          try {
-            api.onShow == null || api.onShow(_this7.captureGroupTicket);
-          } catch (_unused8) {/* 旧基础库兼容。 */}
-          return _this7;
+          return _assertThisInitialized(_this8);
         }
         var _proto6 = WechatPlatform.prototype;
         _proto6.uploadScores = function uploadScores(data, flush) {
-          var _this$scores;
-          if (flush === void 0) {
-            flush = false;
-          }
-          var key = JSON.stringify(data);
-          if (((_this$scores = this.scores) == null ? void 0 : _this$scores.key) !== key) this.scores = {
-            data: data,
-            key: key
-          };
-          void this.flushScores(flush);
+          return;
         };
         _proto6.openBoard = /*#__PURE__*/function () {
           var _openBoard = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3(kind, source, ticket, onReady) {
-            var _this8 = this;
+            var _this9 = this;
             var context, request, needsAuthorization, allowed, _allowed;
             return _regeneratorRuntime().wrap(function _callee3$(_context3) {
               while (1) switch (_context3.prev = _context3.next) {
@@ -12448,7 +13043,7 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
                   return wxResult(function (_ref2) {
                     var success = _ref2.success,
                       fail = _ref2.fail;
-                    return _this8.api.authorize({
+                    return _this9.api.authorize({
                       scope: WX_FRIEND_SCOPE,
                       success: function (_success2) {
                         function success() {
@@ -12519,24 +13114,15 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
           });
           this.boardVisible = false;
         };
+        _proto6.resetBoard = function resetBoard() {
+          this.closeBoard();
+          this.groupTicket = undefined;
+          this.scores = undefined;
+          this.uploadedScoreKey = undefined;
+          this.lastUploadAttempt = -Infinity;
+        };
         _proto6.shareGroupBoard = function shareGroupBoard() {
-          var _this9 = this;
-          try {
-            var _this$api$updateShare, _this$api2;
-            (_this$api$updateShare = (_this$api2 = this.api).updateShareMenu) == null || _this$api$updateShare.call(_this$api2, {
-              withShareTicket: true,
-              success: function success() {
-                if (_this9.disposed) return;
-                try {
-                  _this9.api.shareAppMessage == null || _this9.api.shareAppMessage({
-                    title: '来百鬼名宿榜比一比！',
-                    query: 'board=group'
-                  });
-                } catch (_unused10) {/* 分享失败可重试。 */}
-              },
-              fail: function fail() {}
-            });
-          } catch (_unused11) {/* 分享失败可重试。 */}
+          return;
         };
         _proto6.launchTicket = function launchTicket() {
           var ticket = this.groupTicket;
@@ -12548,7 +13134,7 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
           this.closeBoard();
           try {
             var _this$api$offShow, _this$api3;
-            (_this$api$offShow = (_this$api3 = this.api).offShow) == null || _this$api$offShow.call(_this$api3, this.captureGroupTicket);
+            if (WX_SOCIAL_BOARD) ;
           } catch (_unused12) {/* 旧基础库兼容。 */}
           _Platform2.prototype.dispose.call(this);
         };
@@ -12622,7 +13208,7 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
         }();
         _proto6.sendScores = /*#__PURE__*/function () {
           var _sendScores = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5(authorized) {
-            var _this10 = this;
+            var _this11 = this;
             var snapshot, update_time, KVDataList, sent;
             return _regeneratorRuntime().wrap(function _callee5$(_context5) {
               while (1) switch (_context5.prev = _context5.next) {
@@ -12677,7 +13263,7 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
                   return wxResult(function (_ref3) {
                     var success = _ref3.success,
                       fail = _ref3.fail;
-                    return _this10.api.setUserCloudStorage({
+                    return _this11.api.setUserCloudStorage({
                       KVDataList: KVDataList,
                       success: function (_success3) {
                         function success() {
@@ -12695,7 +13281,7 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
                   }, 5000);
                 case 18:
                   sent = _context5.sent;
-                  if (sent) this.uploadedScoreKey = snapshot.key;
+                  if (sent && this.scores === snapshot) this.uploadedScoreKey = snapshot.key;
                 case 20:
                   _context5.prev = 20;
                   this.uploading = false;
@@ -12722,9 +13308,9 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
           });
         };
         _proto6.feedback = function feedback(unavailable) {
-          var _this11 = this;
+          var _this12 = this;
           var open = function open() {
-            return _this11.api.openCustomerServiceConversation({
+            return _this12.api.openCustomerServiceConversation({
               fail: unavailable
             });
           };
@@ -12744,7 +13330,7 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
         };
         _proto6.showAd = /*#__PURE__*/function () {
           var _showAd = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6(placement) {
-            var _this12 = this;
+            var _this13 = this;
             var id, _this$videos$get, video;
             return _regeneratorRuntime().wrap(function _callee6$(_context6) {
               while (1) switch (_context6.prev = _context6.next) {
@@ -12783,13 +13369,13 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
                       return finish(false);
                     };
                     var finish = function finish(completed) {
-                      if (_this12.finishAd !== finish) return;
-                      _this12.finishAd = undefined;
+                      if (_this13.finishAd !== finish) return;
+                      _this13.finishAd = undefined;
                       video.offClose(close);
                       video.offError(fail);
                       resolve(completed);
                     };
-                    _this12.finishAd = finish;
+                    _this13.finishAd = finish;
                     try {
                       video.onClose(close);
                       video.onError(fail);
@@ -12819,7 +13405,7 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
         _createClass(WechatPlatform, [{
           key: "hasSocialBoard",
           get: function get() {
-            return typeof this.api.getOpenDataContext === 'function';
+            return WX_SOCIAL_BOARD;
           }
         }]);
         return WechatPlatform;
@@ -13097,7 +13683,7 @@ System.register("chunks:///_virtual/privacyText.ts", [], function (exports) {
     execute: function () {
       var PRIVACY_SUMMARY = exports('PRIVACY_SUMMARY', '本游戏不收集个人身份信息。存档只保存在本机。广告由微信广告组件提供。');
       var BOARD_PRIVACY_SUMMARY = exports('BOARD_PRIVACY_SUMMARY', '好友榜和本群榜需要微信朋友关系权限。同意后会把榜单分数和名号存入微信。不同意仍可看同行榜。');
-      var PRIVACY_TEXT = exports('PRIVACY_TEXT', ['信息收集\n本游戏由个人开发者运营，无需注册或登录，不主动收集姓名、手机号、身份证号等个人身份信息。', '本机存储\n存档、游戏设置和本地隐私选择保存在当前设备。清除游戏数据会一并删除本机存档。', '微信好友与群排行\n同意微信隐私指引后，游戏会将图鉴、营收和大厨分数、榜单副标签和客栈名号写入微信云存储。查看好友榜或本群榜时，微信开放数据域读取并显示相应的微信昵称、头像和分数。拒绝授权仍可游玩和查看同行榜。', '激励视频\n在微信小游戏中，只有你主动选择观看时，游戏才会请求播放激励视频。广告由微信广告组件提供，相关信息由微信按其隐私规则处理。', '联系与反馈\n请通过游戏内设置页的反馈入口联系。反馈时请勿提供身份证号、支付信息等敏感信息。'].join('\n\n'));
+      var PRIVACY_TEXT = exports('PRIVACY_TEXT', ['信息收集\n本游戏由个人开发者运营，无需注册或登录，不主动收集姓名、手机号、身份证号等个人身份信息。', '本机存储\n存档、游戏设置和本地隐私选择保存在当前设备。清除游戏数据会一并删除本机存档。'].concat([], ['激励视频\n在微信小游戏中，只有你主动选择观看时，游戏才会请求播放激励视频。广告由微信广告组件提供，相关信息由微信按其隐私规则处理。', '联系与反馈\n请通过游戏内设置页的反馈入口联系。反馈时请勿提供身份证号、支付信息等敏感信息。']).join('\n\n'));
     }
   };
 });
@@ -13752,7 +14338,7 @@ System.register("chunks:///_virtual/rollupPluginModLoBabelHelpers.js", [], funct
   };
 });
 
-System.register("chunks:///_virtual/RoomsView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './art.ts', './state.ts', './goals.ts', './config.ts', './layout.ts', './Portrait.ts'], function (exports) {
+System.register("chunks:///_virtual/RoomsView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './art.ts', './state.ts', './goals2.ts', './config.ts', './layout.ts', './Portrait.ts'], function (exports) {
   var _createForOfIteratorHelperLoose, _createClass, Tween, tween, Vec3, YOKAI_BY_ID, inn, PX, slab, C, place, coins, color, sprite, layer, WOOD, drawAt, rect, Progress, portrait;
   return {
     setters: [function (module) {
@@ -13993,8 +14579,8 @@ System.register("chunks:///_virtual/RoomsView.ts", ['./rollupPluginModLoBabelHel
   };
 });
 
-System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './board.ts', './clock.ts', './ads2.ts', './bags.ts', './bonds2.ts', './daily2.ts', './dishes.ts', './flavors.ts', './goals2.ts', './keepsakes.ts', './landmarks.ts', './rivals.ts', './staff2.ts', './weather2.ts', './yokai.ts', './economy.ts', './goals.ts', './popularity.ts', './service.ts', './state.ts'], function (exports) {
-  var _extends, _createForOfIteratorHelperLoose, RULES, LEVELS, levelFor, OPENING, SERVICE, DISH_STARS, FEATURED, BELL, markPassedRivals, settleBoard, realTimeAt, updateOrderDeadlines, ADS, PEDDLER, BAGS, BOND_LEVELS, DAILY, DAILY_TASKS, DISHES, YOKAI_TASTES, FLAVORS, TOPPINGS, FEATURES, GOALS, KEEPSAKE_SLOTS, LANDMARKS, RIVALS, STAFF, STAFF_IDS, STAFF_MAX_LEVEL, WEATHER, YOKAI, species, migrateGoals, popularityNeed, repairService, MAX_EXCELLENT_TOTAL, counterMatch, counterLine, migrateCounterGuest, newState, VERSION;
+System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './board.ts', './clock.ts', './ads2.ts', './bags.ts', './bonds2.ts', './daily2.ts', './dishes.ts', './flavors.ts', './goals.ts', './keepsakes.ts', './landmarks.ts', './rivals.ts', './staff2.ts', './weather2.ts', './yokai.ts', './economy.ts', './goals2.ts', './popularity.ts', './service.ts', './state.ts'], function (exports) {
+  var _extends, _createForOfIteratorHelperLoose, RULES, LEVELS, levelFor, OPENING, SERVICE, DISH_STARS, FEATURED, BELL, innTitle, markPassedRivals, settleBoard, realTimeAt, updateOrderDeadlines, ADS, PEDDLER, BAGS, BOND_LEVELS, DAILY, DAILY_TASKS, DISHES, YOKAI_TASTES, FLAVORS, TOPPINGS, FEATURES, GOALS, KEEPSAKE_SLOTS, LANDMARKS, RIVALS, STAFF, STAFF_IDS, STAFF_MAX_LEVEL, WEATHER, YOKAI, species, migrateGoals, popularityNeed, repairService, MAX_EXCELLENT_TOTAL, counterMatch, counterLine, migrateCounterGuest, innName, newState, normalizeInnName, VERSION;
   return {
     setters: [function (module) {
       _extends = module.extends;
@@ -14009,6 +14595,7 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
       FEATURED = module.FEATURED;
       BELL = module.BELL;
     }, function (module) {
+      innTitle = module.innTitle;
       markPassedRivals = module.markPassedRivals;
       settleBoard = module.settleBoard;
     }, function (module) {
@@ -14060,12 +14647,15 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
       counterLine = module.counterLine;
       migrateCounterGuest = module.migrateCounterGuest;
     }, function (module) {
+      innName = module.innName;
       newState = module.newState;
+      normalizeInnName = module.normalizeInnName;
       VERSION = module.VERSION;
     }],
     execute: function () {
       exports({
         deserialize: deserialize,
+        saveSummary: saveSummary,
         serialize: serialize
       });
       var object = function object(v) {
@@ -14594,7 +15184,12 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
         2: fromV2,
         3: fromV3,
         4: fromV4,
-        5: fromV5
+        5: fromV5,
+        6: function _(old) {
+          return _extends({}, old, {
+            version: 7
+          });
+        }
       };
       function migrate(record) {
         while (integer(record.version, 0, VERSION - 1)) {
@@ -14614,9 +15209,7 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
        * 已有打烊记录覆盖它时直接丢弃。部分已端菜的未结算餐费不会入账，避免重复发奖。
        */
       function discardBrokenActive(record) {
-        if (!object(record.service) || record.service.active === null) return {
-          record: record
-        };
+        if (!object(record.service) || record.service.active === null) return undefined;
         var active = object(record.service.active) ? record.service.active : {};
         var report = object(record.service.lastReport) ? record.service.lastReport : {};
         var alreadySettled = nonnegative(active.startedAt) && nonnegative(report.closedAt) && active.startedAt < report.closedAt;
@@ -14631,15 +15224,13 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
           service: service
         });
         return validState(candidate) ? {
-          record: candidate,
+          state: candidate,
           repair: {
             changed: true,
             closed: false,
             discarded: true
           }
-        } : {
-          record: record
-        };
+        } : undefined;
       }
       function migratedExcellentCounts(state) {
         var count = function count(servings) {
@@ -14655,6 +15246,50 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
       function inferMigratedExcellentTotal(state, counts, discarded) {
         state.stats.excellentTotal = Math.max(state.stats.excellentTotal, counts.report + (discarded ? 0 : counts.active));
       }
+
+      // 读到保存时点为止。开席结算和事件只在真正载入游戏时处理。
+      function readSave(raw, missingNowSec) {
+        try {
+          var data = JSON.parse(raw);
+          if (!object(data) || !integer(data.version)) return 'invalidSave';
+          var sourceVersion = data.version;
+          if (data.nowSec === undefined) data.nowSec = missingNowSec;
+          var record = migrate(data);
+          if (!record) return 'unsupportedVersion';
+          // core-04 已经使用 v3，补齐它尚未写入的字段。明确写入的坏值仍交给校验。
+          if (!Object.prototype.hasOwnProperty.call(record, 'peddler')) record.peddler = {
+            nextAt: null,
+            until: null
+          };
+          if (!Object.prototype.hasOwnProperty.call(record, 'invitation')) record.invitation = null;
+          var name = typeof record.innName === 'string' && normalizeInnName(record.innName);
+          if (name && name.ok) record.innName = name.name;else delete record.innName;
+          if (validState(record)) return {
+            state: record,
+            sourceVersion: sourceVersion
+          };
+          var recovered = discardBrokenActive(record);
+          return recovered ? _extends({}, recovered, {
+            sourceVersion: sourceVersion
+          }) : 'invalidSave';
+        } catch (_unused2) {
+          return 'invalidSave';
+        }
+      }
+      function saveSummary(raw) {
+        // 摘要允许缺失的最后在线时间显示为 0，正式读档仍须校验原始营业钟。
+        var saved = readSave(raw, 0);
+        if (typeof saved === 'string') return null;
+        var state = saved.state;
+        return {
+          name: innName(state),
+          title: innTitle(state),
+          level: state.innLevel,
+          discovered: state.discovered.length,
+          totalIncome: state.totalIncome,
+          lastSeen: state.nowSec
+        };
+      }
       function deserialize(raw, seed, nowSec) {
         if (seed === void 0) {
           seed = RULES.seed;
@@ -14662,56 +15297,41 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
         if (nowSec === void 0) {
           nowSec = 0;
         }
-        function fresh(error) {
+        var saved = readSave(raw);
+        if (typeof saved === 'string') return {
+          state: newState(seed, nowSec),
+          error: saved
+        };
+        try {
+          var state = saved.state,
+            sourceVersion = saved.sourceVersion;
+          var events = [];
+          var excellent = sourceVersion < 6 ? migratedExcellentCounts(state) : undefined;
+          var repair = repairService(state, events);
+          if (excellent) inferMigratedExcellentTotal(state, excellent, repair.discarded);
+          // 只有 v1–v5 缺历史榜单，v6 起沿用已存的超越记录。
+          if (sourceVersion < 6) markPassedRivals(state);else if (events.length) settleBoard(state, events);
+          var repaired = repair.changed ? repair : saved.repair;
+          return _extends({
+            state: state,
+            error: null
+          }, events.length && {
+            events: events
+          }, repaired && {
+            repair: repaired
+          });
+        } catch (_unused3) {
           return {
             state: newState(seed, nowSec),
-            error: error
+            error: 'invalidSave'
           };
         }
-        try {
-          var data = JSON.parse(raw);
-          if (!object(data) || !integer(data.version)) return fresh('invalidSave');
-          var migrated = data.version < VERSION;
-          var record = migrate(data);
-          if (!record) return fresh('unsupportedVersion');
-          // core-04 已经使用 v3，补齐它尚未写入的字段。明确写入的坏值仍交给校验。
-          if (!Object.prototype.hasOwnProperty.call(record, 'peddler')) record.peddler = {
-            nextAt: null,
-            until: null
-          };
-          if (!Object.prototype.hasOwnProperty.call(record, 'invitation')) record.invitation = null;
-          var alreadyValid = validState(record);
-          var recovered = alreadyValid ? {
-            record: record
-          } : discardBrokenActive(record);
-          if (validState(recovered.record)) {
-            var events = [];
-            var state = recovered.record;
-            var excellent = migrated ? migratedExcellentCounts(state) : undefined;
-            var repair = repairService(state, events);
-            if (excellent) inferMigratedExcellentTotal(state, excellent, repair.discarded);
-            // 历史分数只补已超越标记，迁移时不补发铜钱或横幅事件。
-            if (migrated) markPassedRivals(state);else if (events.length) settleBoard(state, events);
-            var repaired = repair.changed ? repair : recovered.repair;
-            return _extends({
-              state: state,
-              error: null
-            }, events.length && {
-              events: events
-            }, repaired && {
-              repair: repaired
-            });
-          }
-        } catch (_unused2) {
-          // 截断的写入或损坏的 JSON 都回到新档，由界面决定是否提示玩家。
-        }
-        return fresh('invalidSave');
       }
     }
   };
 });
 
-System.register("chunks:///_virtual/service.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './bonds.ts', './counter-text.ts', './bags.ts', './dishes.ts', './flavors.ts', './economy.ts', './goals.ts', './popularity.ts', './modifiers.ts', './rng.ts'], function (exports) {
+System.register("chunks:///_virtual/service.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './bonds.ts', './counter-text.ts', './bags.ts', './dishes.ts', './flavors.ts', './economy.ts', './goals2.ts', './popularity.ts', './modifiers.ts', './rng.ts'], function (exports) {
   var _extends, SERVICE, recordBondProgress, COUNTER_TEXT, BAGS, DISHES, TOPPINGS, DISH_FLAVORS, YOKAI_TASTES, species, steadyRate, credit, unlocked, recordGoalEvent, popularityNeed, modifiers, random;
   return {
     setters: [function (module) {
@@ -15244,7 +15864,7 @@ System.register("chunks:///_virtual/service.ts", ['./rollupPluginModLoBabelHelpe
   };
 });
 
-System.register("chunks:///_virtual/ServiceEntrance.ts", ['./rollupPluginModLoBabelHelpers.js', './modifiers.ts', './state.ts', './goals.ts', './service.ts', './config.ts', './layout.ts'], function (exports) {
+System.register("chunks:///_virtual/ServiceEntrance.ts", ['./rollupPluginModLoBabelHelpers.js', './modifiers.ts', './state.ts', './goals2.ts', './service.ts', './config.ts', './layout.ts'], function (exports) {
   var _createClass, formatMul, inn, unlocked, serviceView, HEIGHT, WIDTH, color, C, RED, WOOD, drawAt, rect;
   return {
     setters: [function (module) {
@@ -15355,7 +15975,7 @@ System.register("chunks:///_virtual/ServiceEntrance.ts", ['./rollupPluginModLoBa
   };
 });
 
-System.register("chunks:///_virtual/ServiceReportPanel.ts", ['./art.ts', './balance.ts', './modifiers.ts', './goals.ts', './layout.ts', './CounterView.ts'], function (exports) {
+System.register("chunks:///_virtual/ServiceReportPanel.ts", ['./art.ts', './balance.ts', './modifiers.ts', './goals2.ts', './layout.ts', './CounterView.ts'], function (exports) {
   var YOKAI_BY_ID, SERVICE, formatMul, panel, WOOD, C, coins, RED, RATING_TEXT, gratitudeText;
   return {
     setters: [function (module) {
@@ -15460,7 +16080,7 @@ System.register("chunks:///_virtual/ServiceReportPanel.ts", ['./art.ts', './bala
   };
 });
 
-System.register("chunks:///_virtual/shop.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './board.ts', './daily.ts', './dishes.ts', './landmarks.ts', './staff2.ts', './goals.ts', './guests.ts', './modifiers.ts', './staff.ts', './state.ts'], function (exports) {
+System.register("chunks:///_virtual/shop.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './board.ts', './daily.ts', './dishes.ts', './landmarks.ts', './staff2.ts', './goals2.ts', './guests.ts', './modifiers.ts', './staff.ts', './state.ts'], function (exports) {
   var _createForOfIteratorHelperLoose, FEATURED, DISH_STARS, LEVELS, RULES, settleBoard, recordDailyEvents, DISHES, LANDMARKS, STAFF_IDS, unlocked, activeGoal, fillRooms, modifiers, staffPrice, inn;
   return {
     setters: [function (module) {
@@ -15787,7 +16407,7 @@ System.register("chunks:///_virtual/staff2.ts", [], function (exports) {
   };
 });
 
-System.register("chunks:///_virtual/StaffPanel.ts", ['./rollupPluginModLoBabelHelpers.js', './modifiers.ts', './goals.ts', './staff2.ts', './art.ts', './layout.ts', './Portrait.ts'], function (exports) {
+System.register("chunks:///_virtual/StaffPanel.ts", ['./rollupPluginModLoBabelHelpers.js', './modifiers.ts', './goals2.ts', './staff2.ts', './art.ts', './layout.ts', './Portrait.ts'], function (exports) {
   var _extends, modifiers, STAFF_IDS, STAFF, STAFF_MAX_LEVEL, STAFF_ART, panel, LOCKED, PANEL, place, C, coins, portrait;
   return {
     setters: [function (module) {
@@ -15977,16 +16597,53 @@ System.register("chunks:///_virtual/state.ts", ['./balance.ts', './keepsakes.ts'
     execute: function () {
       exports({
         inn: inn,
-        newState: newState
+        innName: innName,
+        newState: newState,
+        normalizeInnName: normalizeInnName,
+        setInnName: setInnName
       });
 
       // 自动同步自 core/src，请改 core/src 后运行 node scripts/sync_core.mjs
-      var VERSION = exports('VERSION', 6);
+      var VERSION = exports('VERSION', 7);
+      var DEFAULT_INN_NAME = exports('DEFAULT_INN_NAME', '我的客栈');
       function inn(state, index) {
         if (index === void 0) {
           index = state.activeInn;
         }
         return state.inns[index];
+      }
+      function innName(state) {
+        var _state$innName;
+        return ((_state$innName = state.innName) == null ? void 0 : _state$innName.trim()) || DEFAULT_INN_NAME;
+      }
+      function normalizeInnName(raw) {
+        // 仅合并横向空格。换行和制表符即使在首尾也要保留到字符校验。
+        var spaced = raw.replace(/[ \u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]+/g, ' ');
+        if (/[^\u3400-\u4dbf\u4e00-\u9fff\u3040-\u30ffA-Za-z0-9·・_ -]/.test(spaced)) return {
+          ok: false,
+          reason: 'invalidChar',
+          message: '只能用汉字、假名、字母、数字和 · - _'
+        };
+        var name = spaced.trim();
+        if (!name) return {
+          ok: false,
+          reason: 'empty',
+          message: '名字不能是空的'
+        };
+        if (Array.from(name).length > 8) return {
+          ok: false,
+          reason: 'tooLong',
+          message: '名字最多 8 个字'
+        };
+        return {
+          ok: true,
+          name: name
+        };
+      }
+      function setInnName(state, raw) {
+        var result = normalizeInnName(raw);
+        if (result.ok) state.innName = result.name;
+        return result;
       }
       function newServiceState() {
         return {
@@ -16088,7 +16745,7 @@ System.register("chunks:///_virtual/state.ts", ['./balance.ts', './keepsakes.ts'
   };
 });
 
-System.register("chunks:///_virtual/TopBar.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './weather2.ts', './goals.ts', './config.ts', './layout.ts', './NightView.ts'], function (exports) {
+System.register("chunks:///_virtual/TopBar.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './weather2.ts', './goals2.ts', './config.ts', './layout.ts', './NightView.ts'], function (exports) {
   var _createClass, LEVELS, WEATHER, innProgress, unlocked, WIDTH, TOP_BAR_HEIGHT, slab, coins, clock, duration, panel, drawIcon, drawAt, C, layer, PANEL, Progress, rect, weatherIcon;
   return {
     setters: [function (module) {
