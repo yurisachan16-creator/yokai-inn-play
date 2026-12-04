@@ -1800,8 +1800,8 @@ System.register("chunks:///_virtual/BootViews.ts", ['./rollupPluginModLoBabelHel
           _this2.footer = void 0;
           _this2.status = void 0;
           _this2.background(texture);
-          var title = layout.label(_this2.root, '妖怪客栈', 108, 93, {
-            size: 48,
+          var title = layout.label(_this2.root, '夜铃小妖宿', 108, 93, {
+            size: 36,
             align: 'center',
             ink: C.gold
           });
@@ -2340,7 +2340,7 @@ System.register("chunks:///_virtual/config.ts", [], function (exports) {
       var TOP_BAR_HEIGHT = exports('TOP_BAR_HEIGHT', 26);
       var SAVE_INTERVAL = exports('SAVE_INTERVAL', 10);
       var MOCK_AD_MS = exports('MOCK_AD_MS', 1500);
-      var VERSION = exports('VERSION', '0.5.3');
+      var VERSION = exports('VERSION', '0.5.4');
       // 公众平台能声明「微信朋友关系」后再改成 true。
       var WX_SOCIAL_BOARD = exports('WX_SOCIAL_BOARD', false);
       var WX_APP_ID = exports('WX_APP_ID', 'touristappid');
@@ -6188,7 +6188,8 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
             prompt: function prompt() {
               _this6.openPanel({
                 name: 'privacy',
-                forBoard: !!_this6.boardRequest
+                forBoard: !!_this6.boardRequest,
+                updated: _this6.platform.privacy.updated
               });
             },
             changed: function changed() {
@@ -7483,6 +7484,8 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
               };
               return _extends({
                 screen: _this16.screen,
+                privacyVersion: _this16.platform.privacy.version,
+                privacyUpdated: _this16.platform.privacy.updated,
                 innName: innName(_this16.state),
                 slot: _this16.platform.activeSlot,
                 innNameInput: field ? pageCenter(field.node.getComponent(UITransform)) : null,
@@ -7683,7 +7686,7 @@ System.register("chunks:///_virtual/goals.ts", [], function (exports) {
     execute: function () {
       // 自动同步自 core/src，请改 core/src 后运行 node scripts/sync_core.mjs
       var FEATURES = exports('FEATURES', ['service', 'bags', 'staff', 'weather', 'daily', 'featured', 'boost', 'keepsakes', 'landmarks', 'board']);
-      var OPENING_LINES = exports('OPENING_LINES', ['荒废的妖怪客栈，今晚重新点灯。', '招待夜行的妖怪，点亮街上的地标。', '把这儿办成最热闹的妖怪名宿！']);
+      var OPENING_LINES = exports('OPENING_LINES', ['荒废的老客栈，今晚重新点灯。', '招待夜行的妖怪，点亮街上的地标。', '把这儿办成最热闹的妖怪名宿！']);
       var GOALS = exports('GOALS', [{
         id: 'ring_guest',
         text: '摇铃招来一位客人',
@@ -12355,12 +12358,13 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
           };
         });
         manager.register('privacy', function (_ref27, _ref28) {
-          var forBoard = _ref27.forBoard;
+          var forBoard = _ref27.forBoard,
+            updated = _ref27.updated;
           var busy = _ref28.busy;
           return {
             data: [busy],
             draw: function draw(root) {
-              return privacyDialog(root, layout, busy, actions.privacyPolicy, actions.privacyAnswer, forBoard);
+              return privacyDialog(root, layout, busy, actions.privacyPolicy, actions.privacyAnswer, forBoard, updated);
             }
           };
         }, function () {
@@ -12442,8 +12446,8 @@ System.register("chunks:///_virtual/peddler.ts", ['./ads2.ts', './rng.ts'], func
   };
 });
 
-System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './state.ts', './goals2.ts', './save.ts', './config.ts', './layout.ts'], function (exports) {
-  var _extends, _createClass, _inheritsLoose, _assertThisInitialized, _createForOfIteratorHelperLoose, _asyncToGenerator, _regeneratorRuntime, sys, RULES, newState, saveSummary, deserialize, serialize, MOCK_AD_MS, WX_SOCIAL_BOARD, WX_REWARDED_AD_UNITS, C;
+System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './state.ts', './goals2.ts', './save.ts', './config.ts', './layout.ts', './privacyText.ts'], function (exports) {
+  var _extends, _createClass, _inheritsLoose, _assertThisInitialized, _createForOfIteratorHelperLoose, _asyncToGenerator, _regeneratorRuntime, sys, RULES, newState, saveSummary, deserialize, serialize, MOCK_AD_MS, WX_SOCIAL_BOARD, WX_REWARDED_AD_UNITS, C, PRIVACY_VERSION;
   return {
     setters: [function (module) {
       _extends = module.extends;
@@ -12469,6 +12473,8 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
       WX_REWARDED_AD_UNITS = module.WX_REWARDED_AD_UNITS;
     }, function (module) {
       C = module.C;
+    }, function (module) {
+      PRIVACY_VERSION = module.PRIVACY_VERSION;
     }],
     execute: function () {
       var SAVE_KEY = 'yokai-inn.save';
@@ -12553,10 +12559,8 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
       }();
       var LocalPrivacy = /*#__PURE__*/function () {
         function LocalPrivacy(storage) {
-          this.consent = void 0;
           this.callbacks = void 0;
           this.storage = storage;
-          this.consent = storage.get(PRIVACY_KEY) === 'true';
         }
         var _proto2 = LocalPrivacy.prototype;
         _proto2.check = function check(callbacks) {
@@ -12565,17 +12569,27 @@ System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelp
         };
         _proto2.answer = function answer(agree) {
           var _this$callbacks;
-          this.consent = agree;
-          if (agree) this.storage.set(PRIVACY_KEY, 'true');else this.storage.remove(PRIVACY_KEY);
+          if (agree) this.storage.set(PRIVACY_KEY, PRIVACY_VERSION);else this.storage.remove(PRIVACY_KEY);
           (_this$callbacks = this.callbacks) == null || _this$callbacks.changed();
         };
         _proto2.dispose = function dispose() {
           this.callbacks = undefined;
         };
         _createClass(LocalPrivacy, [{
+          key: "version",
+          get: function get() {
+            return this.storage.get(PRIVACY_KEY) || null;
+          }
+        }, {
           key: "accepted",
           get: function get() {
-            return this.consent;
+            return this.version === PRIVACY_VERSION;
+          }
+        }, {
+          key: "updated",
+          get: function get() {
+            var version = this.version;
+            return version !== null && version !== PRIVACY_VERSION;
           }
         }]);
         return LocalPrivacy;
@@ -13553,7 +13567,7 @@ System.register("chunks:///_virtual/Portrait.ts", ['cc', './art.ts', './config.t
 });
 
 System.register("chunks:///_virtual/PrivacyPanels.ts", ['cc', './config.ts', './layout.ts', './privacyText.ts'], function (exports) {
-  var UITransform, Mask, Label, ScrollView, PX, panel, WOOD, C, RED, layer, place, BOARD_PRIVACY_SUMMARY, PRIVACY_SUMMARY, PRIVACY_TEXT;
+  var UITransform, Mask, Label, ScrollView, PX, panel, WOOD, C, RED, layer, place, PRIVACY_CHANGES, BOARD_PRIVACY_SUMMARY, PRIVACY_SUMMARY, PRIVACY_TEXT;
   return {
     setters: [function (module) {
       UITransform = module.UITransform;
@@ -13570,6 +13584,7 @@ System.register("chunks:///_virtual/PrivacyPanels.ts", ['cc', './config.ts', './
       layer = module.layer;
       place = module.place;
     }, function (module) {
+      PRIVACY_CHANGES = module.PRIVACY_CHANGES;
       BOARD_PRIVACY_SUMMARY = module.BOARD_PRIVACY_SUMMARY;
       PRIVACY_SUMMARY = module.PRIVACY_SUMMARY;
       PRIVACY_TEXT = module.PRIVACY_TEXT;
@@ -13581,20 +13596,29 @@ System.register("chunks:///_virtual/PrivacyPanels.ts", ['cc', './config.ts', './
       });
 
       // 首次同意与政策全文使用独立面板，读完可回到打开它的页面。
-      function privacyDialog(root, layout, busy, viewPolicy, answer, forBoard) {
-        if (forBoard === void 0) {
-          forBoard = false;
-        }
+      function privacyDialog(root, layout, busy, viewPolicy, answer, forBoard, updated) {
+        var top = updated ? 70 : 102;
         panel(root, '隐私提示框', {
           x: 12,
-          y: 102,
+          y: top,
           w: 192,
-          h: 169
+          h: 271 - top
         }, WOOD);
-        layout.label(root, '隐私提示', 108, 123, {
+        var title = layout.label(root, '隐私提示', 108, top + 21, {
           align: 'center',
           ink: C.gold
         });
+        if (updated) {
+          title.string = '隐私政策已更新';
+          layout.label(root, PRIVACY_CHANGES, 26, 108, {
+            size: 10,
+            ink: C.gold,
+            wrap: {
+              width: 164,
+              height: 32
+            }
+          });
+        }
         layout.label(root, forBoard ? BOARD_PRIVACY_SUMMARY : PRIVACY_SUMMARY, 26, 143, {
           size: 11,
           wrap: {
@@ -13681,9 +13705,11 @@ System.register("chunks:///_virtual/PrivacyPanels.ts", ['cc', './config.ts', './
 System.register("chunks:///_virtual/privacyText.ts", [], function (exports) {
   return {
     execute: function () {
+      var PRIVACY_VERSION = exports('PRIVACY_VERSION', '2026-12-04');
+      var PRIVACY_CHANGES = exports('PRIVACY_CHANGES', '游戏改名为夜铃小妖宿，新增联系邮箱。你起的客栈名只保存在本机。');
       var PRIVACY_SUMMARY = exports('PRIVACY_SUMMARY', '本游戏不收集个人身份信息。存档只保存在本机。广告由微信广告组件提供。');
       var BOARD_PRIVACY_SUMMARY = exports('BOARD_PRIVACY_SUMMARY', '好友榜和本群榜需要微信朋友关系权限。同意后会把榜单分数和名号存入微信。不同意仍可看同行榜。');
-      var PRIVACY_TEXT = exports('PRIVACY_TEXT', ['信息收集\n本游戏由个人开发者运营，无需注册或登录，不主动收集姓名、手机号、身份证号等个人身份信息。', '本机存储\n存档、游戏设置和本地隐私选择保存在当前设备。清除游戏数据会一并删除本机存档。'].concat([], ['激励视频\n在微信小游戏中，只有你主动选择观看时，游戏才会请求播放激励视频。广告由微信广告组件提供，相关信息由微信按其隐私规则处理。', '联系与反馈\n请通过游戏内设置页的反馈入口联系。反馈时请勿提供身份证号、支付信息等敏感信息。']).join('\n\n'));
+      var PRIVACY_TEXT = exports('PRIVACY_TEXT', ["\u591C\u94C3\u5C0F\u5996\u5BBF \u9690\u79C1\u653F\u7B56  \u66F4\u65B0\u65E5\u671F " + PRIVACY_VERSION, '信息收集\n本游戏由个人开发者运营，无需注册或登录，不主动收集姓名、手机号、身份证号等个人身份信息。', '本机存储\n存档、游戏设置和本地隐私选择保存在当前设备。你自己起的客栈名只保存在本机，不上传。清除游戏数据会一并删除本机存档。'].concat([], ['激励视频\n在微信小游戏中，只有你主动选择观看时，游戏才会请求播放激励视频。广告由微信广告组件提供，相关信息由微信按其隐私规则处理。', '联系与反馈\n可以在游戏设置里点「反馈」，也可以发邮件到 yurisachan16@gmail.com。反馈时请勿提供身份证号、支付信息等敏感信息。', '政策更新时，游戏会在你下次打开时重新弹窗提示。']).join('\n\n'));
     }
   };
 });
