@@ -1,5 +1,5 @@
 System.register([], function(_export, _context) { return { execute: function () {
-System.register("chunks:///_virtual/ad-usage.ts", ['./ads2.ts', './goals2.ts'], function (exports) {
+System.register("chunks:///_virtual/ad-usage.ts", ['./ads2.ts', './goals.ts'], function (exports) {
   var ADS, unlocked;
   return {
     setters: [function (module) {
@@ -189,7 +189,7 @@ System.register("chunks:///_virtual/ads2.ts", [], function (exports) {
   };
 });
 
-System.register("chunks:///_virtual/art.ts", ['./yokai.ts', './goals2.ts'], function (exports) {
+System.register("chunks:///_virtual/art.ts", ['./yokai.ts', './goals.ts'], function (exports) {
   var YOKAI;
   return {
     setters: [function (module) {
@@ -300,7 +300,7 @@ System.register("chunks:///_virtual/art.ts", ['./yokai.ts', './goals2.ts'], func
   };
 });
 
-System.register("chunks:///_virtual/assets.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './art.ts', './audio.ts', './config.ts', './yokai.ts', './goals2.ts', './flavors.ts'], function (exports) {
+System.register("chunks:///_virtual/assets.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './art.ts', './audio.ts', './config.ts', './yokai.ts', './goals.ts', './flavors.ts'], function (exports) {
   var _asyncToGenerator, _regeneratorRuntime, _createForOfIteratorHelperLoose, Rect, SpriteFrame, Size, assetManager, sys, Font, ImageAsset, Texture2D, AudioClip, ROOM_FACE, ART, PORTRAIT, KEEPSAKE_ART, LANDMARK_ART, AUDIO_NAMES, WIDTH, YOKAI, TOPPINGS, FLAVORS;
   return {
     setters: [function (module) {
@@ -863,7 +863,7 @@ System.register("chunks:///_virtual/bags.ts", [], function (exports) {
   };
 });
 
-System.register("chunks:///_virtual/bags2.ts", ['./bonds.ts', './board.ts', './daily.ts', './bags.ts', './economy.ts', './goals2.ts', './game.ts', './modifiers.ts', './rng.ts'], function (exports) {
+System.register("chunks:///_virtual/bags2.ts", ['./bonds.ts', './board.ts', './daily.ts', './bags.ts', './economy.ts', './goals.ts', './game.ts', './modifiers.ts', './rng.ts'], function (exports) {
   var closestBond, recordBondProgress, settleBoard, recordDailyEvents, BAGS, steadyRate, credit, unlocked, recordGoalEvent, tick, modifiers, random;
   return {
     setters: [function (module) {
@@ -1695,7 +1695,7 @@ System.register("chunks:///_virtual/Boot.ts", ['cc', './GameRoot.ts'], function 
   };
 });
 
-System.register("chunks:///_virtual/BootViews.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './goals2.ts', './goals.ts', './assets.ts', './config.ts', './layout.ts'], function (exports) {
+System.register("chunks:///_virtual/BootViews.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './goals.ts', './goals2.ts', './assets.ts', './config.ts', './layout.ts'], function (exports) {
   var _inheritsLoose, UITransform, Graphics, OPENING_LINES, entranceFrame, PX, HEIGHT, WIDTH, VERSION, place, sprite, resizeShield, panel, WOOD, C, Progress, color, RED, layer, shield, Layout;
   return {
     setters: [function (module) {
@@ -1931,7 +1931,7 @@ System.register("chunks:///_virtual/BootViews.ts", ['./rollupPluginModLoBabelHel
   };
 });
 
-System.register("chunks:///_virtual/BottomBar.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './state.ts', './ad-usage.ts', './goals2.ts', './layout.ts'], function (exports) {
+System.register("chunks:///_virtual/BottomBar.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './state.ts', './ad-usage.ts', './goals.ts', './layout.ts'], function (exports) {
   var _createClass, _createForOfIteratorHelperLoose, Tween, tween, BELL, inn, adStatus, unlocked, clock, rect, color, C, place, panel, drawAt, Progress, slab, RED, WOOD;
   return {
     setters: [function (module) {
@@ -2131,7 +2131,7 @@ System.register("chunks:///_virtual/BottomBar.ts", ['./rollupPluginModLoBabelHel
   };
 });
 
-System.register("chunks:///_virtual/BuildPanel.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './modifiers.ts', './state.ts', './goals2.ts', './landmarks.ts', './config.ts', './layout.ts'], function (exports) {
+System.register("chunks:///_virtual/BuildPanel.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './modifiers.ts', './state.ts', './goals.ts', './landmarks.ts', './config.ts', './layout.ts'], function (exports) {
   var _createForOfIteratorHelperLoose, UITransform, LEVELS, formatMul, inn, unlocked, goalView, LANDMARKS, PX, C, panel, PANEL, coins, RED;
   return {
     setters: [function (module) {
@@ -2340,7 +2340,7 @@ System.register("chunks:///_virtual/config.ts", [], function (exports) {
       var TOP_BAR_HEIGHT = exports('TOP_BAR_HEIGHT', 26);
       var SAVE_INTERVAL = exports('SAVE_INTERVAL', 10);
       var MOCK_AD_MS = exports('MOCK_AD_MS', 1500);
-      var VERSION = exports('VERSION', '0.5.4');
+      var VERSION = exports('VERSION', '0.5.5');
       // 公众平台能声明「微信朋友关系」后再改成 true。
       var WX_SOCIAL_BOARD = exports('WX_SOCIAL_BOARD', false);
       var WX_APP_ID = exports('WX_APP_ID', 'touristappid');
@@ -2486,7 +2486,7 @@ System.register("chunks:///_virtual/counter-text.ts", [], function (exports) {
   };
 });
 
-System.register("chunks:///_virtual/CounterView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './modifiers.ts', './goals2.ts', './service.ts', './flavors.ts', './config.ts', './layout.ts', './Portrait.ts'], function (exports) {
+System.register("chunks:///_virtual/CounterView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './modifiers.ts', './goals.ts', './service.ts', './flavors.ts', './config.ts', './layout.ts', './Portrait.ts'], function (exports) {
   var _createForOfIteratorHelperLoose, _createClass, _extends, Button, UIOpacity, SERVICE, formatMul, serviceView, FLAVORS, WIDTH, HEIGHT, coins, rect, C, place, WOOD, panel, RED, layer, sprite, color, slab, drawAt, resizeShield, shield, portrait;
   return {
     setters: [function (module) {
@@ -3293,7 +3293,7 @@ System.register("chunks:///_virtual/daily2.ts", [], function (exports) {
   };
 });
 
-System.register("chunks:///_virtual/DexPanel.ts", ['cc', './yokai.ts', './economy.ts', './state.ts', './goals2.ts', './bonds2.ts', './keepsakes.ts', './dishes.ts', './art.ts', './config.ts', './layout.ts', './Keepsake.ts', './Portrait.ts'], function (exports) {
+System.register("chunks:///_virtual/DexPanel.ts", ['cc', './yokai.ts', './economy.ts', './state.ts', './goals.ts', './bonds2.ts', './keepsakes.ts', './dishes.ts', './art.ts', './config.ts', './layout.ts', './Keepsake.ts', './Portrait.ts'], function (exports) {
   var UITransform, Label, YOKAI, eligible, inn, dexHint, BOND_STORIES, BOND_LEVELS, KEEPSAKES, DISHES, YOKAI_BY_ID, RARITY, PX, panel, WOOD, RED, LOCKED, C, place, slab, adCaption, coins, Progress, scrollArea, keepsakeIcon, keepsakeEffect, portrait;
   return {
     setters: [function (module) {
@@ -3657,7 +3657,7 @@ System.register("chunks:///_virtual/DexPanel.ts", ['cc', './yokai.ts', './econom
   };
 });
 
-System.register("chunks:///_virtual/Dialogs.ts", ['cc', './balance.ts', './modifiers.ts', './state.ts', './goals2.ts', './staff2.ts', './landmarks.ts', './art.ts', './layout.ts', './Portrait.ts'], function (exports) {
+System.register("chunks:///_virtual/Dialogs.ts", ['cc', './balance.ts', './modifiers.ts', './state.ts', './goals.ts', './staff2.ts', './landmarks.ts', './art.ts', './layout.ts', './Portrait.ts'], function (exports) {
   var tween, isValid, roomMultiplier, arrivalInterval, formatMul, inn, STAFF, LANDMARKS, YOKAI_BY_ID, panel, WOOD, C, coins, RED, slab, scrollArea, place, adCaption, portrait;
   return {
     setters: [function (module) {
@@ -4523,7 +4523,7 @@ System.register("chunks:///_virtual/flavors.ts", [], function (exports) {
   };
 });
 
-System.register("chunks:///_virtual/Fx.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './config.ts', './state.ts', './goals2.ts', './layout.ts', './RoomsView.ts'], function (exports) {
+System.register("chunks:///_virtual/Fx.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './config.ts', './state.ts', './goals.ts', './layout.ts', './RoomsView.ts'], function (exports) {
   var _createForOfIteratorHelperLoose, _extends, UITransform, UIOpacity, Tween, Button, PX, WIDTH, HEIGHT, inn, coins, place, layer, C, color, bevel, WOOD, RED, panel, drawAt, drawIcon, roomBox;
   return {
     setters: [function (module) {
@@ -4918,7 +4918,7 @@ System.register("chunks:///_virtual/Fx.ts", ['./rollupPluginModLoBabelHelpers.js
   };
 });
 
-System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.js', './ad-usage.ts', './balance.ts', './board.ts', './clock.ts', './bonds.ts', './daily.ts', './bags.ts', './daily2.ts', './economy.ts', './goals2.ts', './guests.ts', './modifiers.ts', './offline.ts', './peddler.ts', './popularity.ts', './rng.ts', './service.ts', './staff.ts', './state.ts'], function (exports) {
+System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.js', './ad-usage.ts', './balance.ts', './board.ts', './clock.ts', './bonds.ts', './daily.ts', './bags.ts', './daily2.ts', './economy.ts', './goals.ts', './guests.ts', './modifiers.ts', './offline.ts', './peddler.ts', './popularity.ts', './rng.ts', './service.ts', './staff.ts', './state.ts'], function (exports) {
   var _extends, _createForOfIteratorHelperLoose, adStatus, recordAd, BELL, RULES, settleBoard, updateOrderDeadlines, realTimeAt, businessAfter, recordBondProgress, recordDailyEvents, BAGS, DAILY, estimateOffline, credit, steadyRate, species, menuFee, claimGoal, unlocked, recordGoalEvent, fillRooms, drawGuest, modifiers, emptyOfflineReport, offlineReport, pausePeddler, nextPeddlerEvent, advancePeddler, addPopularity, random, serveCounter, startService, repairService, scheduleStaff, inn;
   return {
     setters: [function (module) {
@@ -5497,7 +5497,7 @@ System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.
   };
 });
 
-System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './board.ts', './ads.ts', './daily.ts', './landmarks.ts', './staff2.ts', './weather.ts', './yokai.ts', './economy.ts', './game.ts', './service.ts', './bags2.ts', './keepsakes2.ts', './modifiers.ts', './shop.ts', './goals2.ts', './state.ts', './art.ts', './assets.ts', './audio.ts', './config.ts', './layout.ts', './platform.ts', './BottomBar.ts', './BootViews.ts', './CounterView.ts', './Fx.ts', './GoalsView.ts', './LobbyExtras.ts', './LobbyView.ts', './NightView.ts', './OrdersView.ts', './RoomsView.ts', './ServiceEntrance.ts', './TopBar.ts', './BoardPanel.ts', './DexPanel.ts', './NightPanels.ts', './InnPanels.ts', './PanelHost.ts', './ad-usage.ts'], function (exports) {
+System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './board.ts', './ads.ts', './daily.ts', './landmarks.ts', './staff2.ts', './weather.ts', './yokai.ts', './economy.ts', './game.ts', './service.ts', './bags2.ts', './keepsakes2.ts', './modifiers.ts', './shop.ts', './goals.ts', './state.ts', './art.ts', './assets.ts', './audio.ts', './config.ts', './layout.ts', './platform.ts', './BottomBar.ts', './BootViews.ts', './CounterView.ts', './Fx.ts', './GoalsView.ts', './LobbyExtras.ts', './LobbyView.ts', './NightView.ts', './OrdersView.ts', './RoomsView.ts', './ServiceEntrance.ts', './TopBar.ts', './BoardPanel.ts', './DexPanel.ts', './NightPanels.ts', './InnPanels.ts', './PanelHost.ts', './ad-usage.ts'], function (exports) {
   var _inheritsLoose, _extends, _createForOfIteratorHelperLoose, _createClass, _asyncToGenerator, _regeneratorRuntime, _decorator, Canvas, input, Input, isValid, view, profiler, game, Game, KeyCode, Tween, tween, Vec3, Label, EditBox, UITransform, Button, Component, boardScores, innTitle, board, settleBoard, sendInvitation, acceptPeddler, useWeatherCharm, setDay, LANDMARKS, STAFF_IDS, STAFF, currentWeather, YOKAI, offlineIncome, tick, bellView, performAction, claimOffline, startBoost, serveOrder, exposeLeaf, claimDaily, lastServiceReport, openBag, equipKeepsake, formatMul, modifiers, listOffers, buy, setFeatured, unlocked, goalView, unlockAllFeatures, innName, inn, setInnName, YOKAI_BY_ID, loadAssets, InnAudio, SAVE_INTERVAL, PX, color, C, layer, fitStage, coins, worldToPage, Layout, Platform, BottomBar, LoadingView, TitleView, OpeningView, CounterView, Fx, GoalBar, FEATURE_NAMES, goalRewardText, GoalGuide, LobbyExtras, LobbyView, WeatherView, LandmarkView, PeddlerView, OrdersView, RoomsView, ServiceEntrance, TopBar, boardPanel, invitationCandidates, dailyReady, renameDialog, slotPanel, slotConfirmation, PanelManager, registerInnPanels, adStatus;
   return {
     setters: [function (module) {
@@ -5885,8 +5885,16 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                       return _this3.collectDaily();
                     },
                     pray: function pray(kind) {
-                      return _this3.requestOnlineReward('weather_charm', function (now) {
-                        return useWeatherCharm(_this3.state, kind, now);
+                      var _this3$panels;
+                      var panel = (_this3$panels = _this3.panels) == null ? void 0 : _this3$panels.current;
+                      if ((panel == null ? void 0 : panel.name) !== 'weather' || kind === currentWeather(_this3.state, _this3.currentTime())) return;
+                      _this3.requestOnlineReward('weather_charm', function (now) {
+                        if (kind === currentWeather(_this3.state, now)) return [];
+                        var events = useWeatherCharm(_this3.state, kind, now);
+                        if (events.some(function (event) {
+                          return event.type === 'weatherChanged';
+                        })) panel.preview = undefined;
+                        return events;
                       });
                     },
                     invite: function invite(id) {
@@ -7471,8 +7479,9 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
               return found;
             },
             ui: function ui() {
-              var _this16$panels, _this16$counter$debug, _this16$counter, _this16$layout$innNam, _this16$layout, _this16$panels$banner, _this16$panels2, _this16$lobbyExtras, _this16$panels$name, _this16$panels3, _this16$offline$opene, _this16$offline, _this16$weather$visib, _this16$weather, _this16$landmarks$vis, _this16$landmarks, _this16$reportAt, _this16$lobby$lit, _this16$lobby;
+              var _this16$panels, _this16$offline$opene, _this16$offline, _this16$counter$debug, _this16$counter, _this16$layout$innNam, _this16$layout, _this16$panels$banner, _this16$panels2, _this16$lobbyExtras, _this16$panels$name, _this16$panels3, _panel$preview, _this16$weather$visib, _this16$weather, _this16$landmarks$vis, _this16$landmarks, _this16$reportAt, _this16$lobby$lit, _this16$lobby;
               var panel = (_this16$panels = _this16.panels) == null ? void 0 : _this16$panels.current;
+              var weather = _this16.screen === 'main' ? currentWeather(_this16.state, (_this16$offline$opene = (_this16$offline = _this16.offline) == null ? void 0 : _this16$offline.openedAt) != null ? _this16$offline$opene : _this16.currentTime()) : null;
               var field = (panel == null ? void 0 : panel.name) === 'rename' ? _this16.stage.getComponentsInChildren(EditBox).find(function (edit) {
                 return edit.enabledInHierarchy;
               }) : undefined;
@@ -7504,7 +7513,8 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                 } : null,
                 leaves: _this16.screen === 'main' ? pageTargets(_this16.fx.leafTargets()) : [],
                 orders: _this16.screen === 'main' ? pageTargets(_this16.orders.targets()) : [],
-                weather: _this16.screen === 'main' ? currentWeather(_this16.state, (_this16$offline$opene = (_this16$offline = _this16.offline) == null ? void 0 : _this16$offline.openedAt) != null ? _this16$offline$opene : _this16.currentTime()) : null,
+                weather: weather,
+                weatherPreview: (panel == null ? void 0 : panel.name) === 'weather' ? (_panel$preview = panel.preview) != null ? _panel$preview : weather : null,
                 weatherEffects: (_this16$weather$visib = (_this16$weather = _this16.weather) == null ? void 0 : _this16$weather.visible) != null ? _this16$weather$visib : false,
                 landmarks: (_this16$landmarks$vis = (_this16$landmarks = _this16.landmarks) == null ? void 0 : _this16$landmarks.visible) != null ? _this16$landmarks$vis : [],
                 hidden: _this16.hidden,
@@ -7681,183 +7691,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
   };
 });
 
-System.register("chunks:///_virtual/goals.ts", [], function (exports) {
-  return {
-    execute: function () {
-      // 自动同步自 core/src，请改 core/src 后运行 node scripts/sync_core.mjs
-      var FEATURES = exports('FEATURES', ['service', 'bags', 'staff', 'weather', 'daily', 'featured', 'boost', 'keepsakes', 'landmarks', 'board']);
-      var OPENING_LINES = exports('OPENING_LINES', ['荒废的老客栈，今晚重新点灯。', '招待夜行的妖怪，点亮街上的地标。', '把这儿办成最热闹的妖怪名宿！']);
-      var GOALS = exports('GOALS', [{
-        id: 'ring_guest',
-        text: '摇铃招来一位客人',
-        target: 1,
-        reward: {
-          coins: 80
-        },
-        focus: '招客铃'
-      }, {
-        id: 'serve_order',
-        text: '给住客上一道菜',
-        target: 1,
-        reward: {
-          coins: 160
-        },
-        focus: '全部上菜'
-      }, {
-        id: 'collect_fee',
-        text: '收下第一笔房费',
-        target: 1,
-        reward: {
-          coins: 180
-        },
-        focus: '客房'
-      }, {
-        id: 'third_room',
-        text: '加盖第三间客房',
-        target: 3,
-        reward: {
-          coins: 180
-        },
-        focus: '加盖客房'
-      }, {
-        id: 'cucumber_roll',
-        text: '解锁黄瓜卷招来河童',
-        target: 1,
-        reward: {
-          tickets: 1
-        },
-        focus: '料理',
-        unlocks: ['service']
-      }, {
-        id: 'close_service',
-        text: '完成第一场深夜开席',
-        target: 1,
-        reward: {
-          coins: 400
-        },
-        focus: '开席',
-        unlocks: ['bags', 'staff']
-      }, {
-        id: 'open_bag',
-        text: '拆开一个礼袋',
-        target: 1,
-        reward: {
-          coins: 250
-        },
-        focus: '礼袋'
-      }, {
-        id: 'hire_waiter',
-        text: '雇佣跑堂猫又',
-        target: 1,
-        reward: {
-          popularity: 3
-        },
-        focus: '伙计'
-      }, {
-        id: 'dex_5',
-        text: '图鉴收录五只妖怪',
-        target: 5,
-        reward: {
-          coins: 600
-        },
-        focus: '图鉴'
-      }, {
-        id: 'inn_2',
-        text: '客栈升到二级',
-        target: 2,
-        reward: {
-          bags: 1
-        },
-        focus: '客栈等级',
-        unlocks: ['weather', 'daily', 'featured', 'boost']
-      }, {
-        id: 'room_3',
-        text: '把任意客房升到三级',
-        target: 3,
-        reward: {
-          coins: 1000
-        },
-        focus: '客房'
-      }, {
-        id: 'excellent_5',
-        text: '开席累计点亮五次绝赞',
-        target: 5,
-        reward: {
-          tickets: 1
-        },
-        focus: '开席'
-      }, {
-        id: 'dex_10',
-        text: '图鉴收录十只妖怪',
-        target: 10,
-        reward: {
-          bags: 1
-        },
-        focus: '图鉴'
-      }, {
-        id: 'bond_2',
-        text: '让一位熟客升到二级',
-        target: 2,
-        reward: {
-          coins: 3000
-        },
-        focus: '图鉴'
-      }, {
-        id: 'inn_4',
-        text: '客栈升到四级',
-        target: 4,
-        reward: {
-          bags: 1
-        },
-        focus: '客栈等级'
-      }, {
-        id: 'staff_2',
-        text: '雇齐两位伙计',
-        target: 2,
-        reward: {
-          coins: 10000
-        },
-        focus: '伙计'
-      }, {
-        id: 'display_keepsake',
-        text: '在展示位摆上一件信物',
-        target: 1,
-        reward: {
-          bags: 1
-        },
-        focus: '展示位',
-        unlocks: ['keepsakes']
-      }, {
-        id: 'dex_15',
-        text: '图鉴收录十五只妖怪',
-        target: 15,
-        reward: {
-          popularity: 6
-        },
-        focus: '图鉴'
-      }, {
-        id: 'build_landmark',
-        text: '盖满客房后建第一座地标',
-        target: 1,
-        reward: {
-          bags: 2
-        },
-        focus: '地标',
-        unlocks: ['landmarks']
-      }, {
-        id: 'dex_20',
-        text: '图鉴收齐二十只妖怪',
-        target: 20,
-        reward: {
-          tickets: 2
-        },
-        focus: '图鉴'
-      }]);
-    }
-  };
-});
-
-System.register("chunks:///_virtual/goals2.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './bags.ts', './bonds2.ts', './dishes.ts', './goals.ts', './staff2.ts', './economy.ts', './popularity.ts', './state.ts'], function (exports) {
+System.register("chunks:///_virtual/goals.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './bags.ts', './bonds2.ts', './dishes.ts', './goals2.ts', './staff2.ts', './economy.ts', './popularity.ts', './state.ts'], function (exports) {
   var _extends, _createForOfIteratorHelperLoose, LEVELS, BAGS, BOND_LEVELS, DISHES, GOALS, FEATURES, STAFF_IDS, credit, eligible, species, grantTickets, addPopularity, inn;
   return {
     setters: [function (module) {
@@ -8200,6 +8034,182 @@ System.register("chunks:///_virtual/goals2.ts", ['./rollupPluginModLoBabelHelper
         if (guest.rarity === 'legendary') return arrival + "\u3002\u4F20\u8BF4\u5996\u602A\uFF0C\u6781\u5C11\u6765\u8BBF\u3002";
         return guest.rarity === 'common' ? arrival : arrival + "\u3002\u7A00\u6709\uFF0C\u5076\u5C14\u624D\u6765\u3002";
       }
+    }
+  };
+});
+
+System.register("chunks:///_virtual/goals2.ts", [], function (exports) {
+  return {
+    execute: function () {
+      // 自动同步自 core/src，请改 core/src 后运行 node scripts/sync_core.mjs
+      var FEATURES = exports('FEATURES', ['service', 'bags', 'staff', 'weather', 'daily', 'featured', 'boost', 'keepsakes', 'landmarks', 'board']);
+      var OPENING_LINES = exports('OPENING_LINES', ['荒废的老客栈，今晚重新点灯。', '招待夜行的妖怪，点亮街上的地标。', '把这儿办成最热闹的妖怪名宿！']);
+      var GOALS = exports('GOALS', [{
+        id: 'ring_guest',
+        text: '摇铃招来一位客人',
+        target: 1,
+        reward: {
+          coins: 80
+        },
+        focus: '招客铃'
+      }, {
+        id: 'serve_order',
+        text: '给住客上一道菜',
+        target: 1,
+        reward: {
+          coins: 160
+        },
+        focus: '全部上菜'
+      }, {
+        id: 'collect_fee',
+        text: '收下第一笔房费',
+        target: 1,
+        reward: {
+          coins: 180
+        },
+        focus: '客房'
+      }, {
+        id: 'third_room',
+        text: '加盖第三间客房',
+        target: 3,
+        reward: {
+          coins: 180
+        },
+        focus: '加盖客房'
+      }, {
+        id: 'cucumber_roll',
+        text: '解锁黄瓜卷招来河童',
+        target: 1,
+        reward: {
+          tickets: 1
+        },
+        focus: '料理',
+        unlocks: ['service']
+      }, {
+        id: 'close_service',
+        text: '完成第一场深夜开席',
+        target: 1,
+        reward: {
+          coins: 400
+        },
+        focus: '开席',
+        unlocks: ['bags', 'staff']
+      }, {
+        id: 'open_bag',
+        text: '拆开一个礼袋',
+        target: 1,
+        reward: {
+          coins: 250
+        },
+        focus: '礼袋'
+      }, {
+        id: 'hire_waiter',
+        text: '雇佣跑堂猫又',
+        target: 1,
+        reward: {
+          popularity: 3
+        },
+        focus: '伙计'
+      }, {
+        id: 'dex_5',
+        text: '图鉴收录五只妖怪',
+        target: 5,
+        reward: {
+          coins: 600
+        },
+        focus: '图鉴'
+      }, {
+        id: 'inn_2',
+        text: '客栈升到二级',
+        target: 2,
+        reward: {
+          bags: 1
+        },
+        focus: '客栈等级',
+        unlocks: ['weather', 'daily', 'featured', 'boost']
+      }, {
+        id: 'room_3',
+        text: '把任意客房升到三级',
+        target: 3,
+        reward: {
+          coins: 1000
+        },
+        focus: '客房'
+      }, {
+        id: 'excellent_5',
+        text: '开席累计点亮五次绝赞',
+        target: 5,
+        reward: {
+          tickets: 1
+        },
+        focus: '开席'
+      }, {
+        id: 'dex_10',
+        text: '图鉴收录十只妖怪',
+        target: 10,
+        reward: {
+          bags: 1
+        },
+        focus: '图鉴'
+      }, {
+        id: 'bond_2',
+        text: '让一位熟客升到二级',
+        target: 2,
+        reward: {
+          coins: 3000
+        },
+        focus: '图鉴'
+      }, {
+        id: 'inn_4',
+        text: '客栈升到四级',
+        target: 4,
+        reward: {
+          bags: 1
+        },
+        focus: '客栈等级'
+      }, {
+        id: 'staff_2',
+        text: '雇齐两位伙计',
+        target: 2,
+        reward: {
+          coins: 10000
+        },
+        focus: '伙计'
+      }, {
+        id: 'display_keepsake',
+        text: '在展示位摆上一件信物',
+        target: 1,
+        reward: {
+          bags: 1
+        },
+        focus: '展示位',
+        unlocks: ['keepsakes']
+      }, {
+        id: 'dex_15',
+        text: '图鉴收录十五只妖怪',
+        target: 15,
+        reward: {
+          popularity: 6
+        },
+        focus: '图鉴'
+      }, {
+        id: 'build_landmark',
+        text: '盖满客房后建第一座地标',
+        target: 1,
+        reward: {
+          bags: 2
+        },
+        focus: '地标',
+        unlocks: ['landmarks']
+      }, {
+        id: 'dex_20',
+        text: '图鉴收齐二十只妖怪',
+        target: 20,
+        reward: {
+          tickets: 2
+        },
+        focus: '图鉴'
+      }]);
     }
   };
 });
@@ -8561,7 +8571,7 @@ System.register("chunks:///_virtual/guests.ts", ['./rollupPluginModLoBabelHelper
   };
 });
 
-System.register("chunks:///_virtual/index.ts", ['./balance.ts', './board.ts', './rivals.ts', './ads2.ts', './ads.ts', './bags.ts', './bonds2.ts', './daily2.ts', './daily.ts', './dishes.ts', './flavors.ts', './keepsakes.ts', './landmarks.ts', './staff2.ts', './weather2.ts', './weather.ts', './yokai.ts', './economy.ts', './game.ts', './service.ts', './bags2.ts', './keepsakes2.ts', './modifiers.ts', './shop.ts', './save.ts', './state.ts', './goals.ts', './goals2.ts', './counter-text.ts', './ad-usage.ts'], function (exports) {
+System.register("chunks:///_virtual/index.ts", ['./balance.ts', './board.ts', './rivals.ts', './ads2.ts', './ads.ts', './bags.ts', './bonds2.ts', './daily2.ts', './daily.ts', './dishes.ts', './flavors.ts', './keepsakes.ts', './landmarks.ts', './staff2.ts', './weather2.ts', './weather.ts', './yokai.ts', './economy.ts', './game.ts', './service.ts', './bags2.ts', './keepsakes2.ts', './modifiers.ts', './shop.ts', './save.ts', './state.ts', './goals2.ts', './goals.ts', './counter-text.ts', './ad-usage.ts'], function (exports) {
   return {
     setters: [function (module) {
       var _setter = {};
@@ -8937,7 +8947,7 @@ System.register("chunks:///_virtual/InnPanels.ts", ['./rollupPluginModLoBabelHel
   };
 });
 
-System.register("chunks:///_virtual/Keepsake.ts", ['./modifiers.ts', './keepsakes.ts', './goals2.ts', './art.ts', './layout.ts'], function (exports) {
+System.register("chunks:///_virtual/Keepsake.ts", ['./modifiers.ts', './keepsakes.ts', './goals.ts', './art.ts', './layout.ts'], function (exports) {
   var formatMul, KEEPSAKES, RARITY, YOKAI_BY_ID, KEEPSAKE_ART, sprite, place, panel, C;
   return {
     setters: [function (module) {
@@ -9004,7 +9014,7 @@ System.register("chunks:///_virtual/Keepsake.ts", ['./modifiers.ts', './keepsake
   };
 });
 
-System.register("chunks:///_virtual/KeepsakePanel.ts", ['./keepsakes.ts', './goals2.ts', './layout.ts', './Keepsake.ts'], function (exports) {
+System.register("chunks:///_virtual/KeepsakePanel.ts", ['./keepsakes.ts', './goals.ts', './layout.ts', './Keepsake.ts'], function (exports) {
   var KEEPSAKES, C, scrollArea, RED, WOOD, keepsakeIcon, keepsakeEffect;
   return {
     setters: [function (module) {
@@ -9240,7 +9250,7 @@ System.register("chunks:///_virtual/keepsakes.ts", [], function (exports) {
   };
 });
 
-System.register("chunks:///_virtual/keepsakes2.ts", ['./keepsakes.ts', './goals2.ts'], function (exports) {
+System.register("chunks:///_virtual/keepsakes2.ts", ['./keepsakes.ts', './goals.ts'], function (exports) {
   var KEEPSAKE_SLOTS, unlocked, activeGoal;
   return {
     setters: [function (module) {
@@ -9284,7 +9294,7 @@ System.register("chunks:///_virtual/keepsakes2.ts", ['./keepsakes.ts', './goals2
   };
 });
 
-System.register("chunks:///_virtual/KitchenPanel.ts", ['./yokai.ts', './goals2.ts', './dishes.ts', './layout.ts'], function (exports) {
+System.register("chunks:///_virtual/KitchenPanel.ts", ['./yokai.ts', './goals.ts', './dishes.ts', './layout.ts'], function (exports) {
   var YOKAI, unlocked, DISHES, panel, PANEL, LOCKED, C, coins, RED, WOOD;
   return {
     setters: [function (module) {
@@ -9900,7 +9910,7 @@ System.register("chunks:///_virtual/layout.ts", ['./rollupPluginModLoBabelHelper
   };
 });
 
-System.register("chunks:///_virtual/LobbyExtras.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './goals2.ts', './dishes.ts', './art.ts', './config.ts', './layout.ts', './Keepsake.ts'], function (exports) {
+System.register("chunks:///_virtual/LobbyExtras.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './goals.ts', './dishes.ts', './art.ts', './config.ts', './layout.ts', './Keepsake.ts'], function (exports) {
   var _createClass, Button, UIOpacity, Graphics, UITransform, unlocked, goalView, DISHES, YOKAI_BY_ID, PX, HEIGHT, WIDTH, rect, C, coins, layer, place, drawAt, panel, WOOD, keepsakeIcon;
   return {
     setters: [function (module) {
@@ -10133,7 +10143,7 @@ System.register("chunks:///_virtual/LobbyExtras.ts", ['./rollupPluginModLoBabelH
   };
 });
 
-System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './art.ts', './assets.ts', './config.ts', './staff2.ts', './state.ts', './goals2.ts', './layout.ts', './Portrait.ts', './RoomsView.ts'], function (exports) {
+System.register("chunks:///_virtual/LobbyView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './art.ts', './assets.ts', './config.ts', './staff2.ts', './state.ts', './goals.ts', './layout.ts', './Portrait.ts', './RoomsView.ts'], function (exports) {
   var _createForOfIteratorHelperLoose, _createClass, Tween, tween, UITransform, Sprite, Node, Graphics, YOKAI_BY_ID, STAFF_ART, lobbyFrame, PX, STAFF_IDS, STAFF, inn, color, place, point, layer, sprite, drawAt, rect, C, portrait, footSprite, roomBox;
   return {
     setters: [function (module) {
@@ -10788,8 +10798,8 @@ System.register("chunks:///_virtual/modifiers.ts", ['./rollupPluginModLoBabelHel
   };
 });
 
-System.register("chunks:///_virtual/NightPanels.ts", ['./modifiers.ts', './ads2.ts', './goals2.ts', './weather2.ts', './daily2.ts', './art.ts', './layout.ts', './NightView.ts', './Portrait.ts'], function (exports) {
-  var formatMul, WEATHER_CHARM_SEC, PEDDLER, WEATHER, DAILY, DAILY_TASKS, YOKAI_BY_ID, panel, C, Progress, slab, rect, RED, WOOD, drawAt, clock, place, adCaption, weatherIcon, portrait;
+System.register("chunks:///_virtual/NightPanels.ts", ['./modifiers.ts', './ads2.ts', './goals.ts', './weather2.ts', './daily2.ts', './art.ts', './layout.ts', './NightView.ts', './Portrait.ts'], function (exports) {
+  var formatMul, WEATHER_CHARM_SEC, PEDDLER, WEATHER, DAILY, DAILY_TASKS, YOKAI_BY_ID, panel, C, Progress, slab, rect, RED, WOOD, drawAt, clock, place, weatherIcon, portrait;
   return {
     setters: [function (module) {
       formatMul = module.formatMul;
@@ -10814,7 +10824,6 @@ System.register("chunks:///_virtual/NightPanels.ts", ['./modifiers.ts', './ads2.
       drawAt = module.drawAt;
       clock = module.clock;
       place = module.place;
-      adCaption = module.adCaption;
     }, function (module) {
       weatherIcon = module.weatherIcon;
     }, function (module) {
@@ -10886,24 +10895,25 @@ System.register("chunks:///_virtual/NightPanels.ts", ['./modifiers.ts', './ads2.
           h: 31
         }, daily.claimed ? '今日已领取' : '领取福签箱', claim, RED).setEnabled(!busy && dailyReady(daily));
       }
-      function weatherPanel(root, layout, assets, kind, overrideLeft, status, busy, free, pray) {
-        var weather = WEATHER[kind];
-        panel(root, '当前天象', {
+      function weatherPanel(root, layout, assets, kind, preview, overrideLeft, status, busy, free, select, pray) {
+        var weather = WEATHER[preview];
+        var current = preview === kind;
+        panel(root, '天象卡片', {
           x: 12,
-          y: 37,
+          y: 33,
           w: 192,
-          h: 113
+          h: 101
         }, WOOD);
-        weatherIcon(drawAt(root, '当前天象图标', 19, 44), kind);
-        layout.label(root, weather.name, 38, 51, {
+        weatherIcon(drawAt(root, '天象图标', 19, 40), preview);
+        layout.label(root, (current ? '当前天象 · ' : '预览 · ') + weather.name, 38, 47, {
           ink: C.gold
         });
-        if (overrideLeft > 0) layout.label(root, '剩余 ' + clock(overrideLeft), 195, 51, {
+        if (current && overrideLeft > 0) layout.label(root, '剩余 ' + clock(overrideLeft), 195, 47, {
           size: 9,
           align: 'right'
         });
         if (weather.favored.length) {
-          layout.label(root, '偏爱妖怪来访权重 ×' + formatMul(weather.weightMul), 108, 73, {
+          layout.label(root, '偏爱妖怪来访 ×' + formatMul(weather.weightMul), 108, 65, {
             size: 11,
             align: 'center'
           });
@@ -10912,49 +10922,90 @@ System.register("chunks:///_virtual/NightPanels.ts", ['./modifiers.ts', './ads2.
             place(portrait(root, layout, assets, id, {
               fit: {
                 width: 35,
-                height: 43
+                height: 39
               }
-            }), x, 125);
-            layout.label(root, YOKAI_BY_ID.get(id).name, x, 137, {
+            }), x, 111);
+            layout.label(root, YOKAI_BY_ID.get(id).name, x, 123, {
               size: 9,
               align: 'center'
             });
           });
         } else {
-          layout.label(root, '全店房费 ×' + formatMul(weather.feeMul), 108, 91, {
+          layout.label(root, '全店房费 ×' + formatMul(weather.feeMul), 108, 85, {
             align: 'center',
             ink: C.gold
           });
-          layout.label(root, '没有偏爱的妖怪', 108, 115, {
+          layout.label(root, '没有偏爱的妖怪', 108, 108, {
             size: 10,
             align: 'center'
           });
         }
-        layout.label(root, '祈天气符', 21, 170, {
+        layout.label(root, '祈天气符', 19, 145, {
           ink: C.gold
         });
-        layout.label(root, adCaption(status), 195, 170, {
-          size: 10,
-          align: 'right'
-        });
-        layout.label(root, (free ? '免费切换天象' : '观看广告切换天象') + '，持续 ' + WEATHER_CHARM_SEC / 60 + ' 分钟', 108, 193, {
+        layout.label(root, '点一下先预览', 197, 145, {
           size: 9,
-          align: 'center'
+          align: 'right'
         });
         var options = Object.keys(WEATHER);
         options.forEach(function (option, index) {
           var x = 15 + index % 2 * 95;
-          var y = 207 + Math.floor(index / 2) * 38;
-          var name = WEATHER[option].name;
-          layout.button(root, '祈 ' + option, {
+          var y = 155 + Math.floor(index / 2) * 35;
+          var _WEATHER$option = WEATHER[option],
+            name = _WEATHER$option.name,
+            favored = _WEATHER$option.favored,
+            feeMul = _WEATHER$option.feeMul;
+          var hint = favored.length ? YOKAI_BY_ID.get(favored[0]).name + '等常来' : '房费 ×' + formatMul(feeMul);
+          var button = layout.button(root, '祈 ' + option, {
             x: x,
             y: y,
             w: 91,
-            h: 33
-          }, free ? '免费祈 ' + name : name, function () {
-            return pray(option);
-          }, option === kind ? RED : WOOD).setEnabled(!busy && status.available);
+            h: 32
+          }, '', function () {
+            return select(option);
+          }, option === preview ? RED : WOOD);
+          layout.localLabel(button.node, name + (option === kind ? ' · 当前' : ''), 45.5, 10, {
+            size: 11,
+            align: 'center'
+          });
+          layout.localLabel(button.node, hint, 45.5, 23, {
+            size: 9,
+            align: 'center',
+            ink: C.gold
+          });
         });
+        var reason = '';
+        if (current) reason = '已经是这个天象了';else if (busy) reason = '正在忙，请稍等';else if (status.remaining <= 0) reason = '今日已用完';else if (status.cooldownSec > 0) reason = '还需等 ' + clock(status.cooldownSec);else if (!status.available) reason = '暂不可用';
+        var confirm = layout.button(root, '祈天确认', {
+          x: 15,
+          y: 228,
+          w: 186,
+          h: 37
+        }, '', function () {
+          return pray(preview);
+        }, RED);
+        confirm.setEnabled(!reason);
+        var caption = current ? '祈天确认' : (free ? '免费祈天' : '看广告祈天') + ' · 换成' + weather.name;
+        layout.localLabel(confirm.node, caption, 93, 11, {
+          size: 12,
+          align: 'center',
+          ink: reason ? C.dim : C.cream
+        });
+        layout.localLabel(confirm.node, '持续 ' + WEATHER_CHARM_SEC / 60 + ' 分钟 · 今日剩 ' + status.remaining + ' 次', 93, 26, {
+          size: 9,
+          align: 'center'
+        });
+        if (reason) layout.label(root, reason, 108, 275, {
+          size: 10,
+          align: 'center'
+        });
+        if (!current && overrideLeft > 0) {
+          layout.label(root, '会替换现在的天象，剩余时间作废', 108, 289, {
+            size: 9,
+            align: 'center',
+            ink: C.gold
+          });
+        }
       }
       function peddlerDialog(root, layout, left, status, busy, free, close, trade) {
         var claimable = left > 0 && status.available;
@@ -11014,7 +11065,7 @@ System.register("chunks:///_virtual/NightPanels.ts", ['./modifiers.ts', './ads2.
   };
 });
 
-System.register("chunks:///_virtual/NightView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './landmarks.ts', './goals2.ts', './art.ts', './config.ts', './layout.ts', './Portrait.ts'], function (exports) {
+System.register("chunks:///_virtual/NightView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './landmarks.ts', './goals.ts', './art.ts', './config.ts', './layout.ts', './Portrait.ts'], function (exports) {
   var _createClass, Graphics, LANDMARKS, LANDMARK_ART, HEIGHT, WIDTH, PX, rect, C, clock, drawAt, layer, place, sprite, portrait;
   return {
     setters: [function (module) {
@@ -11384,7 +11435,7 @@ System.register("chunks:///_virtual/offline.ts", ['./rollupPluginModLoBabelHelpe
   };
 });
 
-System.register("chunks:///_virtual/OrdersView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './goals2.ts', './dishes.ts', './config.ts', './layout.ts', './RoomsView.ts'], function (exports) {
+System.register("chunks:///_virtual/OrdersView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './goals.ts', './dishes.ts', './config.ts', './layout.ts', './RoomsView.ts'], function (exports) {
   var _createForOfIteratorHelperLoose, Button, Graphics, UIOpacity, DISHES, HEIGHT, WIDTH, place, drawAt, rect, C, roomBox;
   return {
     setters: [function (module) {
@@ -11549,7 +11600,7 @@ System.register("chunks:///_virtual/OrdersView.ts", ['./rollupPluginModLoBabelHe
   };
 });
 
-System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './keepsakes.ts', './staff2.ts', './state.ts', './weather.ts', './ad-usage.ts', './goals2.ts', './service.ts', './shop.ts', './art.ts', './config.ts', './layout.ts', './BuildPanel.ts', './DexPanel.ts', './Dialogs.ts', './KeepsakePanel.ts', './KitchenPanel.ts', './NightPanels.ts', './PrivacyPanels.ts', './ServiceReportPanel.ts', './StaffPanel.ts'], function (exports) {
+System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './keepsakes.ts', './staff2.ts', './state.ts', './weather.ts', './ad-usage.ts', './goals.ts', './service.ts', './shop.ts', './art.ts', './config.ts', './layout.ts', './BuildPanel.ts', './DexPanel.ts', './Dialogs.ts', './KeepsakePanel.ts', './KitchenPanel.ts', './NightPanels.ts', './PrivacyPanels.ts', './ServiceReportPanel.ts', './StaffPanel.ts'], function (exports) {
   var _createForOfIteratorHelperLoose, _createClass, ScrollView, Button, Node, KEEPSAKES, STAFF_IDS, inn, innName, currentWeather, adStatus, unlocked, innProgress, notes, listOffers, YOKAI_BY_ID, PX, TOP_BAR_HEIGHT, HEIGHT, layer, panel, C, resizeShield, adCaption, shield, WOOD, showLandmarks, buildSheetHeight, buildPanel, invitationCandidates, dexPanel, levelDialog, offlineDialog, settingsDialog, adDialog, purchaseDetails, unavailablePurchaseDialog, purchaseDialog, keepsakeSheetHeight, keepsakePanel, kitchenPanel, weatherPanel, dailyPanel, peddlerDialog, privacyDialog, privacyPolicy, serviceReportPanel, STAFF_SHEET_HEIGHT, staffPanel, bonusPanel;
   return {
     setters: [function (module) {
@@ -12231,23 +12282,26 @@ System.register("chunks:///_virtual/PanelHost.ts", ['./rollupPluginModLoBabelHel
             }
           };
         });
-        manager.register('weather', function (_entry, _ref16) {
-          var _state$weatherOverrid, _state$weatherOverrid2;
+        manager.register('weather', function (entry, _ref16) {
+          var _entry$preview, _state$weatherOverrid, _state$weatherOverrid2;
           var state = _ref16.state,
             now = _ref16.now,
             busy = _ref16.busy;
           var kind = currentWeather(state, now);
+          var preview = (_entry$preview = entry.preview) != null ? _entry$preview : kind;
           var overrideLeft = Math.max(0, Math.ceil(((_state$weatherOverrid = (_state$weatherOverrid2 = state.weatherOverride) == null ? void 0 : _state$weatherOverrid2.until) != null ? _state$weatherOverrid : now) - now));
           var status = adStatus(state, 'weather_charm', now);
           var free = actions.adFree('weather_charm');
           return {
-            data: [kind, overrideLeft, adCaption(status), status.available, busy],
+            data: [kind, overrideLeft, status.remaining, Math.ceil(status.cooldownSec), status.available, busy, free],
             sheet: {
               title: '今夜天象',
-              height: 292
+              height: 295
             },
             draw: function draw(root) {
-              return weatherPanel(root, layout, assets, kind, overrideLeft, status, busy, free, actions.pray);
+              return weatherPanel(root, layout, assets, kind, preview, overrideLeft, status, busy, free, function (option) {
+                entry.preview = option === kind ? undefined : option;
+              }, actions.pray);
             }
           };
         });
@@ -12446,7 +12500,7 @@ System.register("chunks:///_virtual/peddler.ts", ['./ads2.ts', './rng.ts'], func
   };
 });
 
-System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './state.ts', './goals2.ts', './save.ts', './config.ts', './layout.ts', './privacyText.ts'], function (exports) {
+System.register("chunks:///_virtual/platform.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './balance.ts', './state.ts', './goals.ts', './save.ts', './config.ts', './layout.ts', './privacyText.ts'], function (exports) {
   var _extends, _createClass, _inheritsLoose, _assertThisInitialized, _createForOfIteratorHelperLoose, _asyncToGenerator, _regeneratorRuntime, sys, RULES, newState, saveSummary, deserialize, serialize, MOCK_AD_MS, WX_SOCIAL_BOARD, WX_REWARDED_AD_UNITS, C, PRIVACY_VERSION;
   return {
     setters: [function (module) {
@@ -14364,7 +14418,7 @@ System.register("chunks:///_virtual/rollupPluginModLoBabelHelpers.js", [], funct
   };
 });
 
-System.register("chunks:///_virtual/RoomsView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './art.ts', './state.ts', './goals2.ts', './config.ts', './layout.ts', './Portrait.ts'], function (exports) {
+System.register("chunks:///_virtual/RoomsView.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './art.ts', './state.ts', './goals.ts', './config.ts', './layout.ts', './Portrait.ts'], function (exports) {
   var _createForOfIteratorHelperLoose, _createClass, Tween, tween, Vec3, YOKAI_BY_ID, inn, PX, slab, C, place, coins, color, sprite, layer, WOOD, drawAt, rect, Progress, portrait;
   return {
     setters: [function (module) {
@@ -14605,7 +14659,7 @@ System.register("chunks:///_virtual/RoomsView.ts", ['./rollupPluginModLoBabelHel
   };
 });
 
-System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './board.ts', './clock.ts', './ads2.ts', './bags.ts', './bonds2.ts', './daily2.ts', './dishes.ts', './flavors.ts', './goals.ts', './keepsakes.ts', './landmarks.ts', './rivals.ts', './staff2.ts', './weather2.ts', './yokai.ts', './economy.ts', './goals2.ts', './popularity.ts', './service.ts', './state.ts'], function (exports) {
+System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './board.ts', './clock.ts', './ads2.ts', './bags.ts', './bonds2.ts', './daily2.ts', './dishes.ts', './flavors.ts', './goals2.ts', './keepsakes.ts', './landmarks.ts', './rivals.ts', './staff2.ts', './weather2.ts', './yokai.ts', './economy.ts', './goals.ts', './popularity.ts', './service.ts', './state.ts'], function (exports) {
   var _extends, _createForOfIteratorHelperLoose, RULES, LEVELS, levelFor, OPENING, SERVICE, DISH_STARS, FEATURED, BELL, innTitle, markPassedRivals, settleBoard, realTimeAt, updateOrderDeadlines, ADS, PEDDLER, BAGS, BOND_LEVELS, DAILY, DAILY_TASKS, DISHES, YOKAI_TASTES, FLAVORS, TOPPINGS, FEATURES, GOALS, KEEPSAKE_SLOTS, LANDMARKS, RIVALS, STAFF, STAFF_IDS, STAFF_MAX_LEVEL, WEATHER, YOKAI, species, migrateGoals, popularityNeed, repairService, MAX_EXCELLENT_TOTAL, counterMatch, counterLine, migrateCounterGuest, innName, newState, normalizeInnName, VERSION;
   return {
     setters: [function (module) {
@@ -15357,7 +15411,7 @@ System.register("chunks:///_virtual/save.ts", ['./rollupPluginModLoBabelHelpers.
   };
 });
 
-System.register("chunks:///_virtual/service.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './bonds.ts', './counter-text.ts', './bags.ts', './dishes.ts', './flavors.ts', './economy.ts', './goals2.ts', './popularity.ts', './modifiers.ts', './rng.ts'], function (exports) {
+System.register("chunks:///_virtual/service.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './bonds.ts', './counter-text.ts', './bags.ts', './dishes.ts', './flavors.ts', './economy.ts', './goals.ts', './popularity.ts', './modifiers.ts', './rng.ts'], function (exports) {
   var _extends, SERVICE, recordBondProgress, COUNTER_TEXT, BAGS, DISHES, TOPPINGS, DISH_FLAVORS, YOKAI_TASTES, species, steadyRate, credit, unlocked, recordGoalEvent, popularityNeed, modifiers, random;
   return {
     setters: [function (module) {
@@ -15890,7 +15944,7 @@ System.register("chunks:///_virtual/service.ts", ['./rollupPluginModLoBabelHelpe
   };
 });
 
-System.register("chunks:///_virtual/ServiceEntrance.ts", ['./rollupPluginModLoBabelHelpers.js', './modifiers.ts', './state.ts', './goals2.ts', './service.ts', './config.ts', './layout.ts'], function (exports) {
+System.register("chunks:///_virtual/ServiceEntrance.ts", ['./rollupPluginModLoBabelHelpers.js', './modifiers.ts', './state.ts', './goals.ts', './service.ts', './config.ts', './layout.ts'], function (exports) {
   var _createClass, formatMul, inn, unlocked, serviceView, HEIGHT, WIDTH, color, C, RED, WOOD, drawAt, rect;
   return {
     setters: [function (module) {
@@ -16001,7 +16055,7 @@ System.register("chunks:///_virtual/ServiceEntrance.ts", ['./rollupPluginModLoBa
   };
 });
 
-System.register("chunks:///_virtual/ServiceReportPanel.ts", ['./art.ts', './balance.ts', './modifiers.ts', './goals2.ts', './layout.ts', './CounterView.ts'], function (exports) {
+System.register("chunks:///_virtual/ServiceReportPanel.ts", ['./art.ts', './balance.ts', './modifiers.ts', './goals.ts', './layout.ts', './CounterView.ts'], function (exports) {
   var YOKAI_BY_ID, SERVICE, formatMul, panel, WOOD, C, coins, RED, RATING_TEXT, gratitudeText;
   return {
     setters: [function (module) {
@@ -16106,7 +16160,7 @@ System.register("chunks:///_virtual/ServiceReportPanel.ts", ['./art.ts', './bala
   };
 });
 
-System.register("chunks:///_virtual/shop.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './board.ts', './daily.ts', './dishes.ts', './landmarks.ts', './staff2.ts', './goals2.ts', './guests.ts', './modifiers.ts', './staff.ts', './state.ts'], function (exports) {
+System.register("chunks:///_virtual/shop.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './board.ts', './daily.ts', './dishes.ts', './landmarks.ts', './staff2.ts', './goals.ts', './guests.ts', './modifiers.ts', './staff.ts', './state.ts'], function (exports) {
   var _createForOfIteratorHelperLoose, FEATURED, DISH_STARS, LEVELS, RULES, settleBoard, recordDailyEvents, DISHES, LANDMARKS, STAFF_IDS, unlocked, activeGoal, fillRooms, modifiers, staffPrice, inn;
   return {
     setters: [function (module) {
@@ -16433,7 +16487,7 @@ System.register("chunks:///_virtual/staff2.ts", [], function (exports) {
   };
 });
 
-System.register("chunks:///_virtual/StaffPanel.ts", ['./rollupPluginModLoBabelHelpers.js', './modifiers.ts', './goals2.ts', './staff2.ts', './art.ts', './layout.ts', './Portrait.ts'], function (exports) {
+System.register("chunks:///_virtual/StaffPanel.ts", ['./rollupPluginModLoBabelHelpers.js', './modifiers.ts', './goals.ts', './staff2.ts', './art.ts', './layout.ts', './Portrait.ts'], function (exports) {
   var _extends, modifiers, STAFF_IDS, STAFF, STAFF_MAX_LEVEL, STAFF_ART, panel, LOCKED, PANEL, place, C, coins, portrait;
   return {
     setters: [function (module) {
@@ -16771,7 +16825,7 @@ System.register("chunks:///_virtual/state.ts", ['./balance.ts', './keepsakes.ts'
   };
 });
 
-System.register("chunks:///_virtual/TopBar.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './weather2.ts', './goals2.ts', './config.ts', './layout.ts', './NightView.ts'], function (exports) {
+System.register("chunks:///_virtual/TopBar.ts", ['./rollupPluginModLoBabelHelpers.js', './balance.ts', './weather2.ts', './goals.ts', './config.ts', './layout.ts', './NightView.ts'], function (exports) {
   var _createClass, LEVELS, WEATHER, innProgress, unlocked, WIDTH, TOP_BAR_HEIGHT, slab, coins, clock, duration, panel, drawIcon, drawAt, C, layer, PANEL, Progress, rect, weatherIcon;
   return {
     setters: [function (module) {
