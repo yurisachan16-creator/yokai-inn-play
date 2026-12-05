@@ -367,7 +367,9 @@ System.register("chunks:///_virtual/assets.ts", ['./rollupPluginModLoBabelHelper
       }
       function loadFont(bundle) {
         return new Promise(function (resolve) {
-          var path = sys.platform === sys.Platform.WECHAT_GAME ? 'fonts/fusion-wx' : 'fonts/fusion-pixel-12px-proportional-zh_hans';
+          var _globalThis$location;
+          var webBitmap = sys.isBrowser && new URLSearchParams((_globalThis$location = globalThis.location) == null ? void 0 : _globalThis$location.search).get('font') === 'wx';
+          var path = sys.platform === sys.Platform.WECHAT_GAME || webBitmap ? 'fonts/fusion-wx' : 'fonts/fusion-pixel-12px-proportional-zh_hans';
           bundle.load(path, Font, function (error, font) {
             if (error) console.error('Pixel font unavailable; using system font', error);
             resolve(error ? null : font);
@@ -1378,12 +1380,11 @@ System.register("chunks:///_virtual/board.ts", ['./rollupPluginModLoBabelHelpers
 });
 
 System.register("chunks:///_virtual/BoardPanel.ts", ['cc', './config.ts', './layout.ts'], function (exports) {
-  var UITransform, SubContextView, Label, PX, layer, RED, WOOD, panel, scrollArea, C, place, coins;
+  var UITransform, SubContextView, PX, layer, RED, WOOD, panel, scrollArea, C, place, coins;
   return {
     setters: [function (module) {
       UITransform = module.UITransform;
       SubContextView = module.SubContextView;
-      Label = module.Label;
     }, function (module) {
       PX = module.PX;
     }, function (module) {
@@ -1544,9 +1545,7 @@ System.register("chunks:///_virtual/BoardPanel.ts", ['cc', './config.ts', './lay
           align: 'right',
           ink: ink
         });
-        score.overflow = Label.Overflow.SHRINK;
-        score.enableWrapText = false;
-        score.node.getComponent(UITransform).setContentSize(82 * PX, 14 * PX);
+        layout.shrinkToFit(score, 82, 14);
         layout.localLabel(row, entry.sub, 183, 20, {
           size: 8,
           align: 'right'
@@ -2340,7 +2339,7 @@ System.register("chunks:///_virtual/config.ts", [], function (exports) {
       var TOP_BAR_HEIGHT = exports('TOP_BAR_HEIGHT', 26);
       var SAVE_INTERVAL = exports('SAVE_INTERVAL', 10);
       var MOCK_AD_MS = exports('MOCK_AD_MS', 1500);
-      var VERSION = exports('VERSION', '0.5.5');
+      var VERSION = exports('VERSION', '0.5.6');
       // 公众平台能声明「微信朋友关系」后再改成 true。
       var WX_SOCIAL_BOARD = exports('WX_SOCIAL_BOARD', false);
       var WX_APP_ID = exports('WX_APP_ID', 'touristappid');
@@ -5498,7 +5497,7 @@ System.register("chunks:///_virtual/game.ts", ['./rollupPluginModLoBabelHelpers.
 });
 
 System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelpers.js', 'cc', './board.ts', './ads.ts', './daily.ts', './landmarks.ts', './staff2.ts', './weather.ts', './yokai.ts', './economy.ts', './game.ts', './service.ts', './bags2.ts', './keepsakes2.ts', './modifiers.ts', './shop.ts', './goals.ts', './state.ts', './art.ts', './assets.ts', './audio.ts', './config.ts', './layout.ts', './platform.ts', './BottomBar.ts', './BootViews.ts', './CounterView.ts', './Fx.ts', './GoalsView.ts', './LobbyExtras.ts', './LobbyView.ts', './NightView.ts', './OrdersView.ts', './RoomsView.ts', './ServiceEntrance.ts', './TopBar.ts', './BoardPanel.ts', './DexPanel.ts', './NightPanels.ts', './InnPanels.ts', './PanelHost.ts', './ad-usage.ts'], function (exports) {
-  var _inheritsLoose, _extends, _createForOfIteratorHelperLoose, _createClass, _asyncToGenerator, _regeneratorRuntime, _decorator, Canvas, input, Input, isValid, view, profiler, game, Game, KeyCode, Tween, tween, Vec3, Label, EditBox, UITransform, Button, Component, boardScores, innTitle, board, settleBoard, sendInvitation, acceptPeddler, useWeatherCharm, setDay, LANDMARKS, STAFF_IDS, STAFF, currentWeather, YOKAI, offlineIncome, tick, bellView, performAction, claimOffline, startBoost, serveOrder, exposeLeaf, claimDaily, lastServiceReport, openBag, equipKeepsake, formatMul, modifiers, listOffers, buy, setFeatured, unlocked, goalView, unlockAllFeatures, innName, inn, setInnName, YOKAI_BY_ID, loadAssets, InnAudio, SAVE_INTERVAL, PX, color, C, layer, fitStage, coins, worldToPage, Layout, Platform, BottomBar, LoadingView, TitleView, OpeningView, CounterView, Fx, GoalBar, FEATURE_NAMES, goalRewardText, GoalGuide, LobbyExtras, LobbyView, WeatherView, LandmarkView, PeddlerView, OrdersView, RoomsView, ServiceEntrance, TopBar, boardPanel, invitationCandidates, dailyReady, renameDialog, slotPanel, slotConfirmation, PanelManager, registerInnPanels, adStatus;
+  var _inheritsLoose, _extends, _createForOfIteratorHelperLoose, _createClass, _asyncToGenerator, _regeneratorRuntime, _decorator, Canvas, input, Input, isValid, view, profiler, game, Game, KeyCode, Tween, tween, Vec3, BitmapFont, Label, EditBox, UITransform, Button, Component, boardScores, innTitle, board, settleBoard, sendInvitation, acceptPeddler, useWeatherCharm, setDay, LANDMARKS, STAFF_IDS, STAFF, currentWeather, YOKAI, offlineIncome, tick, bellView, performAction, claimOffline, startBoost, serveOrder, exposeLeaf, claimDaily, lastServiceReport, openBag, equipKeepsake, formatMul, modifiers, listOffers, buy, setFeatured, unlocked, goalView, unlockAllFeatures, innName, inn, setInnName, YOKAI_BY_ID, loadAssets, InnAudio, SAVE_INTERVAL, PX, color, C, layer, fitStage, coins, worldToPage, Layout, Platform, BottomBar, LoadingView, TitleView, OpeningView, CounterView, Fx, GoalBar, FEATURE_NAMES, goalRewardText, GoalGuide, LobbyExtras, LobbyView, WeatherView, LandmarkView, PeddlerView, OrdersView, RoomsView, ServiceEntrance, TopBar, boardPanel, invitationCandidates, dailyReady, renameDialog, slotPanel, slotConfirmation, PanelManager, registerInnPanels, adStatus;
   return {
     setters: [function (module) {
       _inheritsLoose = module.inheritsLoose;
@@ -5521,6 +5520,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
       Tween = module.Tween;
       tween = module.tween;
       Vec3 = module.Vec3;
+      BitmapFont = module.BitmapFont;
       Label = module.Label;
       EditBox = module.EditBox;
       UITransform = module.UITransform;
@@ -5815,9 +5815,17 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                     background: function background(texture) {
                       if (isValid(_this3, true)) loading.background(texture);
                     },
-                    font: function font(_font) {
-                      if (isValid(_this3, true)) loading.font(_font);
-                    }
+                    font: function (_font) {
+                      function font(_x2) {
+                        return _font.apply(this, arguments);
+                      }
+                      font.toString = function () {
+                        return _font.toString();
+                      };
+                      return font;
+                    }(function (font) {
+                      if (isValid(_this3, true)) loading.font(font);
+                    })
                   });
                 case 3:
                   assets = _context.sent;
@@ -7311,7 +7319,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
               }
             }, _callee2, this, [[6, 12, 15, 18]]);
           }));
-          function reward(_x2, _x3) {
+          function reward(_x3, _x4) {
             return _reward.apply(this, arguments);
           }
           return reward;
@@ -7396,6 +7404,14 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
             privacy: function privacy() {
               return _this16.platform.privacy.accepted;
             },
+            font: function font() {
+              var _this16$layout;
+              var font = (_this16$layout = _this16.layout) == null ? void 0 : _this16$layout.font;
+              return font ? {
+                name: font.name,
+                bitmap: font instanceof BitmapFont
+              } : null;
+            },
             labels: function labels() {
               return _this16.node.getComponentsInChildren(Label).filter(function (label) {
                 return label.enabledInHierarchy && label.string;
@@ -7479,7 +7495,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
               return found;
             },
             ui: function ui() {
-              var _this16$panels, _this16$offline$opene, _this16$offline, _this16$counter$debug, _this16$counter, _this16$layout$innNam, _this16$layout, _this16$panels$banner, _this16$panels2, _this16$lobbyExtras, _this16$panels$name, _this16$panels3, _panel$preview, _this16$weather$visib, _this16$weather, _this16$landmarks$vis, _this16$landmarks, _this16$reportAt, _this16$lobby$lit, _this16$lobby;
+              var _this16$panels, _this16$offline$opene, _this16$offline, _this16$counter$debug, _this16$counter, _this16$layout$innNam, _this16$layout2, _this16$panels$banner, _this16$panels2, _this16$lobbyExtras, _this16$panels$name, _this16$panels3, _panel$preview, _this16$weather$visib, _this16$weather, _this16$landmarks$vis, _this16$landmarks, _this16$reportAt, _this16$lobby$lit, _this16$lobby;
               var panel = (_this16$panels = _this16.panels) == null ? void 0 : _this16$panels.current;
               var weather = _this16.screen === 'main' ? currentWeather(_this16.state, (_this16$offline$opene = (_this16$offline = _this16.offline) == null ? void 0 : _this16$offline.openedAt) != null ? _this16$offline$opene : _this16.currentTime()) : null;
               var field = (panel == null ? void 0 : panel.name) === 'rename' ? _this16.stage.getComponentsInChildren(EditBox).find(function (edit) {
@@ -7498,7 +7514,7 @@ System.register("chunks:///_virtual/GameRoot.ts", ['./rollupPluginModLoBabelHelp
                 innName: innName(_this16.state),
                 slot: _this16.platform.activeSlot,
                 innNameInput: field ? pageCenter(field.node.getComponent(UITransform)) : null,
-                innNameSystemFont: (_this16$layout$innNam = (_this16$layout = _this16.layout) == null ? void 0 : _this16$layout.innNameSystemFont) != null ? _this16$layout$innNam : false,
+                innNameSystemFont: (_this16$layout$innNam = (_this16$layout2 = _this16.layout) == null ? void 0 : _this16$layout2.innNameSystemFont) != null ? _this16$layout$innNam : false,
                 bannerVisible: (_this16$panels$banner = (_this16$panels2 = _this16.panels) == null ? void 0 : _this16$panels2.bannerVisible) != null ? _this16$panels$banner : false,
                 build: button('build'),
                 staff: button('staff'),
@@ -9753,10 +9769,18 @@ System.register("chunks:///_virtual/layout.ts", ['./rollupPluginModLoBabelHelper
           });
           if (missing || !font) label.useSystemFont = true;else label.font = font;
           this.innNameSystemFont = label.useSystemFont;
+          this.shrinkToFit(label, width);
+          label.string = text;
+        };
+        _proto.shrinkToFit = function shrinkToFit(label, width, height) {
+          var _font$fntConfig2, _font$fntConfig3;
+          var font = label.font;
           label.overflow = Label.Overflow.SHRINK;
           label.enableWrapText = false;
-          label.node.getComponent(UITransform).setContentSize(width * PX, Math.ceil(label.lineHeight * 1.5));
-          label.string = text;
+          var boxHeight = height === undefined ? Math.ceil(label.fontSize * 1.5) : height * PX;
+          // 位图 SHRINK 会把原始行高乘以字体缩放倍数；TTF 和系统字体直接用像素行高。
+          label.lineHeight = font instanceof BitmapFont && !label.useSystemFont ? ((_font$fntConfig2 = font.fntConfig) == null ? void 0 : _font$fntConfig2.commonHeight) || ((_font$fntConfig3 = font.fntConfig) == null ? void 0 : _font$fntConfig3.fontSize) || 12 : label.fontSize;
+          label.node.getComponent(UITransform).setContentSize(width * PX, boxHeight);
         };
         _proto.button = function button(parent, name, box, text, action, theme, icon, captionSize) {
           if (theme === void 0) {
